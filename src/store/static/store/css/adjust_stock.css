@@ -1,0 +1,32 @@
+.adjustment-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.adjustment-modes a {
+  padding: 8px 12px;
+  border: 1px solid #416080;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.adjustment-modes a[aria-current="page"] {
+  color: #0f1b2d;
+  background: #b7dfff;
+  font-weight: 600;
+}
+
+#adjustment-preview:not(:empty) {
+  display: block;
+  margin: 0 0 18px;
+  padding: 12px;
+  border-left: 3px solid #7fc8ff;
+  background: #0f1b2d;
+  font-variant-numeric: tabular-nums;
+}
+
+.adjustment button[type="submit"] {
+  margin-right: 12px;
+  background: #226143;
+}

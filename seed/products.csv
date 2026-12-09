@@ -1,0 +1,34 @@
+barcode,name,category,supplier,sale_price,opening_quantity,min_quantity,days_to_expiry
+4870000000012,Milk 2.5% 1L,Dairy,Алатау Сүт ЖШС,550.00,20.00,5.00,5
+4870000000029,Kefir 1L,Dairy,Алатау Сүт ЖШС,450.00,4.00,5.00,12
+4870000000036,Rye Bread,Bakery,Almaty Food Distribution,190.00,30.00,10.00,2
+4870000000043,Fresh Beef 1kg,Meat,Almaty Food Distribution,3900.00,8.00,3.00,4
+4870000000050,Water 1.5L,Drinks,Almaty Food Distribution,220.00,60.00,12.00,300
+4870000000067,Apple Juice 1L,Drinks,Almaty Food Distribution,690.00,15.00,5.00,90
+4870000000074,Ayran 0.5L,Dairy,Алатау Сүт ЖШС,320.00,25.00,6.00,9
+4870000000081,Sour Cream 20% 400g,Dairy,Алатау Сүт ЖШС,780.00,12.00,4.00,14
+4870000000098,Cottage Cheese 5% 200g,Dairy,Алатау Сүт ЖШС,640.00,3.00,4.00,6
+4870000000104,Butter 72.5% 180g,Dairy,Алатау Сүт ЖШС,1150.00,18.00,5.00,45
+4870000000111,White Bread Baton,Bakery,Almaty Food Distribution,160.00,40.00,10.00,3
+4870000000128,Lepyoshka,Bakery,Almaty Food Distribution,150.00,22.00,8.00,2
+4870000000135,Croissant,Bakery,Almaty Food Distribution,350.00,10.00,4.00,4
+4870000000142,Chicken Fillet 1kg,Meat,Almaty Food Distribution,2400.00,10.00,3.00,5
+4870000000159,Minced Beef 500g,Meat,Almaty Food Distribution,2100.00,2.00,3.00,3
+4870000000166,Horse Meat Kazy 500g,Meat,Almaty Food Distribution,4800.00,6.00,2.00,30
+4870000000173,Coca-Cola 1L,Drinks,Almaty Food Distribution,550.00,48.00,12.00,240
+4870000000180,Black Tea 100 bags,Drinks,Almaty Food Distribution,1350.00,20.00,5.00,540
+4870000000197,Mineral Water Sary-Agash 1L,Drinks,Almaty Food Distribution,280.00,36.00,10.00,360
+4870000000203,Rice 1kg,Grocery,Almaty Food Distribution,690.00,30.00,8.00,365
+4870000000210,Buckwheat 900g,Grocery,Almaty Food Distribution,620.00,25.00,8.00,365
+4870000000227,Pasta Spaghetti 400g,Grocery,Almaty Food Distribution,380.00,35.00,8.00,400
+4870000000234,Sunflower Oil 1L,Grocery,Almaty Food Distribution,890.00,20.00,6.00,300
+4870000000241,Sugar 1kg,Grocery,Almaty Food Distribution,520.00,28.00,8.00,700
+4870000000258,Flour 2kg,Grocery,Almaty Food Distribution,760.00,15.00,5.00,300
+4870000000265,Chocolate Kazakhstan 100g,Sweets,Almaty Food Distribution,650.00,30.00,8.00,250
+4870000000272,Rakhat Candies 250g,Sweets,Almaty Food Distribution,990.00,14.00,5.00,180
+4870000000289,Apples Aport 1kg,Fruits & Vegetables,Almaty Food Distribution,850.00,25.00,8.00,14
+4870000000296,Potatoes 1kg,Fruits & Vegetables,Almaty Food Distribution,250.00,50.00,15.00,30
+4870000000302,Tomatoes 1kg,Fruits & Vegetables,Almaty Food Distribution,1200.00,9.00,5.00,6
+4870000000319,Құрт 200г,Ұлттық өнімдер,Almaty Food Distribution,900.00,16.00,5.00,120
+4870000000326,Қымыз 1л,Ұлттық өнімдер,Almaty Food Distribution,1500.00,8.00,4.00,5
+4870000000333,Шұбат 1л,Ұлттық өнімдер,Almaty Food Distribution,1700.00,6.00,4.00,6

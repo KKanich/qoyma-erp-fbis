@@ -1,0 +1,114 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qoyma — Daily sales report</title>
+<link rel="stylesheet" href="{% static 'store/css/pos.css' %}">
+<link rel="stylesheet" href="{% static 'store/css/report.css' %}">
+</head>
+<body>
+<header class="analytics-header">
+  <div><b>Daily sales report</b> <span>{{ s.day|date:"d.m.Y" }} · Bereke Grocery Store</span></div>
+  <nav aria-label="Report navigation">
+    <span>{{ request.user.username }} ({{ request.user.role }})</span>
+    <a href="{% url 'forecast_page' %}">Demand forecast</a>
+    <a href="/">POS</a>
+    <a href="/receive/">Receive stock</a>
+    <a href="/admin/">Admin panel</a>
+    <a href="/help/">Help</a>
+  </nav>
+</header>
+<main class="analytics-layout">
+  <section class="analytics-summary">
+    <form method="get" class="analytics-filters">
+      <div>
+        <label for="day">End date</label>
+        <input type="date" id="day" name="day" value="{{ s.day|date:'Y-m-d' }}" max="{{ today|date:'Y-m-d' }}">
+      </div>
+      <div>
+        <label for="days">Period</label>
+        <select id="days" name="days">
+          <option value="1" {% if days == 1 %}selected{% endif %}>1 day</option>
+          <option value="7" {% if days == 7 %}selected{% endif %}>7 days</option>
+          <option value="30" {% if days == 30 %}selected{% endif %}>30 days</option>
+        </select>
+      </div>
+      <button type="submit">Show</button>
+      {% if s.day != today or days != 1 %}<a href="/report/">Back to today</a>{% endif %}
+    </form>
+    <h1>{% if days == 1 %}Sales on {{ s.day|date:"d.m.Y" }}{% else %}Sales from {{ s.start|date:"d.m.Y" }} to {{ s.day|date:"d.m.Y" }}{% endif %}</h1>
+    <div class="cards">
+      <div class="card"><div class="label">Total sales</div><div class="value">{{ s.total|floatformat:2 }} ₸</div></div>
+      <div class="card"><div class="label">Receipts</div><div class="value">{{ s.receipts }}</div></div>
+      <div class="card"><div class="label">Average receipt</div><div class="value">{{ s.average|floatformat:2 }} ₸</div></div>
+      <div class="card"><div class="label">Units sold</div><div class="value">{{ s.units|floatformat:"-2" }}</div></div>
+      <div class="card"><div class="label">Low-stock products now</div><div class="value">{{ s.low_stock|length }}</div></div>
+    </div>
+    <div class="analytics-exports">
+      {% if days > 1 %}<span>Export {{ s.day|date:"d M Y" }}</span>{% endif %}
+      <a href="/report/xlsx/{% if s.day != today %}?day={{ s.day|date:'Y-m-d' }}{% endif %}">Download Excel</a>
+      <a href="/report/csv/{% if s.day != today %}?day={{ s.day|date:'Y-m-d' }}{% endif %}">Download CSV</a>
+    </div>
+  </section>
+  {% if trend %}
+  <section class="analytics-summary" aria-labelledby="trend-heading">
+    <h2 id="trend-heading">Daily revenue</h2>
+    <div class="trend-chart" aria-hidden="true">
+      {% for point in trend %}
+      <div class="trend-column" title="{{ point.day|date:'d M' }} · {{ point.total|floatformat:2 }} ₸">
+        <div class="trend-bar" style="height: {% widthratio point.total max_daily_total 100 %}%"></div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="trend-axis muted"><span>{{ s.start|date:"d M" }}</span><span>{{ s.day|date:"d M" }}</span></div>
+    <details>
+      <summary>View daily totals</summary>
+      <table>
+        <thead><tr><th>Day</th><th>Revenue, ₸</th></tr></thead>
+        <tbody>{% for point in trend %}<tr><td>{{ point.day|date:"d.m.Y" }}</td><td>{{ point.total|floatformat:2 }}</td></tr>{% endfor %}</tbody>
+      </table>
+    </details>
+  </section>
+  {% endif %}
+  <section>
+    <h2>By payment method</h2>
+    <table>
+      <thead><tr><th>Method</th><th>Amount, ₸</th></tr></thead>
+      <tbody>
+      {% for method, amount in payments %}
+        <tr><td>{{ method }}</td><td>{{ amount|floatformat:2 }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+  <section>
+    <h2>Top products in period</h2>
+    <table>
+      <thead><tr><th>Product</th><th>Qty</th><th>Amount, ₸</th></tr></thead>
+      <tbody>
+      {% for p in s.top_products %}
+        <tr><td>{{ p.product__name }}</td><td>{{ p.qty|floatformat:"-2" }}</td><td>{{ p.amount|floatformat:2 }}</td></tr>
+      {% empty %}
+        <tr><td colspan="3" class="muted">{% if days == 1 %}No sales on this day{% else %}No sales in this period{% endif %}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+  <section class="analytics-summary">
+    <h2>Current low stock</h2>
+    <table>
+      <thead><tr><th>Product</th><th>In stock</th><th>Minimum</th></tr></thead>
+      <tbody>
+      {% for p in s.low_stock %}
+        <tr><td>{{ p.name }}</td><td class="low">{{ p.quantity }}</td><td>{{ p.min_quantity }}</td></tr>
+      {% empty %}
+        <tr><td colspan="3" class="muted">All products are above minimum</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+</main>
+</body>
+</html>

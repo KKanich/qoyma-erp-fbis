@@ -1,0 +1,50 @@
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+venv.broken/
+env/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+!.env.sample
+fbis
+
+# Django local database and uploaded files
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+/media/
+/staticfiles/
+*.log
+
+# Local backup files
+/backup/.snapshot-*
+
+# Test and tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Editor and operating system files
+.idea/
+.vscode/
+.DS_Store
+*.swp
+*.swo
+
+# Local scanner certificates and private keys
+/.scanner-tls/
+/local-notes/
+/outputs/*.docx
+/outputs/*.pdf
+/BIS-course-archive.zip
+/fbis/Qoyma_FBiz_Prototype.zip
+/fbis/history/

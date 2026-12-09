@@ -1,0 +1,24 @@
+{% extends 'store/catalog_base.html' %}
+{% block content %}
+<section>
+  <div class="toolbar"><div><h1>Products</h1><p class="muted">Manage product details, suppliers and reorder levels.</p></div><a href="{% url 'product_create' %}">+ New product</a></div>
+  <form method="get" class="row">
+    <input name="q" value="{{ query }}" aria-label="Search products" placeholder="Search name or barcode">
+    <label><input type="checkbox" name="low" value="1" {% if low_stock %}checked{% endif %}> Low stock only</label>
+    <button type="submit">Search</button><a href="{% url 'product_list' %}">Reset</a>
+  </form>
+  <p class="muted">{{ page.paginator.count }} products found · <a href="{% url 'inventory_audit' %}">Inventory audit</a></p>
+  <div class="scroll"><table>
+    <thead><tr><th>Product / barcode</th><th>Category</th><th>Supplier</th><th>Price (₸)</th><th>Stock / minimum</th><th>Expiry</th><th>Actions</th></tr></thead>
+    <tbody>{% for p in page %}<tr>
+      <td>{{ p.name }}<br><span class="muted">{{ p.barcode }}</span></td><td>{{ p.category.name }}</td><td>{{ p.supplier.name|default:'—' }}</td><td>{{ p.sale_price }}</td>
+      <td class="{% if p.quantity <= p.min_quantity %}low{% endif %}">{{ p.quantity }} / {{ p.min_quantity }}</td><td>{{ p.expiry_date|date:'Y-m-d' }}</td>
+      <td class="actions"><a href="{% url 'adjust_stock' p.pk %}">Adjust stock</a> · <a href="{% url 'product_edit' p.pk %}">Edit</a> · <a href="{% url 'product_delete' p.pk %}">Delete</a></td>
+    </tr>{% empty %}<tr><td colspan="7">No products match. Try another search or create a product.</td></tr>{% endfor %}</tbody>
+  </table></div>
+  <p>Page {{ page.number }} of {{ page.paginator.num_pages }}
+    {% if page.has_previous %}<a href="?q={{ query|urlencode }}&low={% if low_stock %}1{% endif %}&page={{ page.previous_page_number }}">Previous</a>{% endif %}
+    {% if page.has_next %}<a href="?q={{ query|urlencode }}&low={% if low_stock %}1{% endif %}&page={{ page.next_page_number }}">Next</a>{% endif %}
+  </p>
+</section>
+{% endblock %}

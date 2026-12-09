@@ -1,0 +1,56 @@
+"""Load the grocery demo catalog without resetting stock or account credentials."""
+import csv
+from datetime import timedelta
+from decimal import Decimal
+
+from django.conf import settings
+from django.contrib.auth.hashers import make_password
+from django.core.management.base import BaseCommand
+from django.db import transaction
+from django.utils import timezone
+
+from store.models import Category, Product, Supplier, User
+from store.services.roles import apply_role
+
+
+class Command(BaseCommand):
+    help = 'Load demo accounts, suppliers and opening stock from the project seed data.'
+
+    @transaction.atomic
+    def handle(self, *args, **options):
+        for username, role in [('admin', 'Admin'), ('manager', 'Manager'), ('cashier', 'Cashier')]:
+            user, created = User.objects.get_or_create(username=username, defaults={
+                'role': role, 'password': make_password(None), 'is_superuser': role == 'Admin',
+            })
+            if created:
+                apply_role(user)
+
+        seed_dir = settings.BASE_DIR / 'seed'
+        suppliers = {}
+        with (seed_dir / 'suppliers.csv').open(encoding='utf-8', newline='') as source:
+            for row in csv.DictReader(source):
+                suppliers[row['name']], _ = Supplier.objects.get_or_create(
+                    name=row['name'], defaults={'phone': row['phone']},
+                )
+
+        today = timezone.localdate()
+        with (seed_dir / 'products.csv').open(encoding='utf-8', newline='') as source:
+            for row in csv.DictReader(source):
+                category, _ = Category.objects.get_or_create(name=row['category'])
+                details = {
+                    'name': row['name'], 'category': category, 'supplier': suppliers[row['supplier']],
+                    'sale_price': Decimal(row['sale_price']), 'min_quantity': Decimal(row['min_quantity']),
+                    'expiry_date': today + timedelta(days=int(row['days_to_expiry'])),
+                }
+                product, created = Product.objects.get_or_create(
+                    barcode=row['barcode'], defaults={**details, 'quantity': Decimal(row['opening_quantity'])},
+                )
+                if not created:
+                    for field, value in details.items():
+                        setattr(product, field, value)
+                    product.save(update_fields=details.keys())
+
+        self.stdout.write(self.style.SUCCESS(
+            f'Demo catalog ready: {Product.objects.count()} products, {Category.objects.count()} categories.'
+        ))
+        self.stdout.write('Demo logins: admin, manager, cashier. Set a local password with e.g. python manage.py changepassword admin')

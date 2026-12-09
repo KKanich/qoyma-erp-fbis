@@ -1,0 +1,76 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Qoyma — Demand forecast</title>
+  <link rel="stylesheet" href="{% static 'store/css/pos.css' %}">
+  <link rel="stylesheet" href="{% static 'store/css/report.css' %}">
+</head>
+<body>
+<header class="analytics-header">
+  <div><b>Demand forecast</b> <span>Bereke Grocery Store</span></div>
+  <nav aria-label="Forecast navigation">
+    <a href="{% url 'report_page' %}">Sales report</a>
+    <a href="{% url 'product_list' %}">Products</a>
+    <a href="{% url 'pos_page' %}">POS</a>
+  </nav>
+</header>
+<main class="analytics-layout">
+  <section class="analytics-summary">
+    {% if products %}
+    <form method="get" class="analytics-filters">
+      <div>
+        <label for="product">Product</label>
+        <select id="product" name="product">
+          {% for option in products %}
+          <option value="{{ option.pk }}" {% if option.pk == product.pk %}selected{% endif %}>{{ option.name }} ({{ option.barcode }})</option>
+          {% endfor %}
+        </select>
+      </div>
+      <button type="submit">Show forecast</button>
+    </form>
+    <h1>{{ product.name }} on {{ today|date:"d.m.Y" }}</h1>
+    {% else %}
+    <h1>Forecast by product</h1>
+    <p>Add products to start collecting sales history.</p>
+    {% endif %}
+    {% if forecast %}
+    <div class="cards">
+      <div class="card"><div class="label">Forecast units for the full day</div><div class="value">{{ forecast.prediction|floatformat:2 }}</div></div>
+      <div class="card"><div class="label">Units in stock now</div><div class="value">{{ forecast.current_stock|floatformat:"-2" }}</div></div>
+      <div class="card"><div class="label">Weekday model MAE</div><div class="value">{{ forecast.model_mae|floatformat:2 }}</div></div>
+      <div class="card"><div class="label">Baseline MAE</div><div class="value">{{ forecast.baseline_mae|floatformat:2 }}</div></div>
+    </div>
+    {% elif product %}
+    <p>Forecasting needs at least {{ minimum_days }} completed days from the product’s first recorded sale in the recent history.</p>
+    {% endif %}
+  </section>
+  {% if forecast %}
+  <section>
+    <h2>Model and evaluation</h2>
+    <p>Recorded units sold from {{ forecast.history_start|date:"d M" }} through {{ forecast.history_end|date:"d M Y" }}. Days with no sale after the first observation count as zero.</p>
+    <p>The model learns average units for each weekday. It fits on {{ forecast.training_days }} days for evaluation. The baseline uses the average of the last seven training days.</p>
+    <p>Both predict the next {{ forecast.holdout_days }} days starting {{ forecast.holdout_start|date:"d M Y" }}. Mean absolute error (MAE) is measured in units per day. The forecast for today refits on all completed days.</p>
+    <details>
+      <summary>View holdout predictions</summary>
+      <table>
+        <thead><tr><th>Day</th><th>Actual</th><th>Model</th><th>Baseline</th></tr></thead>
+        <tbody>
+          {% for row in forecast.evaluation %}
+          <tr><td>{{ row.day|date:"d M" }}</td><td>{{ row.actual|floatformat:"-2" }}</td>
+              <td>{{ row.model|floatformat:2 }}</td><td>{{ row.baseline|floatformat:2 }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </details>
+  </section>
+  <section>
+    <h2>Manager review</h2>
+    <p>Check current stock, incoming deliveries, and planned promotions before choosing a purchase quantity. Stockouts or closures can lower recorded sales and understate demand.</p>
+  </section>
+  {% endif %}
+</main>
+</body>
+</html>

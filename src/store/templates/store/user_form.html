@@ -1,0 +1,13 @@
+{% extends 'store/catalog_base.html' %}
+{% block title %}Staff{% endblock %}
+{% block content %}
+<section class="editor">
+  <h1>{% if staff_user %}Edit {{ staff_user.username }}{% else %}New account{% endif %}</h1>
+  <p class="muted">Cashier sells at the POS. Manager also keeps the catalog, receives deliveries and reads reports. Admin additionally manages these accounts.</p>
+  <form method="post">{% csrf_token %}
+    {{ form.non_field_errors }}
+    {% for field in form %}<div class="field">{{ field.label_tag }}{{ field }}{% if field.help_text %}<p class="muted">{{ field.help_text|safe }}</p>{% endif %}{{ field.errors }}</div>{% endfor %}
+    <button type="submit" class="primary">Save account</button> <a href="{% url 'user_list' %}">Cancel</a>
+  </form>
+</section>
+{% endblock %}

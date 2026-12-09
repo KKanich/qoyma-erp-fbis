@@ -1,0 +1,9 @@
+{% extends 'store/catalog_base.html' %}
+{% block content %}
+<section class="editor">
+  <h1>Delete {{ product.name }}?</h1>
+  <p>Barcode: {{ product.barcode }} · Stock: {{ product.quantity }}</p>
+  <p>Deletion requires zero stock and an empty sales, receipt and adjustment history. Deleting a product permanently removes its catalog record.</p>
+  <form method="post">{% csrf_token %}<button type="submit">Delete product</button> <a href="{% url 'product_list' %}">Cancel</a></form>
+</section>
+{% endblock %}
