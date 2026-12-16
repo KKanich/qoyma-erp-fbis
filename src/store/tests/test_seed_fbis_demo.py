@@ -6,6 +6,7 @@ from django.core.management.base import CommandError
 from django.test import TestCase
 from django.utils import timezone
 
+from store.management.commands.seed_fbis_demo import DEMO_CASHIER
 from store.models import Product, Sale, SaleItem, StockMovement, StockReceipt, User
 
 
@@ -58,7 +59,7 @@ class FbisDemoLoadTests(TestCase):
 
         self.assertEqual(Product.objects.get(pk=product.pk).quantity, product.quantity)
         self.assertEqual(Sale.objects.count(), 0)
-        self.assertFalse(User.objects.filter(username='fbis-demo-cashier').exists())
+        self.assertFalse(User.objects.filter(username=DEMO_CASHIER).exists())
 
     def test_refuses_an_existing_sale(self):
         cashier = User.objects.create_user('cashier')

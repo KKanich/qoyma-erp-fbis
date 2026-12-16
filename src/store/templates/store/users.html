@@ -1,30 +1,31 @@
 {% extends 'store/catalog_base.html' %}
-{% block title %}Staff{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Staff" %}{% endblock %}
 {% block content %}
 <section>
-  <div class="toolbar"><div><h1>Staff accounts</h1><p class="muted">The role decides what a person may do. Permissions are set from the role, not by hand.</p></div><a href="{% url 'user_create' %}">+ New account</a></div>
+  <div class="toolbar"><div><h1>{% trans "Staff accounts" %}</h1><p class="muted">{% trans "The role decides what a person may do. Permissions are set from the role, not by hand." %}</p></div><a href="{% url 'user_create' %}">+ {% trans "New account" %}</a></div>
   <form method="get" class="row">
-    <input name="q" value="{{ query }}" aria-label="Search staff" placeholder="Search name or login">
-    <button type="submit">Search</button><a href="{% url 'user_list' %}">Reset</a>
+    <input name="q" value="{{ query }}" aria-label="{% trans "Search staff" %}" placeholder="{% trans "Search name or login" %}">
+    <button type="submit">{% trans "Search" %}</button><a href="{% url 'user_list' %}">{% trans "Reset" %}</a>
   </form>
-  <p class="muted">{{ page.paginator.count }} accounts</p>
+  <p class="muted">{% blocktrans trimmed with n=page.paginator.count %}{{ n }} accounts{% endblocktrans %}</p>
   <div class="scroll"><table>
-    <thead><tr><th>Login / name</th><th>Role</th><th>Status</th><th>Last login</th><th>Actions</th></tr></thead>
+    <thead><tr><th>{% trans "Login / name" %}</th><th>{% trans "Role" %}</th><th>{% trans "Status" %}</th><th>{% trans "Last login" %}</th><th>{% trans "Actions" %}</th></tr></thead>
     <tbody>{% for u in page %}<tr>
       <td>{{ u.username }}<br><span class="muted">{{ u.get_full_name|default:'—' }}</span></td>
-      <td>{{ u.role }}</td>
-      <td>{% if u.is_active %}Active{% else %}<b class="low">Disabled</b>{% endif %}</td>
-      <td>{{ u.last_login|date:'Y-m-d H:i'|default:'never' }}</td>
+      <td>{% trans u.role %}</td>
+      <td>{% if u.is_active %}{% trans "Active" %}{% else %}<b class="low">{% trans "Disabled" %}</b>{% endif %}</td>
+      <td>{% trans "never" as never %}{{ u.last_login|date:'Y-m-d H:i'|default:never }}</td>
       <td class="actions">
-        <a href="{% url 'user_edit' u.pk %}">Edit</a> · <a href="{% url 'user_password' u.pk %}">Set password</a>
-        {% if u.pk != request.user.pk %} · <form method="post" action="{% url 'user_toggle_active' u.pk %}" style="display:inline">{% csrf_token %}<button type="submit">{% if u.is_active %}Disable{% else %}Enable{% endif %}</button></form>{% endif %}
+        <a href="{% url 'user_edit' u.pk %}">{% trans "Edit" %}</a> · <a href="{% url 'user_password' u.pk %}">{% trans "Set password" %}</a>
+        {% if u.pk != request.user.pk %} · <form method="post" action="{% url 'user_toggle_active' u.pk %}" style="display:inline">{% csrf_token %}<button type="submit">{% if u.is_active %}{% trans "Disable" %}{% else %}{% trans "Enable" %}{% endif %}</button></form>{% endif %}
       </td>
-    </tr>{% empty %}<tr><td colspan="5">No accounts match. Try another search.</td></tr>{% endfor %}</tbody>
+    </tr>{% empty %}<tr><td colspan="5">{% trans "No accounts match. Try another search." %}</td></tr>{% endfor %}</tbody>
   </table></div>
-  <p class="muted">Accounts are never deleted: sales and deliveries keep the name of the person who made them. Disable an account instead.</p>
-  <p>Page {{ page.number }} of {{ page.paginator.num_pages }}
-    {% if page.has_previous %}<a href="?q={{ query|urlencode }}&page={{ page.previous_page_number }}">Previous</a>{% endif %}
-    {% if page.has_next %}<a href="?q={{ query|urlencode }}&page={{ page.next_page_number }}">Next</a>{% endif %}
+  <p class="muted">{% trans "Accounts are never deleted: sales and deliveries keep the name of the person who made them. Disable an account instead." %}</p>
+  <p>{% blocktrans trimmed with num=page.number total=page.paginator.num_pages %}Page {{ num }} of {{ total }}{% endblocktrans %}
+    {% if page.has_previous %}<a href="?q={{ query|urlencode }}&page={{ page.previous_page_number }}">{% trans "Previous" %}</a>{% endif %}
+    {% if page.has_next %}<a href="?q={{ query|urlencode }}&page={{ page.next_page_number }}">{% trans "Next" %}</a>{% endif %}
   </p>
 </section>
 {% endblock %}

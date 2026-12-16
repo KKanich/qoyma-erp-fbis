@@ -194,7 +194,7 @@ class AdminStockReceiptPostingTest(TestCase):
         from store.models import Supplier
         self.user = User.objects.create_superuser('receiver', password='test-password')
         self.supplier = Supplier.objects.create(name='Demo supplier', phone='123')
-        self.product = make_product()
+        self.product = make_product(unit='L')
         self.client.force_login(self.user)
 
     def payload(self):
@@ -268,7 +268,7 @@ class AdminStockReceiptPostingTest(TestCase):
         self.assertContains(response, 'store/js/receipt_scan.js')
         self.assertEqual(response.context['receipt_scan_products'], [{
             'id': self.product.pk, 'barcode': self.product.barcode,
-            'name': self.product.name,
+            'name': self.product.name, 'unit': 'L',
         }])
 
     def test_scanner_is_hidden_on_posted_receipt(self):

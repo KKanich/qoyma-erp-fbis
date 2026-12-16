@@ -1,0 +1,55 @@
+{% load static %}{% load i18n %}{% get_current_language as LANGUAGE_CODE %}<!doctype html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1b2d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Qoyma">
+<link rel="manifest" href="{% url 'app_manifest' %}">
+<link rel="icon" href="{% static 'store/app/icon-192.png' %}">
+<link rel="apple-touch-icon" href="{% static 'store/app/apple-touch-icon.png' %}">
+<link rel="stylesheet" href="{% static 'store/app/mobile.css' %}">
+<title>Qoyma — {% block title %}{% trans "App" %}{% endblock %}</title>
+</head>
+<body data-role="{{ request.user.role }}">
+<header class="appbar">
+  {% block back %}{% endblock %}
+  <h1>{% block heading %}Qoyma{% endblock %}</h1>
+  <a class="who" href="{% url 'app_profile' %}">{{ request.user.get_full_name|default:request.user.username }}<br><b>{% trans request.user.role %}</b></a>
+  <form method="post" action="{% url 'logout' %}" class="logout">{% csrf_token %}<input type="hidden" name="next" value="/app/">
+    <button type="submit" aria-label="{% trans "Log out" %}" title="{% trans "Log out" %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5M5 12h11"/></svg><span>{% trans "Log out" %}</span></button>
+  </form>
+</header>
+<main class="page">
+  {% for m in messages %}<div class="flash {{ m.tags }}" role="status">{{ m }}</div>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+{% with r=request.user.role %}
+<nav class="tabs" aria-label="{% trans "App sections" %}">
+  {% if r != 'Cashier' %}
+  <a href="{% url 'app_home' %}" class="{% if tab == 'home' %}on{% endif %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>{% trans "Home" %}</a>
+  {% endif %}
+  <a href="{% url 'app_sell' %}" class="{% if tab == 'sell' %}on{% endif %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>{% trans "Sell" %}</a>
+  {% if r == 'Cashier' %}
+  <a href="{% url 'app_sales' %}" class="{% if tab == 'sales' %}on{% endif %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>{% trans "My sales" %}</a>
+  <a href="{% url 'app_profile' %}" class="{% if tab == 'profile' %}on{% endif %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg>{% trans "Profile" %}</a>
+  {% else %}
+  <a href="{% url 'app_stock' %}" class="{% if tab == 'stock' %}on{% endif %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg>{% trans "Stock" %}</a>
+  <a href="{% url 'app_receive' %}" class="{% if tab == 'receive' %}on{% endif %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6h13v10H1zM14 10h4l3 3v3h-7z"/><circle cx="5" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>{% trans "Receive" %}</a>
+  <a href="{% url 'app_report' %}" class="{% if tab == 'report' %}on{% endif %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>{% trans "Report" %}</a>
+  {% if r == 'Admin' %}
+  <a href="{% url 'app_staff' %}" class="{% if tab == 'staff' %}on{% endif %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c.8-3.5 3.6-5.5 7-5.5s6.2 2 7 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .8 3.4 2.6 4 5.2"/></svg>{% trans "Staff" %}</a>
+  {% endif %}
+  {% endif %}
+</nav>
+{% endwith %}
+<script src="{% url 'javascript-catalog' %}"></script>
+{% block scripts %}{% endblock %}
+<script>
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('{% url "app_sw" %}', { scope: '/app/' }).catch(() => {});
+</script>
+</body>
+</html>

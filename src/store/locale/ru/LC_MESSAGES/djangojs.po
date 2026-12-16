@@ -1,0 +1,550 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Qoyma ERP\n"
+"PO-Revision-Date: 2026-12-08 11:59\n"
+"Language-Team: Russian\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: store/templates/store/receive.html
+#, python-format
+msgid "%(barcode)s: not in the catalog — create it on the computer"
+msgstr "%(barcode)s: нет в каталоге — создайте товар на компьютере"
+
+#: store/templates/store/mobile/receive.html
+#, python-format
+msgid "%(code)s is not in the catalog"
+msgstr "%(code)s нет в каталоге"
+
+#: store/templates/store/receive.html
+#, python-format
+msgid "%(count)s products"
+msgstr "товаров: %(count)s"
+
+#: store/templates/store/mobile/sell.html
+#, python-format
+msgid "%(error)s — nothing was saved"
+msgstr "%(error)s — ничего не сохранено"
+
+#: store/templates/store/pos.html
+#, python-format
+msgid "%(name)s added from phone (qty %(qty)s)"
+msgstr "%(name)s добавлен с телефона (кол-во %(qty)s)"
+
+#: store/templates/store/receive.html
+#, python-format
+msgid "%(name)s added to the delivery"
+msgstr "%(name)s добавлен в поставку"
+
+#: store/templates/store/mobile/sell.html
+#, python-format
+msgid "%(name)s — %(count)s in cart"
+msgstr "%(name)s — %(count)s в корзине"
+
+#: store/templates/store/receive.html
+#, python-format
+msgid "%(name)s — %(qty)s in this delivery"
+msgstr "%(name)s — %(qty)s в этой поставке"
+
+#: store/templates/store/pos.html store/templates/store/receive.html
+#, python-format
+msgid "%(name)s: qty %(qty)s"
+msgstr "%(name)s: кол-во %(qty)s"
+
+#: store/static/store/js/receipt_scan.js
+#, python-format
+msgid "%(name)s: quantity %(qty)s. Check the purchase price."
+msgstr "%(name)s: количество %(qty)s. Проверьте закупочную цену."
+
+#: store/templates/store/receive.html
+#, python-format
+msgid "Barcode %(barcode)s is not in the catalog."
+msgstr "Штрихкода %(barcode)s нет в каталоге."
+
+#: store/templates/store/mobile/sell.html
+#: store/templates/store/mobile/stock.html
+#, python-format
+msgid "Barcode %(code)s is not in the catalog"
+msgstr "Штрихкода %(code)s нет в каталоге"
+
+#: store/static/store/js/phone_camera.js
+msgid "Camera access is denied. iPhone: Settings → Safari → Camera → «Allow», then reload the page."
+msgstr "Доступ к камере запрещён. iPhone: Настройки → Safari → Камера → «Разрешить», затем обновите страницу."
+
+#: store/static/store/js/phone_camera.js
+#, python-format
+msgid "Camera is scanning… frames: %(count)s"
+msgstr "Камера сканирует… кадров: %(count)s"
+
+#: store/static/store/app/camera.js
+msgid "Camera library did not load. Reload the page."
+msgstr "Библиотека камеры не загрузилась. Обновите страницу."
+
+#: store/static/store/js/phone_camera.js
+msgid "Camera not found."
+msgstr "Камера не найдена."
+
+#: store/static/store/app/camera.js
+msgid "Camera permission denied."
+msgstr "Доступ к камере запрещён."
+
+#: store/static/store/js/phone_camera.js
+#, python-format
+msgid "Camera unavailable (%(name)s: %(message)s)."
+msgstr "Камера недоступна (%(name)s: %(message)s)."
+
+#: store/templates/store/mobile/sell.html store/templates/store/pos.html
+msgid "Cart is empty"
+msgstr "Корзина пуста"
+
+#: store/templates/store/mobile/sell.html
+msgid "Cashier"
+msgstr "Кассир"
+
+#: store/static/store/js/adjust_stock.js
+#, python-format
+msgid "Change %(change)s · Stock after posting %(after)s"
+msgstr "Изменение %(change)s · Остаток после проведения %(after)s"
+
+#: store/templates/store/mobile/sell.html
+msgid "Close"
+msgstr "Закрыть"
+
+#: store/static/store/js/phone_camera.js
+msgid "Code sent. Waiting for confirmation…"
+msgstr "Код отправлен. Ожидаем подтверждения…"
+
+#: store/static/store/js/receipt_phone.js
+msgid "Connection error."
+msgstr "Ошибка соединения."
+
+#: store/static/store/js/phone_camera.js
+msgid "Connection lost. Log in as the same user as on the computer."
+msgstr "Соединение прервано. Войдите под тем же пользователем, что на компьютере."
+
+#: store/static/store/js/receipt_scan.js
+msgid "Could not add a row. Check the line limit."
+msgstr "Не удалось добавить строку. Проверьте лимит позиций."
+
+#: store/static/store/app/camera.js
+msgid "Could not start the camera."
+msgstr "Не удалось включить камеру."
+
+#: store/templates/store/receive.html
+msgid "Create this product"
+msgstr "Создать этот товар"
+
+#: store/static/store/js/receipt_scan.js
+msgid "Enter a 13-digit barcode."
+msgstr "Введите штрихкод из 13 цифр."
+
+#: store/templates/store/pos.html
+#, python-format
+msgid "Error: %(error)s (nothing was saved — transaction rolled back)"
+msgstr "Ошибка: %(error)s (ничего не сохранено — транзакция отменена)"
+
+#: store/templates/store/receive.html
+msgid "Expiry date"
+msgstr "Срок годности"
+
+#: store/static/store/js/receipt_scan.js
+msgid "Fix the quantity in the product row before scanning."
+msgstr "Исправьте количество в строке товара перед сканированием."
+
+#: store/templates/store/mobile/sell.html
+msgid "Less"
+msgstr "Меньше"
+
+#: store/templates/store/mobile/sell.html
+msgid "More"
+msgstr "Больше"
+
+#: store/templates/store/receive.html
+#, python-format
+msgid "New product %(name)s added — enter quantity and price."
+msgstr "Новый товар %(name)s добавлен — введите количество и цену."
+
+#: store/static/store/js/phone_camera.js
+msgid "No confirmation. Open the POS or receiving tab and send again."
+msgstr "Нет подтверждения. Откройте вкладку кассы или прихода и повторите отправку."
+
+#: store/templates/store/mobile/sell.html
+msgid "No connection to the server. Try again."
+msgstr "Нет связи с сервером. Попробуйте снова."
+
+#: store/static/store/js/phone_camera.js
+msgid "Only EAN-13 barcodes (13 digits) are supported."
+msgstr "Поддерживаются штрихкоды EAN-13 (13 цифр)."
+
+#: store/templates/store/mobile/sell.html
+msgid "Payment"
+msgstr "Оплата"
+
+#: store/static/store/js/receipt_phone.js
+msgid "Phone disconnected."
+msgstr "Телефон отключён."
+
+#: store/templates/store/pos.html
+#, python-format
+msgid "Phone scan: product %(barcode)s not found"
+msgstr "Сканирование телефоном: товар %(barcode)s не найден"
+
+#: store/static/store/app/camera.js
+msgid "Point the camera at a barcode"
+msgstr "Наведите камеру на штрихкод"
+
+#: store/templates/store/pos.html
+#, python-format
+msgid "Product \"%(name)s\" not found — pick one from the list"
+msgstr "Товар «%(name)s» не найден — выберите из списка"
+
+#: store/templates/store/receive.html
+#, python-format
+msgid "Product \"%(name)s\" not found — pick one from the list."
+msgstr "Товар «%(name)s» не найден — выберите из списка."
+
+#: store/static/store/js/receipt_scan.js
+msgid "Product not found. Create the product with «+» next to Product, then scan again after opening a new receipt form. Do not reload an unsaved receipt."
+msgstr "Товар не найден. Создайте карточку товара через «+» рядом с Product, затем отсканируйте снова после открытия новой формы прихода. Не перезагружайте несохранённый приход."
+
+#: store/templates/store/pos.html
+msgid "Product not in the catalog"
+msgstr "Товара нет в каталоге"
+
+#: store/templates/store/receive.html
+#, python-format
+msgid "Purchase price for %(name)s"
+msgstr "Закупочная цена: %(name)s"
+
+#: store/templates/store/pos.html
+msgid "Quantity must be greater than 0"
+msgstr "Количество должно быть больше 0"
+
+#: store/templates/store/receive.html
+msgid "Quantity must be greater than 0."
+msgstr "Количество должно быть больше 0."
+
+#: store/templates/store/receive.html
+#, python-format
+msgid "Quantity of %(name)s"
+msgstr "Количество: %(name)s"
+
+#: store/templates/store/mobile/sell.html
+msgid "Ready for the next customer."
+msgstr "Готово к следующему покупателю."
+
+#: store/templates/store/mobile/sell.html
+msgid "Receipt"
+msgstr "Чек"
+
+#: store/templates/store/mobile/sell.html
+#, python-format
+msgid "Receipt #%(id)s"
+msgstr "Чек №%(id)s"
+
+#: store/static/store/js/phone_camera.js
+#, python-format
+msgid "Recognized %(barcode)s. Sending…"
+msgstr "Распознан %(barcode)s. Отправляем…"
+
+#: store/templates/store/receive.html
+msgid "Remove"
+msgstr "Убрать"
+
+#: store/templates/store/mobile/sell.html
+#, python-format
+msgid "Sale #%(id)s completed"
+msgstr "Продажа №%(id)s завершена"
+
+#: store/templates/store/pos.html
+#, python-format
+msgid "Sale #%(id)s completed. Total: %(total)s ₸."
+msgstr "Продажа №%(id)s завершена. Итого: %(total)s ₸."
+
+#, python-format
+msgid "Sale #%(id)s completed. Total: %(total)s ₸. Stock updated — reloading…"
+msgstr "Продажа №%(id)s завершена. Итого: %(total)s ₸. Остатки обновлены — перезагрузка…"
+
+#: store/templates/store/mobile/sell.html
+msgid "Scan"
+msgstr "Сканировать"
+
+#: store/static/store/js/receipt_phone.js
+msgid "Scan the QR code with the phone camera and log in as the same user."
+msgstr "Отсканируйте QR-код камерой телефона и войдите под тем же пользователем."
+
+#: store/templates/store/receive.html
+msgid "Scan with this device's camera"
+msgstr "Сканировать камерой этого устройства"
+
+#: store/static/store/js/phone_camera.js
+msgid "Scanner is on: point at the barcodes one by one (15–25 cm, across the red line)."
+msgstr "Сканер работает: наводите на штрихкоды по очереди (15–25 см, поперёк красной линии)."
+
+#: store/templates/store/mobile/sell.html
+msgid "Stop"
+msgstr "Стоп"
+
+#: store/templates/store/receive.html
+msgid "Stop camera"
+msgstr "Остановить камеру"
+
+#: store/templates/store/mobile/sell.html
+msgid "Thank you for your purchase!"
+msgstr "Спасибо за покупку!"
+
+#: store/static/store/js/phone_camera.js
+msgid "The camera does not support the required mode."
+msgstr "Камера не поддерживает нужный режим."
+
+#: store/static/store/js/phone_camera.js
+msgid "The camera is on but sends no picture. Press «Turn on camera» again or open the page in Safari."
+msgstr "Камера включилась, но не передаёт изображение. Нажмите «Включить камеру» ещё раз или откройте страницу в Safari."
+
+#: store/static/store/js/phone_camera.js
+msgid "The camera is used by another app. Close it and try again."
+msgstr "Камера занята другим приложением. Закройте его и попробуйте снова."
+
+#: store/static/store/js/phone_camera.js
+msgid "The camera library did not load. Reload the page."
+msgstr "Не загрузилась библиотека камеры. Обновите страницу."
+
+#: store/static/store/app/camera.js
+msgid "The camera needs HTTPS (or localhost). Type or pick the product instead."
+msgstr "Камере нужен HTTPS (или localhost). Введите или выберите товар вручную."
+
+#: store/static/store/js/phone_camera.js
+msgid "The camera needs HTTPS. Open the secure (HTTPS) link."
+msgstr "Камера требует HTTPS. Откройте защищённую ссылку (HTTPS)."
+
+#: store/static/store/js/adjust_stock.js
+msgid "The count matches the recorded balance. No adjustment is needed."
+msgstr "Пересчёт совпадает с учётным остатком. Корректировка не нужна."
+
+#: store/static/store/js/receipt_phone.js
+msgid "The phone needs an HTTPS address. Set SCANNER_PUBLIC_BASE_URL and ALLOWED_HOSTS as described in the README. localhost works only on the Mac."
+msgstr "Для телефона нужен HTTPS-адрес. Настройте SCANNER_PUBLIC_BASE_URL и ALLOWED_HOSTS по README. localhost доступен только на Mac."
+
+#: store/static/store/js/adjust_stock.js
+msgid "The quantity to remove exceeds the stock on hand."
+msgstr "Количество для списания больше текущего остатка."
+
+#: store/static/store/js/adjust_stock.js
+msgid "The resulting balance exceeds the stock limit."
+msgstr "Итоговый остаток превышает допустимый предел."
+
+#: store/templates/store/mobile/sell.html
+msgid "Total"
+msgstr "Итого"
+
+#: store/static/store/js/phone_camera.js
+msgid "Turning on the camera…"
+msgstr "Включаем камеру…"
+
+#: store/templates/store/receive.html
+msgid "Type a barcode or a product name first."
+msgstr "Сначала введите штрихкод или название товара."
+
+#: store/static/store/js/phone_camera.js
+msgid "error"
+msgstr "ошибка"
+
+#: store/templates/store/mobile/receive.html
+#: store/templates/store/mobile/sell.html
+#, python-format
+msgid "in stock %(qty)s"
+msgstr "остаток %(qty)s"
+
+#: store/templates/store/pos.html store/templates/store/receive.html
+#, python-format
+msgid "in stock %(stock)s"
+msgstr "в наличии %(stock)s"
+
+#: store/templates/store/receive.html
+msgid "you will come back here with it in the list."
+msgstr "вы вернётесь сюда, и он будет в списке."
+
+#: store/static/store/js/phone_camera.js
+#, python-format
+msgid "✓ Added. %(message)s"
+msgstr "✓ Добавлено. %(message)s"
+
+#: store/static/store/js/phone_camera.js
+#, python-format
+msgid "✗ Not added: %(message)s"
+msgstr "✗ Не добавлено: %(message)s"
+
+#: store/static/store/js/phone_camera.js
+msgid "🔇 Tap the screen to turn on sound"
+msgstr "🔇 Коснитесь экрана, чтобы включить звук"
+
+msgid "Phone connected. Scan products with the phone."
+msgstr "Телефон подключён. Сканируйте товары телефоном."
+
+#: store/templates/store/mobile/product_new.html
+#: store/templates/store/product_form.html
+#, javascript-format, python-format
+msgid "%(code)s is already in the catalog: %(name)s. Open it"
+msgstr "%(code)s уже есть в каталоге: %(name)s. Открыть"
+
+#: store/templates/store/mobile/product_new.html
+#: store/templates/store/product_form.html
+#, javascript-format, python-format
+msgid "Barcode %(code)s scanned. Now enter the name and price."
+msgstr "Штрихкод %(code)s отсканирован. Теперь введите название и цену."
+
+#: store/templates/store/mobile/stock.html
+#, javascript-format, python-format
+msgid "Add product %(code)s"
+msgstr "Добавить товар %(code)s"
+
+#: store/templates/store/product_form.html
+msgid "Scan barcode"
+msgstr "Сканировать штрихкод"
+
+#, python-format
+msgid "Added to receipt. %(message)s"
+msgstr "Добавлено в приёмку. %(message)s"
+
+msgid "Automatic"
+msgstr "Автоматически"
+
+#, python-format
+msgid "Camera %(number)s"
+msgstr "Камера %(number)s"
+
+msgid "Camera access is unavailable in this browser. Enter the barcode manually."
+msgstr "В этом браузере камера недоступна. Введите штрихкод вручную."
+
+msgid "Camera access was denied. Allow it in your browser’s site settings and try again."
+msgstr "Доступ к камере запрещён. Разрешите его в настройках сайта и повторите попытку."
+
+msgid "Camera scanning requires an HTTPS address your phone can reach. Follow the scanner setup instructions in the README."
+msgstr "Для сканирования нужен доступный с телефона HTTPS-адрес. Следуйте инструкции в README."
+
+msgid "Camera stopped."
+msgstr "Камера остановлена."
+
+msgid "Camera stopped. Start it again to continue."
+msgstr "Камера остановлена. Запустите её снова."
+
+msgid "Connection lost. Reconnecting…"
+msgstr "Связь потеряна. Подключаемся…"
+
+msgid "Connection restored."
+msgstr "Связь восстановлена."
+
+msgid "Correct the quantity on the product line before scanning again."
+msgstr "Исправьте количество в строке товара перед повторным сканированием."
+
+msgid "Could not add a receipt line. Check the line limit."
+msgstr "Не удалось добавить строку приёмки. Проверьте лимит строк."
+
+msgid "Could not confirm whether the sale was completed."
+msgstr "Не удалось подтвердить завершение продажи."
+
+msgid "Could not connect your phone. Try again."
+msgstr "Не удалось подключить телефон. Повторите попытку."
+
+msgid "Could not look up the barcode. Scan again."
+msgstr "Не удалось проверить штрихкод. Отсканируйте снова."
+
+msgid "Creating a pairing link…"
+msgstr "Создаём ссылку подключения…"
+
+msgid "Hide pairing link"
+msgstr "Скрыть ссылку подключения"
+
+msgid "Line up the barcode with the red line."
+msgstr "Совместите штрихкод с красной линией."
+
+msgid "No camera was found. Connect a camera or enter the barcode manually."
+msgstr "Камера не найдена. Подключите её или введите штрихкод вручную."
+
+msgid "Open the scanner over HTTPS to use the camera, or enter the barcode manually."
+msgstr "Откройте сканер по HTTPS для работы с камерой или введите штрихкод вручную."
+
+msgid "Product not found. Use the + button next to Product to add it to the catalog, then scan again."
+msgstr "Товар не найден. Нажмите + рядом с полем товара, добавьте его в каталог и отсканируйте снова."
+
+#, python-format
+msgid "Receipt quantity for %(name)s is now %(qty)s. Check the purchase price."
+msgstr "Количество в приёмке для «%(name)s» теперь %(qty)s. Проверьте закупочную цену."
+
+msgid "Reconnect your phone to resume scanning."
+msgstr "Подключите телефон заново для продолжения сканирования."
+
+msgid "Scan the QR code and sign in with the same account."
+msgstr "Отсканируйте QR-код и войдите под той же учётной записью."
+
+msgid "Show pairing link"
+msgstr "Показать ссылку подключения"
+
+msgid "Starting the camera…"
+msgstr "Запускаем камеру…"
+
+msgid "The camera could not start. Try again or enter the barcode manually."
+msgstr "Камера не запустилась. Повторите попытку или введите штрихкод вручную."
+
+msgid "The camera disconnected. Restart it or enter the barcode manually."
+msgstr "Камера отключилась. Перезапустите её или введите штрихкод вручную."
+
+msgid "The camera may be in use. Close other apps using it and try again."
+msgstr "Возможно, камера занята. Закройте другие приложения с камерой и повторите попытку."
+
+msgid "The camera stopped sending video. Restart it or choose another camera."
+msgstr "Видео с камеры прервалось. Перезапустите её или выберите другую."
+
+msgid "The connection was interrupted. Check your connection and try again."
+msgstr "Связь прервалась. Проверьте подключение и повторите попытку."
+
+msgid "The scanner couldn’t load. Refresh the page or enter the barcode manually."
+msgstr "Сканер не загрузился. Обновите страницу или введите штрихкод вручную."
+
+msgid "The scanner couldn’t read the camera feed. Restart the camera or enter the barcode manually."
+msgstr "Сканер не получил видео. Перезапустите камеру или введите штрихкод вручную."
+
+msgid "The session has ended. Connect the phone again."
+msgstr "Сеанс завершён. Подключите телефон снова."
+
+msgid "pcs"
+msgstr "шт."
+
+msgid "kg"
+msgstr "кг"
+
+msgid "L"
+msgstr "л"
+
+#, python-format
+msgid "Choose %s by selecting them and then select the \"Choose\" arrow button."
+msgstr "Выберите %s и нажмите стрелку вправо."
+
+#, python-format
+msgid "Choose all %s"
+msgstr "Выбрать все — %s"
+
+#, python-format
+msgid "Choose selected %s"
+msgstr "Добавить выбранные — %s"
+
+#, python-format
+msgid "Remove selected %s"
+msgstr "Убрать выбранные — %s"
+
+#, python-format
+msgid "Chosen %s"
+msgstr "Выбрано — %s"
+
+#, python-format
+msgid "Remove %s by selecting them and then select the \"Remove\" arrow button."
+msgstr "Выберите %s и нажмите стрелку влево."
+
+#, python-format
+msgid "Remove all %s"
+msgstr "Убрать все — %s"
+

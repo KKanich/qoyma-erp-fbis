@@ -1,0 +1,31 @@
+{% extends 'store/customer/base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Customer history" %}{% endblock %}
+{% block content %}
+<p class="breadcrumb"><a href="{% url 'commerce:crm' %}">{% trans "Customers" %}</a></p>
+<h1>{{ profile.user.get_full_name|default:profile.user.username }}</h1>
+<p>{{ profile.user.username }}</p>
+<section class="panel group-panel">
+  <h2>{% trans "Customer group" %}</h2>
+  <form method="post" class="filter compact-filter">
+    {% csrf_token %}
+    <label for="{{ form.group.id_for_label }}">{% trans "Group" %} {{ form.group }}{{ form.group.errors }}</label>
+    <button type="submit" class="button">{% trans "Save group" %}</button>
+  </form>
+  <p>{% trans "Group changes apply to future pickup orders." %}</p>
+</section>
+<h2>{% trans "Order history" %}</h2>
+{% if page %}
+  <ul class="entries">
+    {% for order in page %}
+      <li><a class="entry" href="{% url 'commerce:fulfillment_detail' order.pk %}">
+        <div><strong>{% trans "Order #" %}{{ order.pk }}</strong><span>{{ order.created_at|date:'d.m.Y H:i' }}</span></div>
+        <div><span class="status {{ order.status }}">{{ order.get_status_display }}</span><strong>{{ order.total_amount|floatformat:2 }} ₸</strong></div>
+      </a></li>
+    {% endfor %}
+  </ul>
+  {% include 'store/customer/pagination.html' %}
+{% else %}
+  <p class="panel">{% trans "This customer has no orders yet." %}</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'store/customer/base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Customers" %}{% endblock %}
+{% block content %}
+<h1>{% trans "Customers" %}</h1>
+<p>{% blocktrans with rate=regulars_discount|floatformat:-2 %}Regulars receive a {{ rate }}% discount automatically on new pickup orders.{% endblocktrans %}</p>
+<form class="filter" method="get" role="search">
+  <label>{% trans "Find a customer" %}<input name="q" type="search" value="{{ query }}" maxlength="100" placeholder="{% trans "Name or username" %}"></label>
+  <label>{% trans "Group" %}
+    <select name="group">
+      <option value="">{% trans "All groups" %}</option>
+      {% for value, label in groups %}<option value="{{ value }}"{% if value == selected_group %} selected{% endif %}>{% trans label %}</option>{% endfor %}
+    </select>
+  </label>
+  <button type="submit" class="button">{% trans "Filter" %}</button>
+</form>
+{% if page %}
+  <ul class="entries">
+    {% for profile in page %}
+      <li><a class="entry" href="{% url 'commerce:crm_detail' profile.user_id %}">
+        <div><strong>{{ profile.user.get_full_name|default:profile.user.username }}</strong><span>{{ profile.user.username }}</span></div>
+        <div><span>{{ profile.get_group_display }}</span><strong>{% trans "Orders" %} · {{ profile.order_count }}</strong></div>
+      </a></li>
+    {% endfor %}
+  </ul>
+  {% include 'store/customer/pagination.html' with extra_filter_key='group' extra_filter_value=selected_group %}
+{% else %}
+  <p class="panel">{% trans "No customers match this filter." %}</p>
+{% endif %}
+{% endblock %}

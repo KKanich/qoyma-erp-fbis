@@ -1,0 +1,15 @@
+{% extends 'store/mobile/base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Staff" %}{% endblock %}
+{% block back %}<a class="back" href="{% url 'app_staff' %}" aria-label="{% trans "Back" %}">‹</a>{% endblock %}
+{% block heading %}{% if person %}{{ person.username }}{% else %}{% trans "New account" %}{% endif %}{% endblock %}
+{% block content %}
+<form method="post" class="card">{% csrf_token %}
+  {{ form.non_field_errors }}
+  {% for field in form %}
+    <div class="field">{{ field.label_tag }}{{ field }}{{ field.errors }}</div>
+  {% endfor %}
+  <p class="muted">{% trans "The role sets the permissions: Cashier sells; Manager also receives goods, controls stock and reads reports; Admin also manages staff." %}</p>
+  <button class="btn primary" type="submit">{% trans "Save" %}</button>
+</form>
+{% endblock %}

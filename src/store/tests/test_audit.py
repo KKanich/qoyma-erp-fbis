@@ -28,7 +28,7 @@ class StockMovementModelAndSchemaTests(TestCase):
     def setUp(self):
         self.manager = User.objects.create_user('ledger-manager', role='Manager')
         self.supplier = Supplier.objects.create(name='Ledger supplier', phone='123')
-        self.product = make_product(barcode='0123456789012', name='Original Milk')
+        self.product = make_product(unit='L', barcode='0123456789012', name='Original Milk')
 
     def test_stock_movement_check_constraint_rejects_invalid_rows(self):
         sale = Sale.objects.create(cashier=self.manager, total_amount=Decimal('550.00'))
@@ -140,7 +140,7 @@ class StockAdjustmentViewTests(TestCase):
         self.manager = User.objects.create_user('adj-manager', role='Manager')
         self.cashier = User.objects.create_user('adj-cashier', role='Cashier')
         self.supplier = Supplier.objects.create(name='Adj supplier', phone='123')
-        self.product = make_product(barcode='4870000000011', quantity=Decimal('20.00'))
+        self.product = make_product(unit='L', barcode='4870000000011', quantity=Decimal('20.00'))
         self.url = reverse('adjust_stock', args=[self.product.pk])
 
     def test_upward_and_zero_adjustments_and_admin_access(self):
@@ -311,7 +311,7 @@ class InventoryAuditAndExcelTests(TestCase):
         self.assertEqual(empty_ws.title, 'Inventory audit')
         self.assertEqual(empty_ws.max_row, 4)
         self.assertEqual(empty_ws.freeze_panes, 'C5')
-        self.assertEqual(empty_ws.auto_filter.ref, 'A4:J4')
+        self.assertEqual(empty_ws.auto_filter.ref, 'A4:K4')
 
         # 1. Receipt via receive_stock
         receipt = receive_stock(self.manager, self.supplier, [{
@@ -337,22 +337,22 @@ class InventoryAuditAndExcelTests(TestCase):
         res = self.client.get(reverse('inventory_xlsx'))
         ws = load_workbook(BytesIO(res.content)).active
         self.assertEqual(ws.max_row, 7)
-        self.assertEqual(ws.auto_filter.ref, 'A4:J7')
+        self.assertEqual(ws.auto_filter.ref, 'A4:K7')
         self.assertEqual(ws['A4'].value, 'Entry')
         self.assertEqual(ws['J4'].value, 'Source or reason')
 
         # Ascending posting order: Receipt -> Sale -> Adjustment
         self.assertEqual([c.value for c in ws[5]][2:], [
             'Leading Zero Milk', '0012345678901', 'Receipt', 20.0, 5.0, 25.0,
-            'audit-manager', f'Receipt #{receipt.pk}',
+            'audit-manager', f'Stock receipt #{receipt.pk}', 'pcs',
         ])
         self.assertEqual([c.value for c in ws[6]][2:], [
             'Leading Zero Milk', '0012345678901', 'Sale', 25.0, -3.0, 22.0,
-            'audit-cashier', f'Sale #{sale_id}',
+            'audit-cashier', f'Sale #{sale_id}', 'pcs',
         ])
         self.assertEqual([c.value for c in ws[7]][2:], [
             'Leading Zero Milk', '0012345678901', 'Adjustment', 22.0, -1.0, 21.0,
-            'audit-manager', '=1+1 damaged',
+            'audit-manager', '=1+1 damaged', 'pcs',
         ])
         for row in (5, 6, 7):
             self.assertEqual(ws.cell(row, 2).number_format, 'yyyy-mm-dd hh:mm:ss')
@@ -374,7 +374,7 @@ class LedgerIntegrationWithCheckoutReceiptsAdminCatalogSeedTests(TestCase):
         self.manager = User.objects.create_user('flow-manager', password='pw', role='Manager')
         self.cashier = User.objects.create_user('flow-cashier', password='pw', role='Cashier')
         self.supplier = Supplier.objects.create(name='Flow supplier', phone='123')
-        self.product = make_product(barcode='4870000000012', quantity=Decimal('20.00'))
+        self.product = make_product(unit='L', barcode='4870000000012', quantity=Decimal('20.00'))
 
     def test_multiline_checkout_and_failed_receipt_ledger_atomicity(self):
         self.client.force_login(self.cashier)
@@ -495,14 +495,14 @@ class LedgerIntegrationWithCheckoutReceiptsAdminCatalogSeedTests(TestCase):
         milk = Product.objects.get(pk=self.product.pk)
         self.assertEqual(milk.quantity, Decimal('20.00'))
 
-        # Adjust Milk from 20 -> 15 and mutate sale_price; delete another demo product.
+        # Adjust Milk from 20 -> 15 and change the price. Make another original SKU absent without deleting its batches.
         self.client.force_login(self.manager)
         self.client.post(reverse('adjust_stock', args=[milk.pk]), {
             'expected': '20.00', 'last_movement': '0',
             'counted': '15.00', 'reason': 'Demo count before re-seed',
         })
         Product.objects.filter(pk=milk.pk).update(sale_price=Decimal('999.00'))
-        Product.objects.get(barcode='4870000000333').delete()
+        Product.objects.filter(barcode='4870000000333').update(barcode='2900000000001')
 
         # Re-running seed_demo updates catalog details & recreates missing items,
         # while preserving Milk's adjusted stock quantity and StockMovement history.

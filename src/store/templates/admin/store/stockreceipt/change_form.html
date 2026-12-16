@@ -1,28 +1,30 @@
 {% extends "admin/change_form.html" %}
-{% load static %}
+{% load static i18n %}
 {% block field_sets %}
-{% if not original.posted and not is_popup and has_change_permission or add %}
+{% if receipt_scanner_enabled %}
 <fieldset class="module aligned">
-  <h2>Приёмка по штрихкоду</h2>
+  <h2>{% trans "Receipt scanner" %}</h2>
   <div class="form-row">
-    <label for="receipt-barcode">Штрихкод:</label>
-    <input id="receipt-barcode" type="text" inputmode="numeric" autocomplete="off" maxlength="13" placeholder="Сканируйте и нажмите Enter">
-    <button type="button" id="receipt-scan">Добавить товар</button>
-    <p class="help">Повторное сканирование добавляет 1 к количеству. Укажите закупочную цену в строке товара. Остаток изменится только после Save.</p>
+    <label for="receipt-barcode">{% trans "Barcode" %}</label>
+    <input id="receipt-barcode" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" data-product-url="{% url 'scanner_product' %}" placeholder="{% trans "Scan and press Enter" %}">
+    <button type="button" id="receipt-scan">{% trans "Add product" %}</button>
+    <p class="help">{% trans "Select the barcode field before scanning. Set your USB or Bluetooth scanner to keyboard mode with an Enter suffix. Each repeat scan adds one unit. Enter the purchase price and save the receipt." %}</p>
     <p id="receipt-scan-status" role="status" aria-live="polite"></p>
   </div>
   <div class="form-row" id="phone-pairing" data-create-url="{% url 'scanner_create' %}" data-receipt-id="{{ original.pk|default:'' }}">
-    <button type="button" id="phone-connect">Подключить телефон</button>
-    <button type="button" id="phone-disconnect" hidden>Отключить телефон</button>
-    <p id="phone-status" role="status" aria-live="polite">Сканируйте камерой телефона — товары появятся в этой форме на Mac.</p>
+    <button type="button" id="phone-connect">{% trans "Connect phone" %}</button>
+    <button type="button" id="phone-disconnect" hidden>{% trans "Disconnect phone" %}</button>
+    <button type="button" id="phone-show-qr" aria-controls="phone-pair-details" aria-expanded="false" hidden>{% trans "Show pairing link" %}</button>
+    <p id="phone-status" role="status" aria-live="polite">{% trans "Scan with your phone's camera to add products to this receipt." %}</p>
     <div id="phone-pair-details" hidden>
-      <img id="phone-qr" width="220" height="220" alt="QR-код подключения телефона" style="background:white;padding:8px">
-      <p><a id="phone-link" target="_blank" rel="noopener">Открыть сканер телефона</a></p>
-      <p class="help">Откройте ссылку на телефоне и войдите под тем же пользователем. Связь действует 30 минут. Держите эту вкладку Mac открытой.</p>
+      <img id="phone-qr" width="220" height="220" alt="{% trans "QR code for connecting the phone" %}" style="background:white;padding:8px">
+      <p><a id="phone-link" target="_blank" rel="noopener">{% trans "Open the phone scanner" %}</a></p>
+      <p class="help">{% trans "Open the link on your phone and sign in with the same account. The session lasts 30 minutes. Keep this receipt tab open while scanning." %}</p>
     </div>
   </div>
 </fieldset>
 {{ receipt_scan_products|json_script:"receipt-scan-products" }}
+<script src="{% url 'javascript-catalog' %}" defer></script>
 <script src="{% static 'store/js/receipt_scan.js' %}" defer></script>
 <script src="{% static 'store/js/receipt_phone.js' %}" defer></script>
 {% endif %}

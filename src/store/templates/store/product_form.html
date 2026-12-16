@@ -1,12 +1,64 @@
 {% extends 'store/catalog_base.html' %}
+{% load i18n static %}
+{% block extra_head %}{% if not product.pk %}<style>
+  .scan-row {display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:12px}
+  .cam {position:relative; max-width:480px; border-radius:12px; overflow:hidden; background:#000; margin-bottom:12px}
+  .cam video {width:100%; display:block}
+  .cam .aim {position:absolute; left:10%; right:10%; top:50%; height:2px; background:#ff4d4d; box-shadow:0 0 8px #ff4d4d}
+  .cam[hidden] {display:none}
+</style>{% endif %}{% endblock %}
+{% block title %}{% if product.pk %}{% blocktrans trimmed with name=product.local_name %}Edit {{ name }}{% endblocktrans %}{% else %}{% trans "New product" %}{% endif %}{% endblock %}
 {% block content %}
+<script src="{% static 'store/js/quantity.js' %}"></script>
 <section class="editor">
-  <h1>{% if product.pk %}Edit {{ product.name }}{% else %}New product{% endif %}</h1>
-  <p class="muted">New products start with zero stock. Use Receive stock to record deliveries. Categories and suppliers are maintained in the admin panel.</p>
+  <h1>{% if product.pk %}{% blocktrans trimmed with name=product.local_name %}Edit {{ name }}{% endblocktrans %}{% else %}{% trans "New product" %}{% endif %}</h1>
+  <p class="muted">{% trans "New products start with zero stock. Use Receive stock to record deliveries. Categories and suppliers are maintained in the admin panel." %}</p>
+  {% if not product.pk %}
+  <div class="scan-row"><button type="button" id="scan">📷 {% trans "Scan barcode" %}</button>
+    <span class="muted" id="scan-status" role="status" aria-live="polite"></span></div>
+  <div class="cam" id="cam" hidden><video id="video" autoplay playsinline muted></video><span class="aim"></span></div>
+  {% endif %}
   <form method="post">{% csrf_token %}
     {{ form.non_field_errors }}
     {% for field in form %}<div class="field">{{ field.label_tag }}{{ field }}{{ field.errors }}</div>{% endfor %}
-    <button type="submit" class="primary">Save product</button> <a href="{% url 'product_list' %}">Cancel</a>
+    <button type="submit" class="primary">{% trans "Save product" %}</button> <a href="{% url 'product_list' %}">{% trans "Cancel" %}</a>
   </form>
 </section>
+{% if not product.pk %}
+<script src="{% url 'javascript-catalog' %}"></script>
+<script src="{% static 'store/vendor/zxing-browser.min.js' %}"></script>
+<script src="{% static 'store/app/camera.js' %}"></script>
+<script>
+  // Desktop: the laptop/USB camera reads the barcode into the field (camera works on localhost or HTTPS).
+  // A code that is already in the catalog links to the existing card instead of creating a duplicate.
+  (() => {
+    const scan = document.getElementById('scan'), cam = document.getElementById('cam');
+    const barcode = document.getElementById('id_barcode'), status = document.getElementById('scan-status');
+    const say = t => { status.textContent = t; };
+    const editUrl = id => '{% url "product_edit" 0 %}'.replace('/0/', `/${id}/`);
+    function closeCamera() { QoymaCamera.stop(); cam.hidden = true; scan.textContent = '📷 ' + gettext('Scan barcode'); }
+    async function onCode(code) {
+      closeCamera();
+      barcode.value = code;
+      status.textContent = '';
+      const res = await fetch('{% url "app_find" %}?code=' + encodeURIComponent(code));
+      if (res.ok) {
+        const found = await res.json();
+        const link = document.createElement('a');
+        link.href = editUrl(found.id);
+        link.textContent = interpolate(gettext('%(code)s is already in the catalog: %(name)s. Open it'), {code: code, name: found.name}, true);
+        status.append(link);
+      } else {
+        say(interpolate(gettext('Barcode %(code)s scanned. Now enter the name and price.'), {code: code}, true));
+        document.getElementById('id_name').focus();
+      }
+    }
+    scan.addEventListener('click', async () => {
+      if (QoymaCamera.isOn()) { closeCamera(); return; }
+      cam.hidden = false; scan.textContent = gettext('Stop camera');
+      if (!await QoymaCamera.start(document.getElementById('video'), onCode, say)) closeCamera();
+    });
+  })();
+</script>
+{% endif %}
 {% endblock %}

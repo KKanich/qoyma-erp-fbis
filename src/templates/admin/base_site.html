@@ -1,0 +1,15 @@
+{% extends "admin/base_site.html" %}
+{% block extrastyle %}
+  {{ block.super }}
+  <style>
+    #header .lang-switch { display:inline-flex; gap:3px; margin:4px 0; vertical-align:middle }
+    #header .lang-switch button { padding:5px 8px; background:transparent; color:var(--header-link-color); border:1px solid currentColor; border-radius:4px; cursor:pointer }
+    #header .lang-switch .on { background:var(--header-link-color); color:var(--header-bg) }
+    .login #branding { flex-wrap:wrap; justify-content:center; gap:4px; }
+    .login #site-name { flex-basis:100%; text-align:center; }
+  </style>
+{% endblock %}
+{% block branding %}
+  {{ block.super }}
+  {% include "store/_lang.html" %}
+{% endblock %}

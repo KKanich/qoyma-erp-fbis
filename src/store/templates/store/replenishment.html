@@ -1,0 +1,65 @@
+{% extends "store/catalog_base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Replenishment" %}{% endblock %}
+{% block content %}
+<h1>{% trans "Stock and replenishment" %}</h1>
+<p><a href="{% url 'report_page' %}">{% trans "Sales dashboard" %}</a>
+  <a href="{% url 'forecast_page' %}">{% trans "Demand forecast" %}</a>
+  <a href="{% url 'stock_locations' %}">{% trans "Stock locations" %}</a></p>
+<section aria-labelledby="suggestions">
+  <h2 id="suggestions">{% trans "Low-stock reorder suggestions" %}</h2>
+  <p class="muted">{% trans "Suggested quantities keep the minimum stock as a reserve and cover forecast sales during delivery. With limited history, the target is one unit above the minimum. Review incoming stock before placing a supplier order." %}</p>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">{% trans "Product" %}</th><th scope="col">{% trans "Supplier" %}</th>
+      <th scope="col">{% trans "In stock" %}</th><th scope="col">{% trans "Minimum" %}</th>
+      <th scope="col">{% trans "Forecast during lead time" %}</th><th scope="col">{% trans "Suggested units" %}</th></tr></thead>
+    <tbody>{% for row in rows %}
+      <tr><td><a href="{% url 'forecast_page' %}?product={{ row.product.pk }}">{{ row.product.local_name }}</a></td>
+        <td>{{ row.product.supplier.name|default:"—" }}</td><td class="low">{{ row.product.available_quantity|floatformat:"-2" }}</td>
+        <td>{{ row.product.min_quantity|floatformat:"-2" }}</td>
+        <td>{% if row.demand != None %}{% if row.product.unit == "pcs" %}{{ row.demand|floatformat:0 }}{% else %}{{ row.demand|floatformat:2 }}{% endif %} {% trans row.product.unit %}{% else %}{% trans "Minimum-stock fallback" %}{% endif %}</td>
+        <td><strong>{{ row.suggested }} {% trans row.product.unit %}</strong></td></tr>
+    {% empty %}<tr><td colspan="6">{% trans "All products are above minimum" %}</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+<section aria-labelledby="batch-expiry">
+  <h2 id="batch-expiry">{% trans "Batch expiry forecast" %}</h2>
+  <p class="muted">{% trans "This forecast assumes staff transfer backroom stock to the sales floor in time." %}</p>
+  <p class="muted">
+    {% blocktrans with end=expiry_risk.cutoff|date:"Y-m-d" %}Estimated stock left at expiry for batches expiring through {{ end }}. The forecast uses weekday sales, accounts for sales recorded today, and projects earlier-expiring stock being sold first.{% endblocktrans %}
+  </p>
+  {% if expiry_risk.rows %}
+    <div class="scroll"><table>
+      <thead><tr><th scope="col">{% trans "Product" %}</th><th scope="col">{% trans "Batch" %}</th>
+        <th scope="col">{% trans "Location" %}</th><th scope="col">{% trans "Expires" %}</th>
+        <th scope="col">{% trans "Available" %}</th><th scope="col">{% trans "Projected units left at expiry" %}</th></tr></thead>
+      <tbody>{% for row in expiry_risk.rows %}
+        <tr>
+          <th scope="row"><a href="{% url 'stock_locations' %}?q={{ row.balance.lot.product.barcode|urlencode }}&amp;location={{ row.balance.location.code|urlencode }}">{{ row.balance.lot.product.local_name }} · {% trans row.balance.lot.product.unit %}</a></th>
+          <td>#{{ row.balance.lot_id }}</td><td>{% trans row.balance.location.name %}</td>
+          <td><time datetime="{{ row.balance.lot.expiry_date|date:'Y-m-d' }}">{{ row.balance.lot.expiry_date|date:"Y-m-d" }}</time></td>
+          <td>{{ row.available|floatformat:"-2" }}</td><td><strong>{{ row.at_risk|floatformat:"-2" }}</strong></td>
+        </tr>
+      {% endfor %}</tbody>
+    </table></div>
+  {% elif not expiry_risk.candidate_count %}
+    <p>{% trans "No available batches expire in this window." %}</p>
+  {% elif expiry_risk.candidate_count > expiry_risk.without_history_count %}
+    <p>{% trans "The forecast expects the batches it assessed to sell by expiry." %}</p>
+  {% endif %}
+  {% if expiry_risk.without_history_count %}
+    <p class="muted">{% blocktrans count count=expiry_risk.without_history_count with days=minimum_history_days %}{{ count }} batch balance needs more sales history. The model requires {{ days }} completed days of history.{% plural %}{{ count }} batch balances need more sales history. The model requires {{ days }} completed days of history.{% endblocktrans %}</p>
+  {% endif %}
+</section>
+<section aria-labelledby="suppliers">
+  <h2 id="suppliers">{% trans "Suppliers and delivery times" %}</h2>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">{% trans "Supplier" %}</th><th scope="col">{% trans "Phone" %}</th>
+      <th scope="col">{% trans "Lead time (days)" %}</th></tr></thead>
+    <tbody>{% for supplier in suppliers %}
+      <tr><td>{% if perms.store.change_supplier %}<a href="{% url 'admin:store_supplier_change' supplier.pk %}">{{ supplier.name }}</a>{% else %}{{ supplier.name }}{% endif %}</td>
+        <td>{{ supplier.phone }}</td><td>{{ supplier.lead_time_days }}</td></tr>
+    {% empty %}<tr><td colspan="3">{% trans "No suppliers" %}</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+{% endblock %}

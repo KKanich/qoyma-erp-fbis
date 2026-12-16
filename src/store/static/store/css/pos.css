@@ -163,3 +163,106 @@ button.primary {
 .payment-row {
   margin-top: 10px;
 }
+
+/* Product picker: type a name, choose from the list */
+.picker {
+  position: relative;
+  flex: 1;
+  display: flex;
+}
+
+.picker input {
+  flex: 1;
+}
+
+#picker-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  margin: 4px 0 0;
+  padding: 4px;
+  list-style: none;
+  background: #0f1b2d;
+  border: 1px solid #2f4a70;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .45);
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+#picker-list li {
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#picker-list li span {
+  display: block;
+  color: #8fa3bf;
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+#picker-list li:hover,
+#picker-list li[aria-selected="true"] {
+  background: #1f3a5c;
+}
+
+/* Phone scanner pairing */
+.phone-pairing {
+  margin: 10px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+#phone-status {
+  color: #8fa3bf;
+  font-size: 13px;
+}
+
+#phone-pair-details {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+
+#phone-pair-details[hidden] {
+  display: none;
+}
+
+#phone-qr {
+  background: #fff;
+  padding: 6px;
+  border-radius: 8px;
+}
+
+#phone-link {
+  color: #7fc8ff;
+  word-break: break-all;
+}
+
+button.link {
+  background: none;
+  border: 0;
+  color: #7fc8ff;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* Language switch EN / RU / KZ */
+.lang-switch { display: inline-flex; gap: 2px; margin: 0 8px; vertical-align: middle; }
+.lang-switch button { background: transparent; border: 1px solid #2c3f5f; color: #8fa3bf; padding: 3px 7px;
+  font-size: 12px; font-weight: 700; border-radius: 6px; cursor: pointer; }
+.lang-switch button.on { background: #2b6cb0; border-color: #2b6cb0; color: #fff; }
+
+/* Camera scanner on the POS: live preview with an aiming line */
+.pos-cam { position: relative; max-width: 420px; border-radius: 10px; overflow: hidden; background: #000; margin: 0 0 12px; }
+.pos-cam video { width: 100%; display: block; }
+.pos-cam .aim { position: absolute; left: 10%; right: 10%; top: 50%; height: 2px; background: #ff4d4d; box-shadow: 0 0 8px #ff4d4d; }
+.pos-cam .hint { position: absolute; left: 0; right: 0; bottom: 6px; text-align: center; font-size: 13px; color: #fff; text-shadow: 0 1px 3px #000; }
+.pos-cam[hidden] { display: none; }

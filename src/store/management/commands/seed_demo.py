@@ -9,8 +9,10 @@ from django.core.management.base import BaseCommand
 from django.db import transaction
 from django.utils import timezone
 
+from store.catalog_names import fill_names
 from store.models import Category, Product, Supplier, User
 from store.services.roles import apply_role
+from store.services.stock import ensure_opening
 
 
 class Command(BaseCommand):
@@ -18,9 +20,15 @@ class Command(BaseCommand):
 
     @transaction.atomic
     def handle(self, *args, **options):
-        for username, role in [('admin', 'Admin'), ('manager', 'Manager'), ('cashier', 'Cashier')]:
+        staff_accounts = (
+            ('admin', 'Admin', 'Ermek', 'Sultan'),
+            ('manager', 'Manager', 'Miras', 'Tolegen'),
+            ('cashier', 'Cashier', 'Ainur', 'Kenzhe'),
+        )
+        for username, role, first_name, last_name in staff_accounts:
             user, created = User.objects.get_or_create(username=username, defaults={
                 'role': role, 'password': make_password(None), 'is_superuser': role == 'Admin',
+                'first_name': first_name, 'last_name': last_name,
             })
             if created:
                 apply_role(user)
@@ -43,13 +51,16 @@ class Command(BaseCommand):
                     'expiry_date': today + timedelta(days=int(row['days_to_expiry'])),
                 }
                 product, created = Product.objects.get_or_create(
-                    barcode=row['barcode'], defaults={**details, 'quantity': Decimal(row['opening_quantity'])},
+                    barcode=row['barcode'], defaults={**details, 'unit': row['unit'],
+                                                      'quantity': Decimal(row['opening_quantity'])},
                 )
                 if not created:
                     for field, value in details.items():
                         setattr(product, field, value)
                     product.save(update_fields=details.keys())
+                ensure_opening(product)
 
+        fill_names(Category, Product)  # RU / KZ names for the demo catalog
         self.stdout.write(self.style.SUCCESS(
             f'Demo catalog ready: {Product.objects.count()} products, {Category.objects.count()} categories.'
         ))

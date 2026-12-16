@@ -1,0 +1,28 @@
+{% extends 'store/mobile/base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Staff" %}{% endblock %}
+{% block heading %}{% trans "Staff" %}{% endblock %}
+{% block content %}
+<form method="get" class="row" style="margin-bottom:12px">
+  <input class="grow" name="q" value="{{ query }}" placeholder="{% trans "Name or login" %}" aria-label="{% trans "Search name or login" %}">
+  <button class="btn small" type="submit" aria-label="{% trans "Search" %}">🔍</button>
+  <a class="btn small primary" href="{% url 'app_staff_new' %}">+ {% trans "New" %}</a>
+</form>
+<section class="card" style="padding:4px 14px">
+  <ul class="list">
+  {% for u in users %}
+    <li>
+      <a class="item grow" href="{% url 'app_staff_edit' u.pk %}"><div class="grow">
+        <div class="name">{{ u.get_full_name|default:u.username }}</div>
+        <div class="sub">{{ u.username }} · <span class="pill {% if u.role == 'Admin' %}exp{% elif u.role == 'Manager' %}low{% else %}ok{% endif %}">{% trans u.role %}</span>
+        {% if not u.is_active %} · <span class="pill">{% trans "disabled" %}</span>{% endif %}</div></div></a>
+      {% if u.pk != request.user.pk %}
+      <form method="post" action="{% url 'app_staff_toggle' u.pk %}">{% csrf_token %}
+        <button class="btn small {% if u.is_active %}danger{% endif %}">{% if u.is_active %}{% trans "Disable" %}{% else %}{% trans "Enable" %}{% endif %}</button></form>
+      {% endif %}
+    </li>
+  {% empty %}<li class="muted">{% trans "Nobody found." %}</li>{% endfor %}
+  </ul>
+</section>
+<p class="muted">{% trans "Accounts are never deleted: sales keep the cashier's name. Disable an account instead." %}</p>
+{% endblock %}

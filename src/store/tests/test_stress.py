@@ -40,6 +40,8 @@ from store.models import (
 )
 from store.reporting.sales import daily_sales_summary
 from store.services.receiving import receive_stock
+from store.services.stock import BACKROOM, SALES_FLOOR, transfer
+from store.stock_models import StockBalance, StockLot
 
 
 def make_barcode(num: int) -> str:
@@ -61,6 +63,7 @@ class ParameterStressTests(TestCase):
         self.future = self.today + timedelta(days=30)
 
         self.milk = Product.objects.create(
+            unit='L',
             barcode='4870000000011',
             name='Milk 2.5% 1L',
             category=self.dairy,
@@ -85,7 +88,7 @@ class ParameterStressTests(TestCase):
     def _valid_product_payload(self, **overrides):
         data = {
             'barcode': '4870000000999',
-            'name': 'Stress Kefir',
+            'name': 'Stress Kefir', 'unit': 'L',
             'category': str(self.dairy.pk),
             'supplier': str(self.supplier.pk),
             'sale_price': '420.00',
@@ -256,7 +259,7 @@ class ParameterStressTests(TestCase):
         # Valid edit preserves existing stock even if quantity is injected in POST.
         ok_res = self.client.post(edit_url, self._valid_product_payload(
             barcode=self.kurt.barcode,
-            name='Құрт Premium',
+            name='Құрт Premium', unit='pcs',
             supplier='',
             quantity='500.00',
         ))
@@ -355,7 +358,8 @@ class ParameterStressTests(TestCase):
         }])
         self.milk.refresh_from_db()
         self.assertEqual(self.milk.quantity, Decimal('20.01'))
-        self.assertEqual(self.milk.expiry_date, self.today)
+        self.assertEqual(StockLot.objects.get(receipt_line__stock_receipt=rec).expiry_date, self.today)
+        self.assertEqual(self.milk.expiry_date, self.future)
         self.assertTrue(rec.posted)
 
         # High valid boundary via receive_stock.
@@ -564,7 +568,11 @@ class ParameterStressTests(TestCase):
         self.assertEqual(today_summary['receipts'], 1)
         self.assertEqual(today_summary['total'], total_today)
         self.assertEqual(len(today_summary['top_products']), 5)
-        self.assertEqual(today_summary['top_products'][0]['qty'], Decimal('7.00'))
+        # Products in different units can be compared by revenue.
+        self.assertEqual(today_summary['top_products'][0]['amount'], max(
+            prod.sale_price * i for i, prod in enumerate(products, start=1)
+        ))
+        self.assertEqual(today_summary['unit_totals'], {'L': Decimal('1'), 'pcs': Decimal('27')})
 
         yest_summary = daily_sales_summary(day=yesterday)
         self.assertEqual(yest_summary['receipts'], 1)
@@ -729,12 +737,12 @@ class AllORMFunctionsStressTests(TestCase):
         supplier = Supplier.objects.create(name='Post Supplier', phone='999')
         cat = Category.objects.create(name='Post Category')
         p1 = Product.objects.create(
-            barcode='4870000000401', name='Item A', category=cat, supplier=supplier,
+            barcode='4870000000401', name='Item A', unit='kg', category=cat, supplier=supplier,
             sale_price=Decimal('100.00'), quantity=Decimal('10.00'),
             expiry_date=timezone.localdate() + timedelta(days=20),
         )
         p2 = Product.objects.create(
-            barcode='4870000000402', name='Item B', category=cat, supplier=supplier,
+            barcode='4870000000402', name='Item B', unit='kg', category=cat, supplier=supplier,
             sale_price=Decimal('200.00'), quantity=Decimal('5.00'),
             expiry_date=timezone.localdate() + timedelta(days=20),
         )
@@ -848,7 +856,7 @@ class ServerLoadStressTests(TestCase):
             if idx < 25:
                 res = self.client.post(reverse('product_create'), {
                     'barcode': barcode,
-                    'name': f'Load Product {idx:03d}',
+                    'name': f'Load Product {idx:03d}', 'unit': 'kg',
                     'category': str(cat.pk),
                     'supplier': str(sup.pk),
                     'sale_price': str(price),
@@ -860,7 +868,7 @@ class ServerLoadStressTests(TestCase):
             else:
                 prod = Product.objects.create(
                     barcode=barcode,
-                    name=f'Load Product {idx:03d}',
+                    name=f'Load Product {idx:03d}', unit='kg',
                     category=cat,
                     supplier=sup,
                     sale_price=price,
@@ -966,6 +974,7 @@ class ServerLoadStressTests(TestCase):
                 'items-0-product': prod.pk,
                 'items-0-quantity': str(qty),
                 'items-0-purchase_price': '100.00',
+                'items-0-expiry_date': future.isoformat(),
                 '_save': 'Save',
             })
             self.assertEqual(res.status_code, 302)
@@ -986,6 +995,10 @@ class ServerLoadStressTests(TestCase):
             receive_stock(self.manager, self.suppliers[0], batch)
             for p in understocked:
                 expected_qty[p.barcode] += Decimal('15.00')
+
+        # Put newly received stock on the floor before cashiers start trading.
+        for balance in list(StockBalance.objects.filter(location__code=BACKROOM, on_hand__gt=0)):
+            transfer(balance, destination_code=SALES_FLOOR, quantity=balance.movable, actor=self.manager)
 
         # 5. Execute 150 multi-item POS checkouts across Cash, Kaspi_QR, Card.
         self.client.force_login(self.cashier)
@@ -1013,7 +1026,7 @@ class ServerLoadStressTests(TestCase):
                 }),
                 content_type='application/json',
             )
-            self.assertEqual(res.status_code, 200)
+            self.assertEqual(res.status_code, 200, res.content)
             sale_total = p_a.sale_price * qty_a + p_b.sale_price * qty_b
             expected_qty[p_a.barcode] -= qty_a
             expected_qty[p_b.barcode] -= qty_b
@@ -1085,7 +1098,7 @@ class LiveServerLoadStressTests(LiveServerTestCase):
         self.supplier = Supplier.objects.create(name='LiveSup', phone='111')
         self.products = [
             Product.objects.create(
-                barcode=make_barcode(90000 + i),
+                barcode=make_barcode(90000 + i), unit="kg",
                 name=f'Live Product {i:02d}',
                 category=self.category,
                 supplier=self.supplier,

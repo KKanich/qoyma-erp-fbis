@@ -2,6 +2,7 @@ from functools import wraps
 
 from django.contrib.auth.views import redirect_to_login
 from django.core.exceptions import PermissionDenied
+from django.utils.translation import gettext as _
 
 
 def role_required(*allowed_roles):
@@ -18,8 +19,7 @@ def role_required(*allowed_roles):
                 return redirect_to_login(request.get_full_path())
             if request.user.role not in allowed_roles:
                 raise PermissionDenied(
-                    f"Access Denied: Role '{request.user.role}' "
-                    f"lacks permissions."
+                    _("Access Denied: Role '%(role)s' lacks permissions.") % {'role': request.user.role}
                 )
             return view_func(request, *args, **kwargs)
         return _wrapped_view

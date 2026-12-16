@@ -1,0 +1,131 @@
+{% extends 'store/catalog_base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Stock locations" %}{% endblock %}
+{% block extra_head %}
+<style>
+  .stock-filters,.stock-transfer,.stock-pages { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem }
+  .stock-filters { margin:1rem 0 }
+  .stock-transfer { min-width:13rem }
+  .stock-transfer input { width:6rem }
+  .stock-table td { vertical-align:top }
+  .stock-table small { display:block;margin-top:.25rem }
+  .stock-expired { color:#ffb3bd }
+  .stock-pages { margin:1rem 0 }
+</style>
+{% endblock %}
+{% block content %}
+<h1>{% trans "Stock locations" %}</h1>
+<p class="muted">{% trans "Register sales use sales floor stock. Pickups can reserve items in either location. Available quantities exclude expired, undated and reserved units." %}</p>
+<form method="get" action="{% url 'stock_locations' %}" class="stock-filters" role="search">
+  <label for="stock-query">{% trans "Product name or barcode" %}</label>
+  <input id="stock-query" name="q" type="search" maxlength="150" value="{{ query }}">
+  <label for="stock-location">{% trans "Location" %}</label>
+  <select id="stock-location" name="location">
+    <option value="">{% trans "All locations" %}</option>
+    {% for code, label in locations %}
+      <option value="{{ code }}"{% if selected_location == code %} selected{% endif %}>{{ label }}</option>
+    {% endfor %}
+  </select>
+  <label><input type="checkbox" name="available" value="1"{% if available_only %} checked{% endif %}> {% trans "Available batches only" %}</label>
+  <button type="submit">{% trans "Filter" %}</button>
+  {% if filter_query %}<a href="{% url 'stock_locations' %}">{% trans "Clear filters" %}</a>{% endif %}
+</form>
+
+{% if available_only and selected_location == 'backroom' %}
+  <p><a href="{% url 'alerts_page' %}#restock-heading">← {% trans "Restock from backroom" %}</a></p>
+{% endif %}
+<section aria-labelledby="batch-balances">
+  <h2 id="batch-balances">{% trans "Batch balances" %}</h2>
+  <div class="scroll">
+    <table class="stock-table">
+      <thead>
+        <tr>
+          <th scope="col">{% trans "Product" %}</th>
+          <th scope="col">{% trans "Batch" %}</th>
+          <th scope="col">{% trans "Location" %}</th>
+          <th scope="col">{% trans "Expires" %}</th>
+          <th scope="col">{% trans "On hand" %}</th>
+          <th scope="col">{% trans "Reserved" %}</th>
+          <th scope="col">{% trans "Available" %}</th>
+          <th scope="col">{% trans "Transfer" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for balance in page %}
+          <tr>
+            <th scope="row">{{ balance.lot.product.local_name }}<small class="muted">{{ balance.lot.product.barcode }} · {% trans balance.lot.product.unit %}</small></th>
+            <td>
+              #{{ balance.lot_id }}
+              {% if balance.lot.is_opening %}<small>{% trans "Opening balance" %}</small>
+              {% elif balance.lot.receipt_line_id %}<small>{% trans "Receipt" %} #{{ balance.lot.receipt_line.stock_receipt_id }}</small>{% endif %}
+            </td>
+            <td>{% trans balance.location.name %}</td>
+            <td>
+              {% if balance.lot.expiry_date %}
+                <time datetime="{{ balance.lot.expiry_date|date:'Y-m-d' }}">{{ balance.lot.expiry_date|date:"Y-m-d" }}</time>
+                {% if balance.lot.expiry_date < today %}<small class="stock-expired">{% trans "Expired" %}</small>{% endif %}
+              {% else %}
+                <span class="stock-expired">{% trans "Expiry unknown" %}</span>
+              {% endif %}
+            </td>
+            <td>{{ balance.on_hand|floatformat:"-2" }} {% trans balance.lot.product.unit %}</td>
+            <td>{{ balance.reserved|floatformat:"-2" }}</td>
+            <td>{{ balance.available|floatformat:"-2" }}</td>
+            <td>
+              {% if balance.movable > 0 %}
+                <form method="post" class="stock-transfer" action="{% url 'stock_locations' %}{% if filter_query %}?{{ filter_query }}{% endif %}">
+                  {% csrf_token %}
+                  <input type="hidden" name="balance" value="{{ balance.pk }}">
+                  <input type="number" name="quantity" min="{{ balance.lot.product.quantity_step }}" step="{{ balance.lot.product.quantity_step }}" max="{{ balance.movable|floatformat:'2u' }}" inputmode="decimal" required
+                         {% trans balance.location.name as translated_location %}aria-label="{% blocktrans with batch=balance.lot_id location=translated_location %}Quantity for batch {{ batch }} at {{ location }}{% endblocktrans %}">
+                  {% if balance.location.code == 'sales-floor' %}
+                    <button type="submit" name="destination_code" value="backroom">{% trans "Move to backroom" %}</button>
+                  {% else %}
+                    <button type="submit" name="destination_code" value="sales-floor">{% trans "Move to sales floor" %}</button>
+                  {% endif %}
+                </form>
+              {% else %}
+                <span class="muted">{% trans "Fully reserved" %}</span>
+              {% endif %}
+              <a href="{% url 'adjust_stock' balance.lot.product_id %}?balance={{ balance.pk }}">{% trans "Count this batch" %}</a>
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="8">{% trans "No stock balances match these filters." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if page.has_other_pages %}
+    <nav class="stock-pages" aria-label="{% trans 'Stock pages' %}">
+      {% if page.has_previous %}<a href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}page={{ page.previous_page_number }}">{% trans "Previous" %}</a>{% endif %}
+      <span>{% blocktrans with number=page.number total=page.paginator.num_pages %}Page {{ number }} of {{ total }}{% endblocktrans %}</span>
+      {% if page.has_next %}<a href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}page={{ page.next_page_number }}">{% trans "Next" %}</a>{% endif %}
+    </nav>
+  {% endif %}
+</section>
+
+<section aria-labelledby="recent-transfers">
+  <h2 id="recent-transfers">{% trans "Recent transfers" %}</h2>
+  <div class="scroll">
+    <table class="stock-table">
+      <thead>
+        <tr><th scope="col">{% trans "Time" %}</th><th scope="col">{% trans "Product" %}</th>
+          <th scope="col">{% trans "Batch" %}</th><th scope="col">{% trans "Quantity" %}</th>
+          <th scope="col">{% trans "Source" %}</th><th scope="col">{% trans "Destination" %}</th>
+          <th scope="col">{% trans "Moved by" %}</th></tr>
+      </thead>
+      <tbody>
+        {% for move in moves %}
+          <tr><td>{{ move.created_at|date:"Y-m-d H:i" }}</td><td>{{ move.lot.product.local_name }}<small class="muted">#{{ move.pk }}{% if move.reason %} · {{ move.reason }}{% endif %}</small></td>
+            <td>#{{ move.lot_id }}</td><td>{{ move.quantity|floatformat:"-2" }} {% trans move.lot.product.unit %}</td>
+            <td>{% trans move.from_location.name %}</td><td>{% trans move.to_location.name %}</td>
+            <td>{% if move.actor %}{{ move.actor.get_username }}{% else %}{% trans "System" %}{% endif %}</td></tr>
+        {% empty %}
+          <tr><td colspan="7">{% trans "No matching transfers yet." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

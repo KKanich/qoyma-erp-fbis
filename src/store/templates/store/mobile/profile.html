@@ -1,0 +1,37 @@
+{% extends 'store/mobile/base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Profile" %}{% endblock %}
+{% block heading %}{% trans "Profile" %}{% endblock %}
+{% block content %}
+<section class="card">
+  <div class="row"><div class="action" style="padding:0;background:none"><span class="ic" style="width:56px;height:56px;font-size:26px">👤</span></div>
+  <div class="grow"><div style="font-size:20px;font-weight:700">{{ request.user.get_full_name|default:request.user.username }}</div>
+  <div class="muted">{% trans "Username" %}: {{ request.user.username }} · {% trans "Role" %}: {% trans request.user.role %}</div></div></div>
+</section>
+{% get_current_language as LANG %}{% get_available_languages as LANGS %}
+<section class="card"><h2>🌐 {% trans "Language" %}</h2>
+  <form class="lang-big" action="{% url 'set_language' %}" method="post">{% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+    {% for code, name in LANGS %}<button type="submit" name="language" value="{{ code }}" lang="{{ code }}"{% if code == LANG %} aria-current="true" class="on"{% endif %}>
+      <b>{% if code == 'kk' %}KZ{% else %}{{ code|upper }}{% endif %}</b><span>{{ name }}</span></button>{% endfor %}
+  </form>
+</section>
+<section class="card"><h2>{% trans "What you can do" %}</h2>
+  <ul class="list">
+    <li>🛒 {% trans "Sell by barcode, camera or product name" %}</li>
+    {% if request.user.role != 'Cashier' %}<li>📦 {% trans "Stock, write-offs, receiving and the daily report" %}</li>{% endif %}
+    {% if request.user.role == 'Admin' %}<li>👥 {% trans "Staff accounts and roles" %}</li>{% endif %}
+  </ul>
+</section>
+<section class="card"><h2>{% trans "Install on this phone" %}</h2>
+  <p class="muted" style="margin:0">iPhone: {% trans "Share" %} → <b>{% trans "Add to Home Screen" %}</b>. Android: {% trans "menu" %} ⋮ → <b>{% trans "Install app" %}</b>.</p>
+  <button class="btn" id="install" hidden style="margin-top:10px">{% trans "Install Qoyma" %}</button>
+</section>
+<a class="btn" href="/" style="margin-bottom:10px">{% trans "Open the full desktop version" %}</a>
+<form method="post" action="{% url 'logout' %}">{% csrf_token %}<input type="hidden" name="next" value="/app/"><button class="btn danger">{% trans "Log out" %}</button></form>
+{% endblock %}
+{% block scripts %}<script>
+  let prompt = null; const b = document.getElementById('install');
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); prompt = e; b.hidden = false; });
+  b.addEventListener('click', () => prompt && prompt.prompt());
+</script>{% endblock %}

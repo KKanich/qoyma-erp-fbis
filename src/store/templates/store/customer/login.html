@@ -1,0 +1,19 @@
+{% extends 'store/customer/base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Customer login" %}{% endblock %}
+{% block content %}
+<section class="panel auth-panel">
+  <h1>{% trans "Customer login" %}</h1>
+  <form method="post" class="stack">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    {% for field in form %}
+      <label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{{ field.errors }}
+    {% endfor %}
+    <button type="submit" class="button">{% trans "Log in" %}</button>
+  </form>
+  <p>{% trans "New to Bereke Market?" %} <a href="{% url 'commerce:register' %}">{% trans "Create a customer account" %}</a>.</p>
+  <p><a href="{% url 'login' %}">{% trans "Staff login" %}</a></p>
+</section>
+{% endblock %}

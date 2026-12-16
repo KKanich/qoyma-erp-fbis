@@ -1,0 +1,98 @@
+{% load static i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+<!doctype html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qoyma — {% trans "Sales report for a period" %}</title>
+<link rel="stylesheet" href="{% static 'store/css/pos.css' %}">
+<link rel="stylesheet" href="{% static 'store/css/workspace.css' %}">
+<link rel="stylesheet" href="{% static 'store/css/report.css' %}">
+<style>
+  .card .sub { font-size: 12px; color: #8fa3bf; margin-top: 2px; }
+  .period { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+  .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .presets a { padding: 6px 14px; border-radius: 999px; background: #22324d; border: 1px solid #2c4262; color: #cfe0f5; text-decoration: none; font-size: 13px; margin: 0; }
+  .presets a.on { background: #1f5a3c; color: #a6f0c6; }
+  .byday td.bar { width: 55%; }
+  .byday .b { height: 14px; border-radius: 4px; background: linear-gradient(90deg, #2bbf6e, #57d68d); min-width: 2px; }
+  .byday tr.zero td { color: #aabbd2; }
+  .byday tr.best td { color: #a6f0c6; font-weight: 700; }
+</style>
+</head>
+<body>
+{% trans "Sales report for a period" as period_title %}
+{% include "store/_workspace_header.html" with heading=period_title detail=s.first|date:"d.m.Y" detail_end=s.last|date:"d.m.Y" section="reports" %}
+<main class="analytics-layout">
+  <section class="analytics-summary">
+    <form method="get" class="period">
+      <label for="from" class="muted">{% trans "From" %}</label>
+      <input type="date" id="from" name="from" value="{{ s.first|date:'Y-m-d' }}" max="{{ today|date:'Y-m-d' }}">
+      <label for="to" class="muted">{% trans "To" %}</label>
+      <input type="date" id="to" name="to" value="{{ s.last|date:'Y-m-d' }}" max="{{ today|date:'Y-m-d' }}">
+      <button type="submit">{% trans "Show" %}</button>
+    </form>
+    <div class="presets">
+      {% for p in presets %}<a href="?from={{ p.first|date:'Y-m-d' }}&amp;to={{ p.last|date:'Y-m-d' }}" class="{% if p.on %}on{% endif %}">{{ p.label }}</a>{% endfor %}
+    </div>
+    {% with first=s.first|date:"d.m.Y" last=s.last|date:"d.m.Y" %}<h2>{% blocktrans trimmed %}Sales from {{ first }} to {{ last }}{% endblocktrans %}</h2>{% endwith %}
+    <div class="cards">
+      <div class="card"><div class="label">{% trans "Total sales" %}</div><div class="value">{{ s.total|floatformat:2 }} ₸</div></div>
+      <div class="card"><div class="label">{% trans "Receipts" %}</div><div class="value">{{ s.receipts }}</div>
+        <div class="sub">{% blocktrans trimmed count n=s.active_days %}on {{ n }} day with sales{% plural %}on {{ n }} days with sales{% endblocktrans %}</div></div>
+      <div class="card"><div class="label">{% trans "Average receipt" %}</div><div class="value">{{ s.average|floatformat:2 }} ₸</div></div>
+      <div class="card"><div class="label">{% trans "Best day" %}</div>
+        {% if s.best_day %}<div class="value">{{ s.best_day.total|floatformat:2 }} ₸</div><div class="sub">{{ s.best_day.day|date:"d.m.Y" }}</div>
+        {% else %}<div class="value">—</div>{% endif %}</div>
+    </div>
+    <nav class="analytics-exports" aria-label="{% trans 'Export' %}">
+      <a href="{% url 'report_period_xlsx' %}?{{ query }}">{% trans "Download Excel" %}</a>
+      <a href="{% url 'report_period_csv' %}?{{ query }}">{% trans "Download CSV" %}</a>
+    </nav>
+  </section>
+
+  <section>
+    <h2>{% trans "By payment method" %}</h2>
+    <table>
+      <thead><tr><th>{% trans "Method" %}</th><th>{% trans "Amount, ₸" %}</th></tr></thead>
+      <tbody>
+      {% for method, amount in payments %}<tr><td>{% trans method %}</td><td>{{ amount|floatformat:2 }}</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>{% trans "Top 5 products" %}</h2>
+    <table>
+      <thead><tr><th>{% trans "Product" %}</th><th>{% trans "Qty" %}</th><th>{% trans "Amount, ₸" %}</th></tr></thead>
+      <tbody>
+      {% for p in s.top_products %}
+        <tr><td>{{ p.product__name }}</td><td>{{ p.qty|floatformat:"-2" }} {% trans p.product__unit %}</td><td>{{ p.amount|floatformat:2 }}</td></tr>
+      {% empty %}
+        <tr><td colspan="3" class="muted">{% trans "No sales in this period" %}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="analytics-summary byday">
+    <h2>{% trans "Sales by day" %}</h2>
+    <p class="muted" style="margin:0 0 8px">{% trans "Click a day to open its daily report and receipts." %}</p>
+    <table>
+      <thead><tr><th>{% trans "Date" %}</th><th>{% trans "Receipts" %}</th><th>{% trans "Total" %}</th><th></th></tr></thead>
+      <tbody>
+      {% for d in s.days reversed %}
+        <tr class="{% if not d.receipts %}zero{% elif d.day == s.best_day.day %}best{% endif %}">
+          <td><a href="{% url 'report_page' %}?day={{ d.day|date:'Y-m-d' }}">{{ d.day|date:"D, d.m" }}</a></td>
+          <td>{{ d.receipts }}</td><td>{{ d.total|floatformat:2 }} ₸</td>
+          <td class="bar" aria-hidden="true">{% if d.pct %}<div class="b" style="width:{{ d.pct }}%"></div>{% endif %}</td></tr>
+      {% empty %}
+        <tr><td colspan="4" class="muted">{% trans "No sales in this period" %}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+</main>
+</body>
+</html>

@@ -16,7 +16,7 @@ class InventoryAuditTests(TestCase):
         self.manager = User.objects.create_user('operator', role='Manager')
         self.cashier = User.objects.create_user('cashier', role='Cashier')
         self.client.force_login(self.manager)
-        self.product = make_product(barcode='0123456789012')
+        self.product = make_product(unit='L', barcode='0123456789012')
         self.url = reverse('adjust_stock', args=[self.product.pk])
         self.data = dict(expected='20', last_movement=0, counted='18.25', reason='Shelf count')
 
@@ -35,7 +35,7 @@ class InventoryAuditTests(TestCase):
         ws = load_workbook(BytesIO(response.content)).active
         self.assertEqual([c.value for c in ws[5]][2:],
                          ['Milk 2.5% 1L', '0123456789012', 'Adjustment', 20, -1.75, 18.25,
-                          'operator', '=Shelf count'])
+                          'operator', '=Shelf count', 'L'])
         self.assertEqual(ws['J5'].data_type, 's')
 
     def test_replayed_form_rejected_even_after_stock_returns_to_previous_balance(self):

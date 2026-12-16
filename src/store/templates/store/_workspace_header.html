@@ -1,0 +1,65 @@
+{% load i18n static %}
+{% with current_route=request.resolver_match.view_name role=request.user.role %}
+<header class="workspace-header">
+  <div class="workspace-frame">
+    <div class="workspace-topline">
+      <div class="workspace-title">
+        <strong>{% trans heading|default:"Qoyma ERP" %}</strong>
+        {% if show_today %}<span>{% now "l, d.m.Y" %}</span>{% endif %}
+        {% if detail %}<span>{% trans detail %}{% if detail_end %} – {{ detail_end }}{% endif %}</span>{% endif %}
+      </div>
+      <div class="workspace-actions">
+        {% include "store/_workspace_link.html" with route="app_home" icon="app" label="App" %}
+        {% include "store/_workspace_link.html" with route="help_page" icon="help" label="Help" %}
+        {% if role == 'Admin' %}
+          {% include "store/_workspace_link.html" with route="user_list" icon="staff" label="Staff" aliases="user_create user_edit user_password" %}
+        {% endif %}
+        {% if role == 'Manager' or role == 'Admin' %}
+          {% include "store/_workspace_link.html" with route="admin:index" icon="admin" label="Admin panel" %}
+        {% endif %}
+        <span class="workspace-user">{{ request.user.username }} ({% trans request.user.role %})</span>
+        {% include "store/_lang.html" %}
+        <form method="post" action="{% url 'logout' %}" class="logout-form">
+          {% csrf_token %}
+          <button type="submit" class="workspace-link">{% include "store/_workspace_icon.html" with icon="logout" only %}{% trans "Log out" %}</button>
+        </form>
+      </div>
+    </div>
+    <nav class="workspace-nav" aria-label="{% trans 'Store navigation' %}">
+      <div class="workspace-group" role="group" aria-label="{% trans 'Sales' %}">
+        {% include "store/_workspace_link.html" with route="pos_page" icon="pos" label="POS" %}
+        {% include "store/_workspace_link.html" with route="commerce:fulfillment" icon="products" label="Pickups" aliases="commerce:fulfillment_detail" %}
+      </div>
+      {% if role == 'Manager' or role == 'Admin' %}
+        <div class="workspace-group" role="group" aria-label="{% trans 'Stock' %}">
+          {% include "store/_workspace_link.html" with route="product_list" icon="products" label="Products" aliases="product_create product_edit product_delete" %}
+          {% include "store/_workspace_link.html" with route="stock_locations" icon="locations" label="Stock locations" aliases="adjust_stock inventory_audit replenishment" %}
+          {% include "store/_workspace_link.html" with route="receive_page" icon="receive" label="Receive stock" %}
+        </div>
+        <div class="workspace-group" role="group" aria-label="{% trans 'Management' %}">
+          {% include "store/_workspace_link.html" with route="report_page" icon="report" label="Daily report" aliases="report_period forecast_page" %}
+          {% include "store/_workspace_link.html" with route="alerts_page" icon="alerts" label="Alerts" %}
+          {% include "store/_workspace_link.html" with route="commerce:crm" icon="staff" label="Customers" aliases="commerce:crm_detail" %}
+          {% include "store/_workspace_link.html" with route="global_search" icon="search" label="Search" %}
+        </div>
+      {% endif %}
+    </nav>
+    {% if role == 'Manager' or role == 'Admin' %}
+      {% if section == 'reports' or section == 'stock' %}
+        <nav class="workspace-subnav" aria-label="{% trans 'Related tools' %}">
+          {% if section == 'reports' %}
+            {% include "store/_workspace_link.html" with route="report_period" label="Sales report for a period" %}
+            {% include "store/_workspace_link.html" with route="forecast_page" label="Demand forecast" %}
+          {% else %}
+            {% include "store/_workspace_link.html" with route="inventory_audit" label="Inventory audit" %}
+          {% endif %}
+          {% include "store/_workspace_link.html" with route="replenishment" label="Replenishment" %}
+        </nav>
+      {% endif %}
+    {% endif %}
+  </div>
+</header>
+{% if role == 'Manager' or role == 'Admin' %}
+  <script defer src="{% static 'store/app/restock.js' %}"></script>
+{% endif %}
+{% endwith %}

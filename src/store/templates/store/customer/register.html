@@ -1,0 +1,18 @@
+{% extends 'store/customer/base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Create customer account" %}{% endblock %}
+{% block content %}
+<section class="panel auth-panel">
+  <h1>{% trans "Create a customer account" %}</h1>
+  <form method="post" class="stack">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% for field in form %}
+      <label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{{ field.errors }}
+      {% if field.help_text %}<div class="help-text">{{ field.help_text|safe }}</div>{% endif %}
+    {% endfor %}
+    <button type="submit" class="button">{% trans "Create account" %}</button>
+  </form>
+  <p>{% trans "Already registered?" %} <a href="{% url 'commerce:login' %}">{% trans "Customer login" %}</a>.</p>
+</section>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% load static i18n %}
+<!doctype html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Bereke Market{% endblock %} | Qoyma</title>
+  <link rel="stylesheet" href="{% static 'store/css/commerce.css' %}">
+  {% if request.user.is_authenticated and request.user.role != 'Customer' %}
+    <link rel="stylesheet" href="{% static 'store/css/workspace.css' %}">
+  {% endif %}
+</head>
+<body{% if request.user.is_authenticated and request.user.role != 'Customer' %} class="staff-commerce"{% endif %}>
+  <a class="skip-link" href="#main">{% trans "Skip to content" %}</a>
+  {% if request.user.is_authenticated and request.user.role != 'Customer' %}
+    {% include "store/_workspace_header.html" with heading="Click & Collect" %}
+  {% else %}
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="{% url 'commerce:catalog' %}"><span class="brand-mark" aria-hidden="true">B</span> Bereke Market</a>
+      {% include "store/_lang.html" %}
+      <nav aria-label="{% trans "Main navigation" %}">
+          <a href="{% url 'commerce:catalog' %}">{% trans "Shop" %}</a>
+          <a href="{% url 'commerce:cart' %}">{% trans "Cart" %}{% if cart_count %} <span class="cart-count">{{ cart_count }}</span>{% endif %}</a>
+          {% if request.user.is_authenticated %}
+            <a href="{% url 'commerce:orders' %}">{% trans "My orders" %}</a>
+            <form action="{% url 'commerce:logout' %}" method="post">{% csrf_token %}<button type="submit" class="link-button">{% trans "Log out" %}</button></form>
+          {% else %}
+            <a href="{% url 'commerce:login' %}">{% trans "Customer login" %}</a>
+          {% endif %}
+      </nav>
+    </div>
+  </header>
+  {% endif %}
+  <main id="main" class="layout">
+    {% for message in messages %}
+      <p class="notice{% if message.tags == 'error' %} notice-error{% endif %}" role="{% if message.tags == 'error' %}alert{% else %}status{% endif %}">{{ message }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

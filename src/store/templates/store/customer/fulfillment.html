@@ -1,0 +1,27 @@
+{% extends 'store/customer/base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Store pickups" %}{% endblock %}
+{% block content %}
+<h1>{% trans "Store pickups" %}</h1>
+<form class="filter compact-filter" method="get">
+  <label>{% trans "Status" %}
+    <select name="status">
+      {% for value, text in status_options %}<option value="{{ value }}"{% if value == selected_status %} selected{% endif %}>{{ text }}</option>{% endfor %}
+    </select>
+  </label>
+  <button type="submit" class="button">{% trans "Filter" %}</button>
+</form>
+{% if page %}
+  <ul class="entries">
+    {% for order in page %}
+      <li><a class="entry" href="{% url 'commerce:fulfillment_detail' order.pk %}">
+        <div><strong>{% trans "Order #" %}{{ order.pk }}</strong><span>{{ order.customer.get_full_name|default:order.customer.username }} · {{ order.created_at|date:'d.m H:i' }}</span></div>
+        <div><span class="status {{ order.status }}">{{ order.get_status_display }}</span><strong>{{ order.total_amount|floatformat:2 }} ₸</strong></div>
+      </a></li>
+    {% endfor %}
+  </ul>
+  {% include 'store/customer/pagination.html' with extra_filter_key='status' extra_filter_value=selected_status %}
+{% else %}
+  <p class="panel">{% trans "There are no orders in this view." %}</p>
+{% endif %}
+{% endblock %}

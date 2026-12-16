@@ -1,0 +1,75 @@
+{% extends 'store/mobile/base.html' %}
+{% load i18n %}
+{% load static %}
+{% block title %}{% trans "Receive" %}{% endblock %}
+{% block heading %}{% trans "Receive delivery" %}{% endblock %}
+{% block content %}
+<div class="cam" id="cam" hidden><video id="video" autoplay playsinline muted></video><span class="aim"></span><span class="hint" id="cam-hint"></span></div>
+<form method="post" class="card" id="receive-form">{% csrf_token %}
+  <label for="supplier">{% trans "Supplier" %}</label>
+  <select id="supplier" name="supplier" required>
+    {% for s in suppliers %}<option value="{{ s.pk }}" {% if form.supplier == s.pk|stringformat:"s" %}selected{% endif %}>{{ s.name }}</option>{% endfor %}
+  </select>
+  <label for="barcode">{% trans "Product" %}</label>
+  <div class="row">
+    <div class="picker grow">
+      <input id="barcode" name="barcode" value="{{ form.barcode|default:'' }}" required autocomplete="off" placeholder="{% trans "Barcode or name" %}" inputmode="search">
+      <ul id="pick" hidden></ul>
+    </div>
+    <button class="btn small primary" id="scan" type="button" aria-label="{% trans "Scan barcode" %}">📷</button>
+  </div>
+  <p class="muted" id="chosen" style="margin:6px 0 0"></p>
+  <div class="row">
+    <div class="grow"><label for="qty">{% trans "Quantity" %}</label><input id="qty" name="qty" type="number" inputmode="decimal" step="any" min="0.01" value="{{ form.qty|default:'' }}" required></div>
+    <div class="grow"><label for="price">{% trans "Purchase price, ₸" %}</label><input id="price" name="price" type="number" inputmode="decimal" step="any" min="0.01" value="{{ form.price|default:'' }}" required></div>
+  </div>
+  <label for="expiry">{% trans "Expiry date" %}</label>
+  <input id="expiry" name="expiry" type="date" value="{{ form.expiry|default:'' }}" required>
+  <button class="btn primary" style="margin-top:14px" type="submit">{% trans "Receive goods" %}</button>
+  <p class="muted" style="margin:10px 0 0">{% trans "Quantity and price must be above 0. Expired goods and unknown barcodes are rejected — nothing is saved." %}</p>
+</form>
+{{ products_json|json_script:"products-data" }}
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'store/js/quantity.js' %}"></script>
+<script src="{% static 'store/vendor/zxing-browser.min.js' %}"></script>
+<script src="{% static 'store/app/camera.js' %}"></script>
+<script>
+(() => {
+  const products = JSON.parse(document.getElementById('products-data').textContent);
+  const input = document.getElementById('barcode'), pick = document.getElementById('pick'), chosen = document.getElementById('chosen');
+  const cam = document.getElementById('cam');
+  const inStock = p => interpolate(gettext('in stock %(qty)s'), {qty: parseFloat(p.stock) + ' ' + gettext(p.unit)}, true);
+  function show() {
+    const code = input.value.trim();
+    const p = Object.hasOwn(products, code) ? products[code] : null;
+    setQuantityUnit(document.getElementById('qty'), p?.unit);
+    chosen.textContent = p ? `✓ ${p.name} · ${inStock(p)}` : '';
+    chosen.style.color = p ? 'var(--green)' : '';
+  }
+  function choose(code) { input.value = code; pick.hidden = true; show(); document.getElementById('qty').focus(); }
+  input.addEventListener('input', () => {
+    show();
+    const q = input.value.trim().toLowerCase(); pick.innerHTML = '';
+    if (!q || Object.hasOwn(products, input.value.trim())) { pick.hidden = true; return; }
+    const m = Object.entries(products).filter(([c, p]) => p.name.toLowerCase().includes(q) || c.startsWith(q)).slice(0, 8);
+    m.forEach(([code, p]) => {
+      const li = document.createElement('li'); li.innerHTML = '<b></b><span></span>';
+      li.querySelector('b').textContent = p.name; li.querySelector('span').textContent = code + ' · ' + inStock(p);
+      li.addEventListener('click', () => choose(code)); pick.appendChild(li);
+    });
+    pick.hidden = !m.length;
+  });
+  document.getElementById('scan').addEventListener('click', async () => {
+    if (QoymaCamera.isOn()) { QoymaCamera.stop(); cam.hidden = true; return; }
+    cam.hidden = false;
+    const ok = await QoymaCamera.start(document.getElementById('video'), code => {
+      if (products[code]) { QoymaCamera.stop(); cam.hidden = true; choose(code); }
+      else document.getElementById('cam-hint').textContent = interpolate(gettext('%(code)s is not in the catalog'), {code: code}, true);
+    }, t => { document.getElementById('cam-hint').textContent = t; chosen.textContent = t; });
+    if (!ok) cam.hidden = true;
+  });
+  show();
+})();
+</script>
+{% endblock %}

@@ -1,13 +1,14 @@
 {% extends "admin/index.html" %}
+{% load i18n %}
 
 {% block content %}
 <div class="module" style="margin-bottom: 20px;">
   <table style="width: 100%;">
-    <caption>Reports</caption>
+    <caption>{% trans "Reports" %}</caption>
     <tr>
-      <th scope="row"><a href="/report/">Daily sales report</a></th>
-      <td><a href="/report/xlsx/">Download Excel</a></td>
-      <td><a href="/report/csv/">Download CSV</a></td>
+      <th scope="row"><a href="/report/">{% trans "Daily sales report" %}</a></th>
+      <td><a href="/report/xlsx/">{% trans "Download Excel" %}</a></td>
+      <td><a href="/report/csv/">{% trans "Download CSV" %}</a></td>
     </tr>
   </table>
 </div>

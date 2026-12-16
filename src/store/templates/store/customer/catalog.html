@@ -1,0 +1,51 @@
+{% extends 'store/customer/base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Shop groceries" %}{% endblock %}
+{% block content %}
+<section class="catalog-heading">
+  <h1>{% trans "Shop groceries" %}</h1>
+  <p>{% trans "Click & Collect at Bereke Market. Order here and pick up at the store counter when your order is ready." %}</p>
+  <form class="filter" method="get" role="search">
+    <label>{% trans "Find a product" %}
+      <input name="q" type="search" value="{{ query }}" placeholder="{% trans "Product name or barcode" %}" maxlength="100">
+    </label>
+    <label>{% trans "Category" %}
+      <select name="category">
+        <option value="">{% trans "All categories" %}</option>
+        {% for category in categories %}
+          <option value="{{ category.pk }}"{% if selected_category == category.pk|stringformat:'s' %} selected{% endif %}>{{ category.local_name }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <button type="submit" class="button">{% trans "Search" %}</button>
+  </form>
+</section>
+
+{% if page %}
+  <section class="products" aria-label="{% trans "Products" %}">
+    {% for product in page %}
+      <article class="product-card">
+        <p class="product-category">{{ product.category.local_name }}</p>
+        <h2>{{ product.local_name }}</h2>
+        <p class="price">{{ product.sale_price|floatformat:2 }} ₸ / {% trans product.unit %}</p>
+        {% if product.available_quantity >= 0.01 %}
+          <p class="availability">{% trans product.unit as unit_name %}{% blocktrans with amount=product.available_quantity|floatformat:-2 %}{{ amount }} {{ unit_name }} available{% endblocktrans %}</p>
+          {% if not request.user.is_authenticated or request.user.role == 'Customer' %}
+            <form method="post" action="{% url 'commerce:cart_item' product.pk %}" class="add-form">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="add">
+              <label>{% trans "Qty" %}<input name="quantity" type="number" inputmode="decimal" min="{{ product.quantity_step }}" max="{{ product.available_quantity|floatformat:'-2u' }}" step="{{ product.quantity_step }}" value="{% if product.available_quantity < 1 %}{{ product.available_quantity|floatformat:'-2u' }}{% else %}1{% endif %}" required aria-label="{% blocktrans with name=product.local_name %}Quantity of {{ name }}{% endblocktrans %}"></label>
+              <button class="button" type="submit">{% trans "Add to cart" %}</button>
+            </form>
+          {% endif %}
+        {% else %}
+          <p class="availability unavailable">{% trans "Out of stock" %}</p>
+        {% endif %}
+      </article>
+    {% endfor %}
+  </section>
+  {% include 'store/customer/pagination.html' with extra_filter_key='category' extra_filter_value=selected_category %}
+{% else %}
+  <p class="panel">{% trans "No products match your search." %} <a href="{% url 'commerce:catalog' %}">{% trans "See all products" %}</a>.</p>
+{% endif %}
+{% endblock %}

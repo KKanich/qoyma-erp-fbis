@@ -1,60 +1,60 @@
-{% load static %}
+{% load static i18n %}
+{% get_current_language as LANGUAGE_CODE %}
 <!doctype html>
-<html lang="en">
+<html lang="{{ LANGUAGE_CODE }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Qoyma — Daily sales report</title>
+<title>Qoyma — {% trans "Daily sales report" %}</title>
 <link rel="stylesheet" href="{% static 'store/css/pos.css' %}">
+<link rel="stylesheet" href="{% static 'store/css/workspace.css' %}">
 <link rel="stylesheet" href="{% static 'store/css/report.css' %}">
 </head>
 <body>
-<header class="analytics-header">
-  <div><b>Daily sales report</b> <span>{{ s.day|date:"d.m.Y" }} · Bereke Grocery Store</span></div>
-  <nav aria-label="Report navigation">
-    <span>{{ request.user.username }} ({{ request.user.role }})</span>
-    <a href="{% url 'forecast_page' %}">Demand forecast</a>
-    <a href="/">POS</a>
-    <a href="/receive/">Receive stock</a>
-    <a href="/admin/">Admin panel</a>
-    <a href="/help/">Help</a>
-  </nav>
-</header>
+{% trans "Daily sales report" as report_title %}
+{% include "store/_workspace_header.html" with heading=report_title detail=s.day|date:"d.m.Y" section="reports" %}
 <main class="analytics-layout">
   <section class="analytics-summary">
     <form method="get" class="analytics-filters">
       <div>
-        <label for="day">End date</label>
+        <label for="day">{% trans "End date" %}</label>
         <input type="date" id="day" name="day" value="{{ s.day|date:'Y-m-d' }}" max="{{ today|date:'Y-m-d' }}">
       </div>
       <div>
-        <label for="days">Period</label>
+        <label for="days">{% trans "Period" %}</label>
         <select id="days" name="days">
-          <option value="1" {% if days == 1 %}selected{% endif %}>1 day</option>
-          <option value="7" {% if days == 7 %}selected{% endif %}>7 days</option>
-          <option value="30" {% if days == 30 %}selected{% endif %}>30 days</option>
+          <option value="1" {% if days == 1 %}selected{% endif %}>{% trans "1 day" %}</option>
+          <option value="7" {% if days == 7 %}selected{% endif %}>{% trans "7 days" %}</option>
+          <option value="30" {% if days == 30 %}selected{% endif %}>{% trans "30 days" %}</option>
         </select>
       </div>
-      <button type="submit">Show</button>
-      {% if s.day != today or days != 1 %}<a href="/report/">Back to today</a>{% endif %}
+      <button type="submit">{% trans "Show" %}</button>
+      {% if s.day != today or days != 1 %}<a href="{% url 'report_page' %}">{% trans "Back to today" %}</a>{% endif %}
     </form>
-    <h1>{% if days == 1 %}Sales on {{ s.day|date:"d.m.Y" }}{% else %}Sales from {{ s.start|date:"d.m.Y" }} to {{ s.day|date:"d.m.Y" }}{% endif %}</h1>
+    <h1>
+      {% if days == 1 %}
+        {% blocktrans trimmed with day=s.day|date:"d.m.Y" %}Sales on {{ day }}{% endblocktrans %}
+      {% else %}
+        {% blocktrans trimmed with first=s.start|date:"d.m.Y" last=s.day|date:"d.m.Y" %}Sales from {{ first }} to {{ last }}{% endblocktrans %}
+      {% endif %}
+    </h1>
     <div class="cards">
-      <div class="card"><div class="label">Total sales</div><div class="value">{{ s.total|floatformat:2 }} ₸</div></div>
-      <div class="card"><div class="label">Receipts</div><div class="value">{{ s.receipts }}</div></div>
-      <div class="card"><div class="label">Average receipt</div><div class="value">{{ s.average|floatformat:2 }} ₸</div></div>
-      <div class="card"><div class="label">Units sold</div><div class="value">{{ s.units|floatformat:"-2" }}</div></div>
-      <div class="card"><div class="label">Low-stock products now</div><div class="value">{{ s.low_stock|length }}</div></div>
+      <div class="card"><div class="label">{% trans "Total sales" %}</div><div class="value">{{ s.total|floatformat:2 }} ₸</div></div>
+      <div class="card"><div class="label">{% trans "Receipts" %}</div><div class="value">{{ s.receipts }}</div></div>
+      <div class="card"><div class="label">{% trans "Average receipt" %}</div><div class="value">{{ s.average|floatformat:2 }} ₸</div></div>
+      <div class="card"><div class="label">{% trans "Units sold" %}</div><div class="value">{% for unit, amount in s.unit_totals.items %}{{ amount|floatformat:"-2" }} {% trans unit %}{% if not forloop.last %}<br>{% endif %}{% empty %}0{% endfor %}</div></div>
+      <div class="card"><div class="label">{% trans "Low-stock products now" %}</div><div class="value">{{ s.low_stock|length }}</div></div>
     </div>
+    <p class="muted">{% trans "Compare in-store payment totals with the till. Use current low stock and supplier lead times to prioritize replenishment." %}</p>
     <div class="analytics-exports">
-      {% if days > 1 %}<span>Export {{ s.day|date:"d M Y" }}</span>{% endif %}
-      <a href="/report/xlsx/{% if s.day != today %}?day={{ s.day|date:'Y-m-d' }}{% endif %}">Download Excel</a>
-      <a href="/report/csv/{% if s.day != today %}?day={{ s.day|date:'Y-m-d' }}{% endif %}">Download CSV</a>
+      {% if days > 1 %}<span>{% trans "Export" %} {{ s.day|date:"d M Y" }}</span>{% endif %}
+      <a href="{% url 'report_xlsx' %}{% if s.day != today %}?day={{ s.day|date:'Y-m-d' }}{% endif %}">{% trans "Download Excel" %}</a>
+      <a href="{% url 'report_csv' %}{% if s.day != today %}?day={{ s.day|date:'Y-m-d' }}{% endif %}">{% trans "Download CSV" %}</a>
     </div>
   </section>
   {% if trend %}
   <section class="analytics-summary" aria-labelledby="trend-heading">
-    <h2 id="trend-heading">Daily revenue</h2>
+    <h2 id="trend-heading">{% trans "Daily revenue" %}</h2>
     <div class="trend-chart" aria-hidden="true">
       {% for point in trend %}
       <div class="trend-column" title="{{ point.day|date:'d M' }} · {{ point.total|floatformat:2 }} ₸">
@@ -64,51 +64,79 @@
     </div>
     <div class="trend-axis muted"><span>{{ s.start|date:"d M" }}</span><span>{{ s.day|date:"d M" }}</span></div>
     <details>
-      <summary>View daily totals</summary>
+      <summary>{% trans "View daily totals" %}</summary>
       <table>
-        <thead><tr><th>Day</th><th>Revenue, ₸</th></tr></thead>
-        <tbody>{% for point in trend %}<tr><td>{{ point.day|date:"d.m.Y" }}</td><td>{{ point.total|floatformat:2 }}</td></tr>{% endfor %}</tbody>
+        <thead><tr><th>{% trans "Day" %}</th><th>{% trans "Revenue, ₸" %}</th></tr></thead>
+        <tbody>{% for point in trend %}
+          <tr><td><a href="{% url 'report_page' %}?day={{ point.day|date:'Y-m-d' }}">{{ point.day|date:"d.m.Y" }}</a></td>
+              <td>{{ point.total|floatformat:2 }}</td></tr>
+        {% endfor %}</tbody>
       </table>
     </details>
   </section>
   {% endif %}
   <section>
-    <h2>By payment method</h2>
+    <h2>{% trans "By payment method" %}</h2>
     <table>
-      <thead><tr><th>Method</th><th>Amount, ₸</th></tr></thead>
+      <thead><tr><th>{% trans "Method" %}</th><th>{% trans "Amount, ₸" %}</th></tr></thead>
       <tbody>
       {% for method, amount in payments %}
-        <tr><td>{{ method }}</td><td>{{ amount|floatformat:2 }}</td></tr>
+        <tr><td>{% trans method %}</td><td>{{ amount|floatformat:2 }}</td></tr>
       {% endfor %}
       </tbody>
     </table>
   </section>
   <section>
-    <h2>Top products in period</h2>
+    <h2>{% trans "Top products in period" %}</h2>
     <table>
-      <thead><tr><th>Product</th><th>Qty</th><th>Amount, ₸</th></tr></thead>
+      <thead><tr><th>{% trans "Product" %}</th><th>{% trans "Qty" %}</th><th>{% trans "Amount, ₸" %}</th></tr></thead>
       <tbody>
       {% for p in s.top_products %}
-        <tr><td>{{ p.product__name }}</td><td>{{ p.qty|floatformat:"-2" }}</td><td>{{ p.amount|floatformat:2 }}</td></tr>
+        <tr><td>{{ p.product__name }}</td><td>{{ p.qty|floatformat:"-2" }} {% trans p.product__unit %}</td><td>{{ p.amount|floatformat:2 }}</td></tr>
       {% empty %}
-        <tr><td colspan="3" class="muted">{% if days == 1 %}No sales on this day{% else %}No sales in this period{% endif %}</td></tr>
+        <tr><td colspan="3" class="muted">{% if days == 1 %}{% trans "No sales on this day" %}{% else %}{% trans "No sales in this period" %}{% endif %}</td></tr>
       {% endfor %}
       </tbody>
     </table>
   </section>
   <section class="analytics-summary">
-    <h2>Current low stock</h2>
+    <h2>{% trans "Current low stock" %}</h2>
+    <p><a href="{% url 'replenishment' %}">{% trans "Review suggested reorder quantities" %}</a></p>
     <table>
-      <thead><tr><th>Product</th><th>In stock</th><th>Minimum</th></tr></thead>
+      <thead><tr><th>{% trans "Product" %}</th><th>{% trans "In stock" %}</th><th>{% trans "Minimum" %}</th></tr></thead>
       <tbody>
       {% for p in s.low_stock %}
-        <tr><td>{{ p.name }}</td><td class="low">{{ p.quantity }}</td><td>{{ p.min_quantity }}</td></tr>
+        <tr><td>{{ p.name }}</td><td class="low">{{ p.quantity }}</td><td>{{ p.min_quantity }} {% trans p.unit %}</td></tr>
       {% empty %}
-        <tr><td colspan="3" class="muted">All products are above minimum</td></tr>
+        <tr><td colspan="3" class="muted">{% trans "All products are above minimum" %}</td></tr>
       {% endfor %}
       </tbody>
     </table>
   </section>
+  {% if days == 1 %}
+  <section class="analytics-summary" aria-labelledby="receipts-heading">
+    <h2 id="receipts-heading">{% trans "Receipts" %} <span class="muted">{{ s.receipts }}</span></h2>
+    <table>
+      <thead>
+        <tr><th>{% trans "Receipt" context "sales slip" %}</th><th>{% trans "Time" %}</th>
+            <th>{% trans "User" %}</th><th>{% trans "Payment" %}</th><th>{% trans "Total" %}</th></tr>
+      </thead>
+      <tbody>
+        {% for sale in sales %}
+        <tr>
+          <td><a href="{% url 'receipt_page' sale.pk %}">#{{ sale.pk }}</a></td>
+          <td>{{ sale.created_at|date:"H:i" }}</td>
+          <td>{{ sale.actor_label }}</td>
+          <td>{% trans sale.get_payment_method_display %}</td>
+          <td>{{ sale.total_amount|floatformat:2 }} ₸</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" class="muted">{% trans "No sales on this day" %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+  {% endif %}
 </main>
 </body>
 </html>

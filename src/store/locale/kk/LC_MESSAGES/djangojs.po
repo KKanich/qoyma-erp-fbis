@@ -1,0 +1,550 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Qoyma ERP\n"
+"PO-Revision-Date: 2026-12-08 11:59\n"
+"Language-Team: Kazakh\n"
+"Language: kk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n!=1);\n"
+
+#: store/templates/store/receive.html
+#, python-format
+msgid "%(barcode)s: not in the catalog — create it on the computer"
+msgstr "%(barcode)s: каталогта жоқ — тауарды компьютерде жасаңыз"
+
+#: store/templates/store/mobile/receive.html
+#, python-format
+msgid "%(code)s is not in the catalog"
+msgstr "%(code)s каталогта жоқ"
+
+#: store/templates/store/receive.html
+#, python-format
+msgid "%(count)s products"
+msgstr "%(count)s тауар"
+
+#: store/templates/store/mobile/sell.html
+#, python-format
+msgid "%(error)s — nothing was saved"
+msgstr "%(error)s — ештеңе сақталмады"
+
+#: store/templates/store/pos.html
+#, python-format
+msgid "%(name)s added from phone (qty %(qty)s)"
+msgstr "%(name)s телефоннан қосылды (саны %(qty)s)"
+
+#: store/templates/store/receive.html
+#, python-format
+msgid "%(name)s added to the delivery"
+msgstr "%(name)s жеткізілімге қосылды"
+
+#: store/templates/store/mobile/sell.html
+#, python-format
+msgid "%(name)s — %(count)s in cart"
+msgstr "%(name)s — себетте %(count)s"
+
+#: store/templates/store/receive.html
+#, python-format
+msgid "%(name)s — %(qty)s in this delivery"
+msgstr "%(name)s — осы жеткізілімде %(qty)s"
+
+#: store/templates/store/pos.html store/templates/store/receive.html
+#, python-format
+msgid "%(name)s: qty %(qty)s"
+msgstr "%(name)s: саны %(qty)s"
+
+#: store/static/store/js/receipt_scan.js
+#, python-format
+msgid "%(name)s: quantity %(qty)s. Check the purchase price."
+msgstr "%(name)s: саны %(qty)s. Сатып алу бағасын тексеріңіз."
+
+#: store/templates/store/receive.html
+#, python-format
+msgid "Barcode %(barcode)s is not in the catalog."
+msgstr "%(barcode)s штрихкоды каталогта жоқ."
+
+#: store/templates/store/mobile/sell.html
+#: store/templates/store/mobile/stock.html
+#, python-format
+msgid "Barcode %(code)s is not in the catalog"
+msgstr "%(code)s штрихкоды каталогта жоқ"
+
+#: store/static/store/js/phone_camera.js
+msgid "Camera access is denied. iPhone: Settings → Safari → Camera → «Allow», then reload the page."
+msgstr "Камераға рұқсат жоқ. iPhone: Параметрлер → Safari → Камера → «Рұқсат ету», содан кейін бетті жаңартыңыз."
+
+#: store/static/store/js/phone_camera.js
+#, python-format
+msgid "Camera is scanning… frames: %(count)s"
+msgstr "Камера сканерлеп жатыр… кадр саны: %(count)s"
+
+#: store/static/store/app/camera.js
+msgid "Camera library did not load. Reload the page."
+msgstr "Камера кітапханасы жүктелмеді. Бетті жаңартыңыз."
+
+#: store/static/store/js/phone_camera.js
+msgid "Camera not found."
+msgstr "Камера табылмады."
+
+#: store/static/store/app/camera.js
+msgid "Camera permission denied."
+msgstr "Камераға рұқсат берілмеді."
+
+#: store/static/store/js/phone_camera.js
+#, python-format
+msgid "Camera unavailable (%(name)s: %(message)s)."
+msgstr "Камера қолжетімсіз (%(name)s: %(message)s)."
+
+#: store/templates/store/mobile/sell.html store/templates/store/pos.html
+msgid "Cart is empty"
+msgstr "Себет бос"
+
+#: store/templates/store/mobile/sell.html
+msgid "Cashier"
+msgstr "Кассир"
+
+#: store/static/store/js/adjust_stock.js
+#, python-format
+msgid "Change %(change)s · Stock after posting %(after)s"
+msgstr "Өзгеріс %(change)s · Жүргізгеннен кейінгі қалдық %(after)s"
+
+#: store/templates/store/mobile/sell.html
+msgid "Close"
+msgstr "Жабу"
+
+#: store/static/store/js/phone_camera.js
+msgid "Code sent. Waiting for confirmation…"
+msgstr "Код жіберілді. Растауды күтудеміз…"
+
+#: store/static/store/js/receipt_phone.js
+msgid "Connection error."
+msgstr "Байланыс қатесі."
+
+#: store/static/store/js/phone_camera.js
+msgid "Connection lost. Log in as the same user as on the computer."
+msgstr "Байланыс үзілді. Компьютердегідей пайдаланушымен кіріңіз."
+
+#: store/static/store/js/receipt_scan.js
+msgid "Could not add a row. Check the line limit."
+msgstr "Жол қосу мүмкін болмады. Позициялар шегін тексеріңіз."
+
+#: store/static/store/app/camera.js
+msgid "Could not start the camera."
+msgstr "Камераны қосу мүмкін болмады."
+
+#: store/templates/store/receive.html
+msgid "Create this product"
+msgstr "Бұл тауарды жасау"
+
+#: store/static/store/js/receipt_scan.js
+msgid "Enter a 13-digit barcode."
+msgstr "13 саннан тұратын штрихкодты енгізіңіз."
+
+#: store/templates/store/pos.html
+#, python-format
+msgid "Error: %(error)s (nothing was saved — transaction rolled back)"
+msgstr "Қате: %(error)s (ештеңе сақталмады — транзакция кері қайтарылды)"
+
+#: store/templates/store/receive.html
+msgid "Expiry date"
+msgstr "Жарамдылық мерзімі"
+
+#: store/static/store/js/receipt_scan.js
+msgid "Fix the quantity in the product row before scanning."
+msgstr "Сканерлеу алдында тауар жолындағы санды түзетіңіз."
+
+#: store/templates/store/mobile/sell.html
+msgid "Less"
+msgstr "Азайту"
+
+#: store/templates/store/mobile/sell.html
+msgid "More"
+msgstr "Көбейту"
+
+#: store/templates/store/receive.html
+#, python-format
+msgid "New product %(name)s added — enter quantity and price."
+msgstr "Жаңа %(name)s тауары қосылды — саны мен бағасын енгізіңіз."
+
+#: store/static/store/js/phone_camera.js
+msgid "No confirmation. Open the POS or receiving tab and send again."
+msgstr "Растау жоқ. Касса немесе қабылдау қойындысын ашып, қайта жіберіңіз."
+
+#: store/templates/store/mobile/sell.html
+msgid "No connection to the server. Try again."
+msgstr "Сервермен байланыс жоқ. Қайта көріңіз."
+
+#: store/static/store/js/phone_camera.js
+msgid "Only EAN-13 barcodes (13 digits) are supported."
+msgstr "Тек EAN-13 штрихкодтары (13 сан) қолдау табады."
+
+#: store/templates/store/mobile/sell.html
+msgid "Payment"
+msgstr "Төлем"
+
+#: store/static/store/js/receipt_phone.js
+msgid "Phone disconnected."
+msgstr "Телефон ажыратылды."
+
+#: store/templates/store/pos.html
+#, python-format
+msgid "Phone scan: product %(barcode)s not found"
+msgstr "Телефонмен сканерлеу: %(barcode)s тауары табылмады"
+
+#: store/static/store/app/camera.js
+msgid "Point the camera at a barcode"
+msgstr "Камераны штрихкодқа бағыттаңыз"
+
+#: store/templates/store/pos.html
+#, python-format
+msgid "Product \"%(name)s\" not found — pick one from the list"
+msgstr "«%(name)s» тауары табылмады — тізімнен таңдаңыз"
+
+#: store/templates/store/receive.html
+#, python-format
+msgid "Product \"%(name)s\" not found — pick one from the list."
+msgstr "«%(name)s» тауары табылмады — тізімнен таңдаңыз."
+
+#: store/static/store/js/receipt_scan.js
+msgid "Product not found. Create the product with «+» next to Product, then scan again after opening a new receipt form. Do not reload an unsaved receipt."
+msgstr "Тауар табылмады. Product жанындағы «+» арқылы тауар жасаңыз, содан кейін жаңа кіріс формасын ашып, қайта сканерлеңіз. Сақталмаған кіріс құжатын қайта жүктемеңіз."
+
+#: store/templates/store/pos.html
+msgid "Product not in the catalog"
+msgstr "Тауар каталогта жоқ"
+
+#: store/templates/store/receive.html
+#, python-format
+msgid "Purchase price for %(name)s"
+msgstr "Сатып алу бағасы: %(name)s"
+
+#: store/templates/store/pos.html
+msgid "Quantity must be greater than 0"
+msgstr "Саны 0-ден көп болуы керек"
+
+#: store/templates/store/receive.html
+msgid "Quantity must be greater than 0."
+msgstr "Саны 0-ден көп болуы керек."
+
+#: store/templates/store/receive.html
+#, python-format
+msgid "Quantity of %(name)s"
+msgstr "Саны: %(name)s"
+
+#: store/templates/store/mobile/sell.html
+msgid "Ready for the next customer."
+msgstr "Келесі сатып алушыға дайын."
+
+#: store/templates/store/mobile/sell.html
+msgid "Receipt"
+msgstr "Чек"
+
+#: store/templates/store/mobile/sell.html
+#, python-format
+msgid "Receipt #%(id)s"
+msgstr "Чек №%(id)s"
+
+#: store/static/store/js/phone_camera.js
+#, python-format
+msgid "Recognized %(barcode)s. Sending…"
+msgstr "%(barcode)s танылды. Жіберілуде…"
+
+#: store/templates/store/receive.html
+msgid "Remove"
+msgstr "Алып тастау"
+
+#: store/templates/store/mobile/sell.html
+#, python-format
+msgid "Sale #%(id)s completed"
+msgstr "Сату №%(id)s аяқталды"
+
+#: store/templates/store/pos.html
+#, python-format
+msgid "Sale #%(id)s completed. Total: %(total)s ₸."
+msgstr "№%(id)s сату аяқталды. Барлығы: %(total)s ₸."
+
+#, python-format
+msgid "Sale #%(id)s completed. Total: %(total)s ₸. Stock updated — reloading…"
+msgstr "№%(id)s сату аяқталды. Барлығы: %(total)s ₸. Қалдықтар жаңартылды — қайта жүктелуде…"
+
+#: store/templates/store/mobile/sell.html
+msgid "Scan"
+msgstr "Сканерлеу"
+
+#: store/static/store/js/receipt_phone.js
+msgid "Scan the QR code with the phone camera and log in as the same user."
+msgstr "QR-кодты телефон камерасымен сканерлеп, сол пайдаланушымен кіріңіз."
+
+#: store/templates/store/receive.html
+msgid "Scan with this device's camera"
+msgstr "Осы құрылғының камерасымен сканерлеу"
+
+#: store/static/store/js/phone_camera.js
+msgid "Scanner is on: point at the barcodes one by one (15–25 cm, across the red line)."
+msgstr "Сканер жұмыс істеп тұр: штрихкодтарға кезекпен бағыттаңыз (15–25 см, қызыл сызыққа көлденең)."
+
+#: store/templates/store/mobile/sell.html
+msgid "Stop"
+msgstr "Тоқтату"
+
+#: store/templates/store/receive.html
+msgid "Stop camera"
+msgstr "Камераны тоқтату"
+
+#: store/templates/store/mobile/sell.html
+msgid "Thank you for your purchase!"
+msgstr "Сатып алғаныңызға рахмет!"
+
+#: store/static/store/js/phone_camera.js
+msgid "The camera does not support the required mode."
+msgstr "Камера қажетті режимді қолдамайды."
+
+#: store/static/store/js/phone_camera.js
+msgid "The camera is on but sends no picture. Press «Turn on camera» again or open the page in Safari."
+msgstr "Камера қосылды, бірақ сурет бермейді. «Камераны қосу» батырмасын қайта басыңыз немесе бетті Safari-де ашыңыз."
+
+#: store/static/store/js/phone_camera.js
+msgid "The camera is used by another app. Close it and try again."
+msgstr "Камераны басқа қолданба пайдаланып жатыр. Оны жауып, қайталап көріңіз."
+
+#: store/static/store/js/phone_camera.js
+msgid "The camera library did not load. Reload the page."
+msgstr "Камера кітапханасы жүктелмеді. Бетті жаңартыңыз."
+
+#: store/static/store/app/camera.js
+msgid "The camera needs HTTPS (or localhost). Type or pick the product instead."
+msgstr "Камераға HTTPS (немесе localhost) қажет. Тауарды қолмен енгізіңіз немесе таңдаңыз."
+
+#: store/static/store/js/phone_camera.js
+msgid "The camera needs HTTPS. Open the secure (HTTPS) link."
+msgstr "Камераға HTTPS қажет. Қорғалған (HTTPS) сілтемені ашыңыз."
+
+#: store/static/store/js/adjust_stock.js
+msgid "The count matches the recorded balance. No adjustment is needed."
+msgstr "Санау есептегі қалдықпен сәйкес. Түзету қажет емес."
+
+#: store/static/store/js/receipt_phone.js
+msgid "The phone needs an HTTPS address. Set SCANNER_PUBLIC_BASE_URL and ALLOWED_HOSTS as described in the README. localhost works only on the Mac."
+msgstr "Телефонға HTTPS мекенжайы қажет. README бойынша SCANNER_PUBLIC_BASE_URL және ALLOWED_HOSTS баптаңыз. localhost тек Mac-та жұмыс істейді."
+
+#: store/static/store/js/adjust_stock.js
+msgid "The quantity to remove exceeds the stock on hand."
+msgstr "Есептен шығарылатын саны қазіргі қалдықтан көп."
+
+#: store/static/store/js/adjust_stock.js
+msgid "The resulting balance exceeds the stock limit."
+msgstr "Қорытынды қалдық рұқсат етілген шектен асады."
+
+#: store/templates/store/mobile/sell.html
+msgid "Total"
+msgstr "Барлығы"
+
+#: store/static/store/js/phone_camera.js
+msgid "Turning on the camera…"
+msgstr "Камера қосылуда…"
+
+#: store/templates/store/receive.html
+msgid "Type a barcode or a product name first."
+msgstr "Алдымен штрихкодты немесе тауар атауын енгізіңіз."
+
+#: store/static/store/js/phone_camera.js
+msgid "error"
+msgstr "қате"
+
+#: store/templates/store/mobile/receive.html
+#: store/templates/store/mobile/sell.html
+#, python-format
+msgid "in stock %(qty)s"
+msgstr "қалдық %(qty)s"
+
+#: store/templates/store/pos.html store/templates/store/receive.html
+#, python-format
+msgid "in stock %(stock)s"
+msgstr "қалдық %(stock)s"
+
+#: store/templates/store/receive.html
+msgid "you will come back here with it in the list."
+msgstr "осында қайта ораласыз, ол тізімде болады."
+
+#: store/static/store/js/phone_camera.js
+#, python-format
+msgid "✓ Added. %(message)s"
+msgstr "✓ Қосылды. %(message)s"
+
+#: store/static/store/js/phone_camera.js
+#, python-format
+msgid "✗ Not added: %(message)s"
+msgstr "✗ Қосылмады: %(message)s"
+
+#: store/static/store/js/phone_camera.js
+msgid "🔇 Tap the screen to turn on sound"
+msgstr "🔇 Дыбысты қосу үшін экранды түртіңіз"
+
+msgid "Phone connected. Scan products with the phone."
+msgstr "Телефон қосылды. Тауарларды телефонмен сканерлеңіз."
+
+#: store/templates/store/mobile/product_new.html
+#: store/templates/store/product_form.html
+#, javascript-format, python-format
+msgid "%(code)s is already in the catalog: %(name)s. Open it"
+msgstr "%(code)s каталогта бар: %(name)s. Ашу"
+
+#: store/templates/store/mobile/product_new.html
+#: store/templates/store/product_form.html
+#, javascript-format, python-format
+msgid "Barcode %(code)s scanned. Now enter the name and price."
+msgstr "%(code)s штрихкоды сканерленді. Енді атауы мен бағасын енгізіңіз."
+
+#: store/templates/store/mobile/stock.html
+#, javascript-format, python-format
+msgid "Add product %(code)s"
+msgstr "%(code)s тауарын қосу"
+
+#: store/templates/store/product_form.html
+msgid "Scan barcode"
+msgstr "Штрихкодты сканерлеу"
+
+#, python-format
+msgid "Added to receipt. %(message)s"
+msgstr "Қабылдау құжатына қосылды. %(message)s"
+
+msgid "Automatic"
+msgstr "Автоматты түрде"
+
+#, python-format
+msgid "Camera %(number)s"
+msgstr "Камера %(number)s"
+
+msgid "Camera access is unavailable in this browser. Enter the barcode manually."
+msgstr "Бұл браузерде камера қолжетімсіз. Штрихкодты қолмен енгізіңіз."
+
+msgid "Camera access was denied. Allow it in your browser’s site settings and try again."
+msgstr "Камераға рұқсат жоқ. Сайт баптауларында рұқсат беріп, қайталап көріңіз."
+
+msgid "Camera scanning requires an HTTPS address your phone can reach. Follow the scanner setup instructions in the README."
+msgstr "Сканерлеу үшін телефоннан ашылатын HTTPS мекенжайы керек. README нұсқаулығын орындаңыз."
+
+msgid "Camera stopped."
+msgstr "Камера тоқтады."
+
+msgid "Camera stopped. Start it again to continue."
+msgstr "Камера тоқтады. Жалғастыру үшін қайта қосыңыз."
+
+msgid "Connection lost. Reconnecting…"
+msgstr "Байланыс үзілді. Қайта қосылуда…"
+
+msgid "Connection restored."
+msgstr "Байланыс қалпына келді."
+
+msgid "Correct the quantity on the product line before scanning again."
+msgstr "Қайта сканерлемес бұрын тауар санын түзетіңіз."
+
+msgid "Could not add a receipt line. Check the line limit."
+msgstr "Қабылдау жолын қосу мүмкін болмады. Жол санын тексеріңіз."
+
+msgid "Could not confirm whether the sale was completed."
+msgstr "Сатылым аяқталғанын растау мүмкін болмады."
+
+msgid "Could not connect your phone. Try again."
+msgstr "Телефонды қосу мүмкін болмады. Қайталап көріңіз."
+
+msgid "Could not look up the barcode. Scan again."
+msgstr "Штрихкодты тексеру мүмкін болмады. Қайта сканерлеңіз."
+
+msgid "Creating a pairing link…"
+msgstr "Қосылу сілтемесі жасалуда…"
+
+msgid "Hide pairing link"
+msgstr "Қосылу сілтемесін жасыру"
+
+msgid "Line up the barcode with the red line."
+msgstr "Штрихкодты қызыл сызыққа туралаңыз."
+
+msgid "No camera was found. Connect a camera or enter the barcode manually."
+msgstr "Камера табылмады. Камераны қосыңыз немесе штрихкодты қолмен енгізіңіз."
+
+msgid "Open the scanner over HTTPS to use the camera, or enter the barcode manually."
+msgstr "Камераны пайдалану үшін сканерді HTTPS арқылы ашыңыз немесе штрихкодты қолмен енгізіңіз."
+
+msgid "Product not found. Use the + button next to Product to add it to the catalog, then scan again."
+msgstr "Тауар табылмады. Тауар өрісінің жанындағы + түймесімен оны каталогқа қосып, қайта сканерлеңіз."
+
+#, python-format
+msgid "Receipt quantity for %(name)s is now %(qty)s. Check the purchase price."
+msgstr "Қабылдаудағы «%(name)s» саны қазір %(qty)s. Сатып алу бағасын тексеріңіз."
+
+msgid "Reconnect your phone to resume scanning."
+msgstr "Сканерлеуді жалғастыру үшін телефонды қайта қосыңыз."
+
+msgid "Scan the QR code and sign in with the same account."
+msgstr "QR кодын сканерлеп, сол есептік жазбамен кіріңіз."
+
+msgid "Show pairing link"
+msgstr "Қосылу сілтемесін көрсету"
+
+msgid "Starting the camera…"
+msgstr "Камера қосылуда…"
+
+msgid "The camera could not start. Try again or enter the barcode manually."
+msgstr "Камера қосылмады. Қайталап көріңіз немесе штрихкодты қолмен енгізіңіз."
+
+msgid "The camera disconnected. Restart it or enter the barcode manually."
+msgstr "Камера ажыратылды. Қайта қосыңыз немесе штрихкодты қолмен енгізіңіз."
+
+msgid "The camera may be in use. Close other apps using it and try again."
+msgstr "Камера бос болмауы мүмкін. Оны пайдаланатын басқа қолданбаларды жауып, қайталап көріңіз."
+
+msgid "The camera stopped sending video. Restart it or choose another camera."
+msgstr "Камера бейне жіберуді тоқтатты. Қайта қосыңыз немесе басқа камераны таңдаңыз."
+
+msgid "The connection was interrupted. Check your connection and try again."
+msgstr "Байланыс үзілді. Қосылымды тексеріп, қайталап көріңіз."
+
+msgid "The scanner couldn’t load. Refresh the page or enter the barcode manually."
+msgstr "Сканер жүктелмеді. Бетті жаңартыңыз немесе штрихкодты қолмен енгізіңіз."
+
+msgid "The scanner couldn’t read the camera feed. Restart the camera or enter the barcode manually."
+msgstr "Сканер камера бейнесін оқи алмады. Камераны қайта қосыңыз немесе штрихкодты қолмен енгізіңіз."
+
+msgid "The session has ended. Connect the phone again."
+msgstr "Сеанс аяқталды. Телефонды қайта қосыңыз."
+
+msgid "pcs"
+msgstr "дана"
+
+msgid "kg"
+msgstr "кг"
+
+msgid "L"
+msgstr "л"
+
+#, python-format
+msgid "Choose %s by selecting them and then select the \"Choose\" arrow button."
+msgstr "Тізімнен %s таңдап, оң жақ көрсеткіні басыңыз."
+
+#, python-format
+msgid "Choose all %s"
+msgstr "Барлығын таңдау — %s"
+
+#, python-format
+msgid "Choose selected %s"
+msgstr "Таңдалғанын қосу — %s"
+
+#, python-format
+msgid "Remove selected %s"
+msgstr "Таңдалғанын алып тастау — %s"
+
+#, python-format
+msgid "Chosen %s"
+msgstr "Таңдалған — %s"
+
+#, python-format
+msgid "Remove %s by selecting them and then select the \"Remove\" arrow button."
+msgstr "Тізімнен %s таңдап, сол жақ көрсеткіні басыңыз."
+
+#, python-format
+msgid "Remove all %s"
+msgstr "Барлығын алып тастау — %s"
+

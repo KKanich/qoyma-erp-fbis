@@ -1,0 +1,3104 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Qoyma ERP\n"
+"PO-Revision-Date: 2026-12-08 11:59\n"
+"Language-Team: Kazakh\n"
+"Language: kk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n!=1);\n"
+
+#: store/templates/store/users.html
+#, python-format
+msgid "%(n)s accounts"
+msgstr "Есептік жазбалар: %(n)s"
+
+#: store/templates/store/products.html
+#, python-format
+msgid "%(n)s products found"
+msgstr "Табылған тауарлар: %(n)s"
+
+#: store/templates/store/search.html
+#, python-format
+msgid "%(n)s results for «%(q)s»"
+msgstr "«%(q)s» бойынша табылғаны: %(n)s"
+
+#: store/views/mobile.py
+#, python-format
+msgid "%(name)s is now active."
+msgstr "%(name)s енді белсенді."
+
+#: store/views/mobile.py
+#, python-format
+msgid "%(name)s is now disabled."
+msgstr "%(name)s енді өшірілген."
+
+#: store/views/mobile.py
+#, python-format
+msgid "%(name)s saved as %(role)s."
+msgstr "%(name)s %(role)s рөлімен сақталды."
+
+#: store/templates/store/phone_scanner.html
+msgid "13 digits"
+msgstr "13 сан"
+
+#: store/templates/store/help.html
+msgid "<strong>+ New account</strong> — enter a login, a name, a password and choose the role."
+msgstr "<strong>+ Жаңа есептік жазба</strong> — логин, аты, құпиясөзді енгізіп, рөлді таңдаңыз."
+
+#: store/templates/store/help.html
+msgid "<strong>+ New product</strong> — add a product. Price must be greater than 0, barcode must be 13 digits."
+msgstr "<strong>+ Жаңа тауар</strong> — тауар қосу. Баға 0-ден жоғары, штрихкод 13 саннан тұруы керек."
+
+#: store/templates/store/help.html
+msgid "<strong>Disable / Enable</strong> — a disabled person cannot log in any more."
+msgstr "<strong>Өшіру / Белсендіру</strong> — өшірілген қызметкер енді жүйеге кіре алмайды."
+
+#: store/templates/store/help.html
+msgid "<strong>Download CSV</strong> gives raw data for other programs (for Excel, use <strong>Download Excel</strong>)."
+msgstr "<strong>CSV жүктеу</strong> басқа бағдарламаларға арналған өңделмеген деректерді береді (Excel үшін <strong>Excel жүктеу</strong> пайдаланыңыз)."
+
+#: store/templates/store/help.html
+msgid "<strong>Edit / Delete</strong> — change or remove a product."
+msgstr "<strong>Өзгерту / Жою</strong> — тауарды өзгерту немесе жою."
+
+#: store/templates/store/help.html
+msgid "<strong>Edit</strong> — change the login, the name or the role."
+msgstr "<strong>Өзгерту</strong> — логинді, атын немесе рөлді өзгерту."
+
+#: store/templates/store/help.html
+msgid "<strong>Products</strong> — list of all products; search by name or barcode, tick <strong>Low stock only</strong> to see what to order."
+msgstr "<strong>Тауарлар</strong> — барлық тауарлар тізімі; атауы немесе штрихкоды бойынша іздеңіз, не тапсырыс беру керегін көру үшін <strong>Тек аз қалғандар</strong> белгісін қойыңыз."
+
+#: store/templates/store/help.html
+msgid "<strong>Sales</strong> — every sold item with filters and a total row:"
+msgstr "<strong>Sales</strong> — сүзгілері мен қорытынды жолы бар әр сатылған тауар:"
+
+#: store/templates/store/help.html
+msgid "<strong>Set password</strong> — give a person a new password when they forget theirs."
+msgstr "<strong>Құпиясөз орнату</strong> — қызметкер құпиясөзін ұмытса, жаңасын беру."
+
+#: store/templates/store/help.html
+msgid "<strong>Summary</strong> — key numbers, payment methods with a chart, low stock:"
+msgstr "<strong>Summary</strong> — негізгі көрсеткіштер, диаграммасы бар төлем тәсілдері, аз қалған тауарлар:"
+
+#: store/templates/store/help.html
+msgid "<strong>Top products</strong> — best sellers with a chart:"
+msgstr "<strong>Top products</strong> — ең көп сатылатын тауарлар диаграммамен:"
+
+#: store/views/phone_scanner.py
+msgid "A 13-digit barcode is required."
+msgstr "13 саннан тұратын штрихкод қажет."
+
+#: store/views/decorators.py
+#, python-format
+msgid "Access Denied: Role '%(role)s' lacks permissions."
+msgstr "Кіруге тыйым салынған: «%(role)s» рөлінің құқығы жоқ."
+
+#: store/views/users.py
+#, python-format
+msgid "Account %(username)s is now active."
+msgstr "%(username)s есептік жазбасы белсендірілді."
+
+#: store/views/users.py
+#, python-format
+msgid "Account %(username)s is now disabled."
+msgstr "%(username)s есептік жазбасы өшірілді."
+
+#: store/views/users.py
+#, python-format
+msgid "Account %(username)s saved as %(role)s."
+msgstr "%(username)s есептік жазбасы «%(role)s» рөлімен сақталды."
+
+#: store/templates/store/help.html
+msgid "Accounts are never deleted, because sales and deliveries keep the name of the person who made them. Disable the account instead. You cannot change your own role or disable yourself, so the store is never left without an admin."
+msgstr "Есептік жазбалар ешқашан жойылмайды, себебі сатулар мен жеткізілімдерде оларды жүргізген қызметкердің аты сақталады. Жоюдың орнына есептік жазбаны өшіріңіз. Өз рөліңізді өзгертуге немесе өзіңізді өшіруге болмайды, сондықтан дүкен ешқашан әкімшісіз қалмайды."
+
+#: store/templates/store/users.html
+msgid "Accounts are never deleted: sales and deliveries keep the name of the person who made them. Disable an account instead."
+msgstr "Есептік жазбалар жойылмайды: сатулар мен жеткізілімдерде оларды жасаған қызметкердің аты сақталады. Оның орнына жазбаны өшіріңіз."
+
+#: store/templates/store/mobile/staff.html
+msgid "Accounts are never deleted: sales keep the cashier's name. Disable an account instead."
+msgstr "Есептік жазбалар жойылмайды: сатуларда кассирдің аты сақталады. Оның орнына есептік жазбаны өшіріңіз."
+
+#: store/templates/store/products.html store/templates/store/search.html
+#: store/templates/store/users.html
+msgid "Actions"
+msgstr "Әрекеттер"
+
+#: store/templates/store/users.html
+msgid "Active"
+msgstr "Белсенді"
+
+#: store/templates/store/pos.html
+msgid "Add"
+msgstr "Қосу"
+
+msgid "Add a product by hand"
+msgstr "Тауарды қолмен қосу"
+
+#: store/views/receiving.py
+msgid "Add at least one product to the delivery."
+msgstr "Жеткізілімге кемінде бір тауар қосыңыз."
+
+#: store/templates/admin/store/stockreceipt/change_form.html
+msgid "Add product"
+msgstr "Тауар қосу"
+
+#: store/templates/store/adjust_stock.html
+msgid "Add stock"
+msgstr "Қалдық қосу"
+
+#: store/templates/store/mobile/profile.html
+msgid "Add to Home Screen"
+msgstr "Басты экранға қосу"
+
+#: store/templates/store/receive.html
+msgid "Add to delivery"
+msgstr "Жеткізілімге қосу"
+
+#: store/templates/store/adjust_stock.html store/templates/store/products.html
+#: store/templates/store/search.html
+msgid "Adjust stock"
+msgstr "Қалдықты түзету"
+
+msgid "Adjustment"
+msgstr "Түзету"
+
+#: store/views/inventory.py
+#, python-format
+msgid "Adjustment #%(id)s saved for %(name)s. %(before)s → %(after)s (%(change)s)."
+msgstr "«%(name)s» үшін №%(id)s түзету сақталды. %(before)s → %(after)s (%(change)s)."
+
+#: store/templates/store/help.html
+msgid "Admin"
+msgstr "Әкімші"
+
+#: store/templates/store/pos.html store/templates/store/receive.html
+#: store/templates/store/report.html
+msgid "Admin panel"
+msgstr "Әкімші панелі"
+
+#: store/templates/store/help.html
+msgid "Admin: staff accounts"
+msgstr "Әкімші: қызметкерлердің есептік жазбалары"
+
+#: store/templates/store/inventory_audit.html
+#: store/templates/store/mobile/product.html
+msgid "After"
+msgstr "Кейін"
+
+#: store/templates/store/pos.html
+msgid "Alerts"
+msgstr "Ескертулер"
+
+#: store/templates/store/mobile/stock.html
+msgid "All"
+msgstr "Барлығы"
+
+#: store/templates/store/mobile/report.html
+msgid "All products above minimum."
+msgstr "Барлық тауар минимумнан жоғары."
+
+#: store/templates/store/report.html
+msgid "All products are above minimum"
+msgstr "Барлық тауар ең аз деңгейден жоғары"
+
+#: store/templates/store/receipt.html
+msgid "Almaty"
+msgstr "Алматы"
+
+#: store/templates/store/report.html
+msgid "Amount, ₸"
+msgstr "Сома, ₸"
+
+#: store/templates/store/mobile/base.html store/templates/store/pos.html
+msgid "App"
+msgstr "Қосымша"
+
+#: store/templates/store/mobile/base.html
+msgid "App sections"
+msgstr "Қолданба бөлімдері"
+
+#: store/templates/store/help.html
+msgid "Author:"
+msgstr "Авторы:"
+
+#: store/templates/store/report.html
+msgid "Average receipt"
+msgstr "Орташа чек"
+
+#: store/templates/store/mobile/product.html
+#: store/templates/store/mobile/staff_form.html
+#: store/templates/store/receipt.html
+msgid "Back"
+msgstr "Артқа"
+
+#: store/templates/store/help.html
+msgid "Back to POS"
+msgstr "Кассаға оралу"
+
+#: store/templates/store/report.html
+msgid "Back to today"
+msgstr "Бүгінге оралу"
+
+#: store/forms.py store/templates/store/adjust_stock.html
+#: store/templates/store/mobile/product.html
+msgid "Barcode"
+msgstr "Штрихкод"
+
+#: store/templates/store/phone_scanner.html
+msgid "Barcode (manual entry)"
+msgstr "Штрихкодты қолмен енгізу"
+
+#: store/models.py
+msgid "Barcode must be exactly 13 digits (EAN-13)."
+msgstr "Штрихкод дәл 13 цифрдан тұруы керек (EAN-13)."
+
+#: store/templates/store/mobile/receive.html
+msgid "Barcode or name"
+msgstr "Штрихкод не атау"
+
+#: store/templates/store/pos.html
+msgid "Barcode or product name"
+msgstr "Штрихкод немесе тауар атауы"
+
+#: store/templates/admin/store/stockreceipt/change_form.html
+msgid "Barcode:"
+msgstr "Штрихкод:"
+
+#: store/templates/store/inventory_audit.html
+msgid "Before"
+msgstr "Дейін"
+
+#: store/templates/store/mobile/home.html
+msgid "Bereke store"
+msgstr "«Береке» дүкені"
+
+#: store/templates/store/mobile/report.html store/templates/store/report.html
+msgid "By payment method"
+msgstr "Төлем тәсілі бойынша"
+
+#: store/templates/store/receive.html
+msgid "Camera"
+msgstr "Камера"
+
+#: store/templates/store/adjust_stock.html
+#: store/templates/store/product_delete.html
+#: store/templates/store/product_form.html
+msgid "Cancel"
+msgstr "Болдырмау"
+
+#: store/templates/store/mobile/sell.html store/templates/store/pos.html
+msgid "Card"
+msgstr "Карта"
+
+#: store/templates/store/mobile/sell.html
+msgid "Cart"
+msgstr "Себет"
+
+#: store/templates/store/mobile/sell.html store/templates/store/pos.html
+#: store/views/pos.py
+msgid "Cart is empty"
+msgstr "Себет бос"
+
+#: store/templates/store/mobile/sell.html store/templates/store/pos.html
+msgid "Cash"
+msgstr "Қолма-қол"
+
+#: store/templates/store/help.html store/templates/store/receipt.html
+#: store/templates/store/report.html
+msgid "Cashier"
+msgstr "Кассир"
+
+#: store/templates/store/user_form.html
+msgid "Cashier sells at the POS. Manager also keeps the catalog, receives deliveries and reads reports. Admin additionally manages these accounts."
+msgstr "Кассир кассада сатады. Менеджер сонымен қатар каталогты жүргізеді, жеткізілімдерді қабылдайды және есептерді қарайды. Әкімші бұған қоса осы есептік жазбаларды басқарады."
+
+#: store/templates/store/help.html
+msgid "Cashier: sell products"
+msgstr "Кассир: тауар сату"
+
+#: store/models.py store/templates/store/search.html
+msgid "Categories"
+msgstr "Санаттар"
+
+#: store/forms.py store/models.py store/templates/store/mobile/product.html
+msgid "Category"
+msgstr "Санат"
+
+#: store/templates/store/inventory_audit.html
+#: store/templates/store/mobile/product.html
+msgid "Change"
+msgstr "Өзгерту"
+
+#: store/templates/store/help.html
+msgid "Check the barcode or tell the manager"
+msgstr "Штрихкодты тексеріңіз немесе менеджерге хабарлаңыз"
+
+#: store/views/receiving.py
+msgid "Check the supplier and the date."
+msgstr "Жеткізуші мен күнді тексеріңіз."
+
+#: store/templates/store/pos.html
+msgid "Checkout"
+msgstr "Сатуды рәсімдеу"
+
+#: store/views/mobile.py
+msgid "Choose a reason."
+msgstr "Себебін таңдаңыз."
+
+#: store/views/mobile.py
+msgid "Choose a supplier and a valid date."
+msgstr "Жеткізушіні және дұрыс күнді таңдаңыз."
+
+#: store/templates/store/help.html
+msgid "Choose the payment method: <strong>Cash</strong>, <strong>Kaspi QR</strong> or <strong>Card</strong>."
+msgstr "Төлем тәсілін таңдаңыз: <strong>Қолма-қол</strong>, <strong>Kaspi QR</strong> немесе <strong>Карта</strong>."
+
+#: store/templates/store/help.html
+msgid "Choose the supplier and scan the product barcode."
+msgstr "Жеткізушіні таңдап, тауардың штрихкодын сканерлеңіз."
+
+#: store/templates/store/report.html
+msgid "Click a receipt to open it, print it or take a photo."
+msgstr "Чекті ашу, басып шығару немесе суретке түсіру үшін оны басыңыз."
+
+#: store/templates/store/receive.html
+msgid "Click to add to the delivery"
+msgstr "Жеткізілімге қосу үшін басыңыз"
+
+#: store/templates/store/mobile/sell.html store/templates/store/pos.html
+msgid "Complete sale"
+msgstr "Сатуды аяқтау"
+
+#: store/templates/admin/store/stockreceipt/change_form.html
+msgid "Connect phone"
+msgstr "Телефонды қосу"
+
+#: store/forms.py
+msgid "Counted stock"
+msgstr "Саналған қалдық"
+
+#: store/templates/store/help.html store/templates/store/mobile/report.html
+#: store/templates/store/pos.html
+msgid "Daily report"
+msgstr "Күндік есеп"
+
+#: store/templates/store/admin_index.html store/templates/store/report.html
+msgid "Daily sales report"
+msgstr "Күндік сату есебі"
+
+#: store/templates/store/adjust_stock.html store/views/inventory.py
+msgid "Damaged stock"
+msgstr "Бүлінген тауар"
+
+#: store/templates/store/search.html
+msgid "Date"
+msgstr "Күні"
+
+#: store/templates/store/mobile/report.html store/templates/store/report.html
+msgid "Day"
+msgstr "Күн"
+
+#: store/templates/store/products.html
+msgid "Delete"
+msgstr "Жою"
+
+#: store/templates/store/product_delete.html
+#, python-format
+msgid "Delete %(name)s?"
+msgstr "%(name)s жою керек пе?"
+
+#: store/templates/store/product_delete.html
+msgid "Delete product"
+msgstr "Тауарды жою"
+
+#: store/templates/store/product_delete.html
+msgid "Deletion requires zero stock and an empty sales, receipt and adjustment history. Deleting a product permanently removes its catalog record."
+msgstr "Тек қалдығы нөл және сату, қабылдау мен түзету тарихы жоқ тауарды жоюға болады. Жою тауар жазбасын каталогтан біржола өшіреді."
+
+#: store/services/receiving.py
+msgid "Delivery has no items."
+msgstr "Жеткізілімде тауар жоқ."
+
+#: store/templates/store/mobile/staff.html store/templates/store/users.html
+msgid "Disable"
+msgstr "Өшіру"
+
+#: store/templates/store/users.html
+msgid "Disabled"
+msgstr "Өшірулі"
+
+#: store/templates/admin/store/stockreceipt/change_form.html
+#: store/templates/store/pos.html store/templates/store/receive.html
+msgid "Disconnect phone"
+msgstr "Телефонды ажырату"
+
+#: store/templates/store/admin_index.html store/templates/store/report.html
+msgid "Download CSV"
+msgstr "CSV жүктеу"
+
+#: store/templates/store/admin_index.html store/templates/store/help.html
+#: store/templates/store/inventory_audit.html
+msgid "Download Excel"
+msgstr "Excel жүктеу"
+
+#: store/templates/store/products.html store/templates/store/search.html
+#: store/templates/store/users.html
+msgid "Edit"
+msgstr "Өзгерту"
+
+#: store/templates/store/product_form.html store/templates/store/user_form.html
+#, python-format
+msgid "Edit %(name)s"
+msgstr "Өзгерту: %(name)s"
+
+#: store/templates/store/mobile/staff.html store/templates/store/users.html
+msgid "Enable"
+msgstr "Белсендіру"
+
+#: store/services/adjustments.py
+msgid "Enter a quantity greater than zero."
+msgstr "Нөлден көп санды енгізіңіз."
+
+#: store/views/mobile.py
+msgid "Enter a valid quantity."
+msgstr "Дұрыс санды енгізіңіз."
+
+#: store/templates/store/phone_scanner.html
+msgid "Enter code manually"
+msgstr "Кодты қолмен енгізу"
+
+#: store/templates/store/adjust_stock.html
+msgid "Enter how many extra units you found. For a supplier delivery, use"
+msgstr "Қанша артық бірлік тапқаныңызды енгізіңіз. Жеткізушіден келген жеткізілім үшін мынаны пайдаланыңыз:"
+
+#: store/templates/store/adjust_stock.html
+msgid "Enter how many units you took out of stock, for example after damage or expiry."
+msgstr "Қанша бірлікті есептен шығарғаныңызды енгізіңіз, мысалы бүлінуге немесе мерзімі өтуге байланысты."
+
+#: store/templates/store/help.html
+msgid "Enter the quantity and press <strong>Add</strong> (or Enter)."
+msgstr "Санын енгізіп, <strong>Қосу</strong> батырмасын (немесе Enter) басыңыз."
+
+#: store/templates/store/help.html
+msgid "Enter the quantity, purchase price and expiry date of the batch."
+msgstr "Партияның санын, сатып алу бағасын және жарамдылық мерзімін енгізіңіз."
+
+#: store/templates/store/adjust_stock.html
+msgid "Enter the total quantity you counted on the shelf and in storage."
+msgstr "Сөреде және қоймада санаған жалпы санды енгізіңіз."
+
+#: store/templates/store/help.html
+msgid "Error"
+msgstr "Қате"
+
+#: store/templates/store/receive.html
+#, python-format
+msgid "Error: %(error)s — nothing was saved."
+msgstr "Қате: %(error)s — ештеңе сақталмады."
+
+#: store/templates/store/help.html
+msgid "Everything, including the Admin panel"
+msgstr "Барлығы, әкімші панелін қоса"
+
+#: store/templates/store/help.html
+msgid "Excel Sales"
+msgstr "Excel: Sales парағы"
+
+#: store/templates/store/help.html
+msgid "Excel Summary"
+msgstr "Excel: Summary парағы"
+
+#: store/templates/store/help.html
+msgid "Excel Top products"
+msgstr "Excel: Top products парағы"
+
+#: store/templates/store/mobile/home.html
+msgid "Expire within 7 days"
+msgstr "7 күн ішінде мерзімі бітеді"
+
+#: store/templates/store/adjust_stock.html store/views/inventory.py
+msgid "Expired stock"
+msgstr "Мерзімі өткен тауар"
+
+#: store/templates/store/mobile/stock.html
+msgid "Expiring ≤ 7 days"
+msgstr "Мерзімі ≤ 7 күн"
+
+#: store/templates/store/pos.html store/templates/store/products.html
+#: store/templates/store/receive.html
+msgid "Expiry"
+msgstr "Жарамдылық мерзімі"
+
+#: store/forms.py store/templates/store/mobile/product.html
+#: store/templates/store/mobile/receive.html
+msgid "Expiry date"
+msgstr "Жарамдылық мерзімі"
+
+#: store/services/receiving.py
+#, python-format
+msgid "Expiry date is required (barcode %(barcode)s)."
+msgstr "Жарамдылық мерзімін көрсетіңіз (штрихкод %(barcode)s)."
+
+#: store/templates/store/receive.html
+msgid "Expiry date of this batch"
+msgstr "Осы партияның жарамдылық мерзімі"
+
+#: store/templates/store/mobile/stock.html
+msgid "Filter"
+msgstr "Сүзу"
+
+#: store/templates/store/mobile/stock.html
+msgid "Find by scanning"
+msgstr "Сканерлеу арқылы табу"
+
+#: store/templates/store/receive.html
+msgid "Find in stock"
+msgstr "Қоймадан іздеу"
+
+#: store/templates/store/help.html
+msgid "For the staff of Bereke Grocery Store."
+msgstr "«Береке» дүкенінің қызметкерлеріне арналған."
+
+#: store/templates/store/help.html store/templates/store/pos.html
+#: store/templates/store/report.html
+msgid "Help"
+msgstr "Анықтама"
+
+#: store/templates/store/mobile/base.html
+#: store/templates/store/mobile/home.html
+msgid "Home"
+msgstr "Басты бет"
+
+#: store/templates/store/phone_scanner.html
+msgid "How it works"
+msgstr "Бұл қалай жұмыс істейді"
+
+#: store/templates/store/help.html
+msgid "If something is wrong, the system shows a red message and <strong>nothing is saved</strong>:"
+msgstr "Бір нәрсе дұрыс болмаса, жүйе қызыл хабарлама көрсетеді және <strong>ештеңе сақталмайды</strong>:"
+
+#: store/templates/store/pos.html store/templates/store/receive.html
+#: store/templates/store/report.html
+msgid "In stock"
+msgstr "Қалдық"
+
+#: store/templates/store/mobile/product.html
+#, python-format
+msgid "In stock · min %(min)s"
+msgstr "Қалдық · мин. %(min)s"
+
+#: store/templates/store/mobile/profile.html
+msgid "Install Qoyma"
+msgstr "Qoyma орнату"
+
+#: store/templates/store/mobile/profile.html
+msgid "Install app"
+msgstr "Қолданбаны орнату"
+
+#: store/templates/store/mobile/profile.html
+msgid "Install on this phone"
+msgstr "Осы телефонға орнату"
+
+#: store/templates/store/help.html
+msgid "Insufficient stock"
+msgstr "Тауар жеткіліксіз"
+
+#: store/views/pos.py
+#, python-format
+msgid "Insufficient stock for %(name)s. Available: %(qty)s"
+msgstr "«%(name)s» тауары жеткіліксіз. Қалдық: %(qty)s"
+
+#: store/views/pos.py
+msgid "Invalid JSON"
+msgstr "Қате JSON"
+
+#: store/views/phone_scanner.py
+msgid "Invalid confirmation."
+msgstr "Растау қате."
+
+#: store/services/receiving.py
+#, python-format
+msgid "Invalid number for barcode %(barcode)s."
+msgstr "%(barcode)s штрихкоды үшін сан қате."
+
+#: store/views/pos.py
+#, python-format
+msgid "Invalid quantity for barcode %(barcode)s"
+msgstr "%(barcode)s штрихкоды үшін саны қате"
+
+#: store/views/receiving.py
+#, python-format
+msgid "Invalid request: %(error)s"
+msgstr "Қате сұраныс: %(error)s"
+
+#: store/views/pos.py
+msgid "Invalid request: a JSON object is expected"
+msgstr "Қате сұрау: JSON нысаны күтіледі"
+
+#: store/views/pos.py
+msgid "Invalid request: items must be a list of objects"
+msgstr "Қате сұрау: items нысандар тізімі болуы керек"
+
+#: store/views/pos.py
+msgid "Invalid request: unknown payment method"
+msgstr "Қате сұрау: төлем тәсілі белгісіз"
+
+#: store/views/phone_scanner.py
+msgid "Invalid scan ID."
+msgstr "Сканерлеу идентификаторы қате."
+
+#: store/templates/store/inventory_audit.html
+#: store/templates/store/products.html
+msgid "Inventory audit"
+msgstr "Тауар қозғалысының журналы"
+
+#: store/templates/store/receipt.html
+msgid "Items"
+msgstr "Тауарлар"
+
+msgid "Kaspi QR"
+msgstr "Kaspi QR"
+
+msgid "Kaspi_QR"
+msgstr "Kaspi QR"
+
+#: store/templates/store/mobile/profile.html
+msgid "Language"
+msgstr "Тіл"
+
+#: store/templates/store/users.html
+msgid "Last login"
+msgstr "Соңғы кіру"
+
+#: store/templates/store/help.html store/templates/store/login.html
+msgid "Log in"
+msgstr "Кіру"
+
+#: store/templates/store/help.html store/templates/store/mobile/base.html
+#: store/templates/store/mobile/profile.html
+msgid "Log out"
+msgstr "Шығу"
+
+#: store/templates/store/help.html store/templates/store/login.html
+msgid "Login"
+msgstr "Кіру"
+
+#: store/templates/store/users.html
+msgid "Login / name"
+msgstr "Логин / аты"
+
+#: store/templates/store/mobile/home.html
+#: store/templates/store/mobile/report.html
+#: store/templates/store/mobile/stock.html
+msgid "Low stock"
+msgstr "Аз қалған"
+
+#: store/templates/store/products.html
+msgid "Low stock only"
+msgstr "Тек аз қалғандар"
+
+#: store/templates/store/products.html
+msgid "Manage product details, suppliers and reorder levels."
+msgstr "Тауар деректерін, жеткізушілерді және ең аз қалдықтарды басқарыңыз."
+
+#: store/templates/store/help.html
+msgid "Manager"
+msgstr "Менеджер"
+
+#: store/templates/store/help.html
+msgid "Manager: daily sales report"
+msgstr "Менеджер: күндік сату есебі"
+
+#: store/templates/store/help.html
+msgid "Manager: products"
+msgstr "Менеджер: тауарлар"
+
+#: store/templates/store/help.html
+msgid "Manager: receive goods from a supplier"
+msgstr "Менеджер: жеткізушіден тауар қабылдау"
+
+#: store/templates/store/help.html
+msgid "Message"
+msgstr "Хабарлама"
+
+#: store/templates/store/report.html
+msgid "Method"
+msgstr "Тәсіл"
+
+#: store/forms.py
+msgid "Min quantity"
+msgstr "Ең аз қалдық"
+
+#: store/templates/store/report.html
+msgid "Minimum"
+msgstr "Ең аз"
+
+#: store/templates/store/mobile/base.html
+#: store/templates/store/mobile/sales.html
+msgid "My sales"
+msgstr "Менің сатуларым"
+
+#: store/templates/store/mobile/sales.html
+msgid "My sales today"
+msgstr "Менің бүгінгі сатуларым"
+
+#: store/templates/store/mobile/sales.html
+msgid "My total today"
+msgstr "Менің бүгінгі сомам"
+
+#: store/forms.py store/templates/store/search.html
+msgid "Name"
+msgstr "Атауы"
+
+#: store/forms.py store/models.py
+msgid "Name (Kazakh)"
+msgstr "Атауы (қазақша)"
+
+#: store/forms.py store/models.py
+msgid "Name (Russian)"
+msgstr "Атауы (орысша)"
+
+#: store/templates/store/products.html
+msgid "Name, barcode, category or supplier"
+msgstr "Атауы, штрихкод, санат немесе жеткізуші"
+
+#: store/templates/store/mobile/staff.html
+msgid "New"
+msgstr "Жаңа"
+
+#: store/templates/store/mobile/staff_form.html
+#: store/templates/store/user_form.html store/templates/store/users.html
+msgid "New account"
+msgstr "Жаңа есептік жазба"
+
+#: store/templates/store/receive.html
+msgid "New delivery from supplier"
+msgstr "Жеткізушіден жаңа жеткізілім"
+
+#: store/views/users.py
+#, python-format
+msgid "New password set for %(username)s."
+msgstr "%(username)s үшін жаңа құпиясөз орнатылды."
+
+#: store/templates/store/product_form.html store/templates/store/products.html
+msgid "New product"
+msgstr "Жаңа тауар"
+
+#: store/templates/store/product_form.html
+msgid "New products start with zero stock. Use Receive stock to record deliveries. Categories and suppliers are maintained in the admin panel."
+msgstr "Жаңа тауарлар нөлдік қалдықпен басталады. Жеткізілімдерді «Тауар қабылдау» арқылы тіркеңіз. Санаттар мен жеткізушілер әкімші панелінде жүргізіледі."
+
+#: store/templates/store/pos.html
+msgid "New sale"
+msgstr "Жаңа сату"
+
+#: store/templates/store/inventory_audit.html
+#: store/templates/store/products.html store/templates/store/users.html
+msgid "Next"
+msgstr "Келесі"
+
+#: store/views/phone_scanner.py
+msgid "No access to the POS."
+msgstr "Кассаға кіру рұқсаты жоқ."
+
+#: store/templates/store/users.html
+msgid "No accounts match. Try another search."
+msgstr "Есептік жазба табылмады. Басқа сұрау енгізіңіз."
+
+#: store/views/phone_scanner.py
+msgid "No connection to the computer. Open the POS or receiving tab and send again."
+msgstr "Компьютермен байланыс жоқ. Касса немесе қабылдау қойындысын ашып, қайта жіберіңіз."
+
+#: store/templates/store/mobile/offline.html
+msgid "No connection to the store server"
+msgstr "Дүкен серверімен байланыс жоқ"
+
+#: store/templates/store/inventory_audit.html
+msgid "No inventory movements recorded yet."
+msgstr "Тауар қозғалысы әлі жоқ."
+
+#: store/templates/store/mobile/product.html
+msgid "No movements yet."
+msgstr "Әзірге қозғалыс жоқ."
+
+#: store/templates/store/products.html
+msgid "No products match. Try another search or create a product."
+msgstr "Тауар табылмады. Басқа сұрау енгізіңіз немесе тауар жасаңыз."
+
+#: store/templates/store/pos.html
+msgid "No products. Run:"
+msgstr "Тауарлар жоқ. Орындаңыз:"
+
+#: store/templates/store/report.html
+msgid "No sales on this day"
+msgstr "Бұл күні сату болған жоқ"
+
+#: store/templates/store/mobile/report.html
+msgid "No sales on this day."
+msgstr "Бұл күні сату болған жоқ."
+
+#: store/templates/store/mobile/sales.html
+msgid "No sales yet today."
+msgstr "Бүгін әзірге сату жоқ."
+
+#: store/templates/store/mobile/staff.html
+msgid "Nobody found."
+msgstr "Ешкім табылмады."
+
+#: store/templates/store/mobile/stock.html store/templates/store/search.html
+msgid "Nothing found."
+msgstr "Ештеңе табылмады."
+
+#: store/services/adjustments.py
+#, python-format
+msgid "Only %(qty)s are on hand. Enter that quantity or less."
+msgstr "Қолда тек %(qty)s бар. Осы санды немесе одан азын енгізіңіз."
+
+#: store/templates/store/adjust_stock.html
+msgid "Open a fresh count"
+msgstr "Санауды қайта бастау"
+
+#: store/templates/store/pos.html store/templates/store/report.html
+msgid "Open receipt"
+msgstr "Чекті ашу"
+
+#: store/templates/store/mobile/profile.html
+msgid "Open the full desktop version"
+msgstr "Компьютерге арналған толық нұсқаны ашу"
+
+#: store/templates/admin/store/stockreceipt/change_form.html
+msgid "Open the link on the phone and log in as the same user. The connection lasts 30 minutes. Keep this Mac tab open."
+msgstr "Сілтемені телефонда ашып, сол пайдаланушымен кіріңіз. Байланыс 30 минут жұмыс істейді. Mac-тағы осы қойындыны жаппаңыз."
+
+#: store/templates/admin/store/stockreceipt/change_form.html
+#: store/templates/store/pos.html store/templates/store/receive.html
+msgid "Open the phone scanner"
+msgstr "Телефон сканерін ашу"
+
+#: store/templates/store/help.html
+msgid "Open the system and enter your username and password."
+msgstr "Жүйені ашып, логин мен құпиясөзді енгізіңіз."
+
+#: store/templates/store/pos.html
+msgid "Orange = stock at or below minimum level."
+msgstr "Қызғылт сары = қалдық ең төменгі деңгейде немесе одан төмен."
+
+#: store/templates/store/phone_scanner.html
+msgid "POS scanner"
+msgstr "Касса сканері"
+
+#: store/views/pos.py store/views/receiving.py
+msgid "POST method required"
+msgstr "POST әдісі қажет"
+
+#: store/templates/store/inventory_audit.html
+#: store/templates/store/products.html store/templates/store/users.html
+#, python-format
+msgid "Page %(num)s of %(total)s"
+msgstr "%(total)s беттің %(num)s-беті"
+
+#: store/templates/store/login.html
+msgid "Password"
+msgstr "Құпиясөз"
+
+#: store/templates/store/mobile/sell.html store/templates/store/receipt.html
+#: store/templates/store/report.html
+msgid "Payment"
+msgstr "Төлем"
+
+#: store/templates/store/search.html
+msgid "Phone"
+msgstr "Телефон"
+
+#: store/templates/store/pos.html store/templates/store/receive.html
+msgid "Phone disconnected."
+msgstr "Телефон ажыратылды."
+
+#: store/templates/store/phone_scanner.html
+msgid "Phone scanner"
+msgstr "Телефон сканері"
+
+#: store/templates/store/adjust_stock.html
+msgid "Physical count"
+msgstr "Қайта санау"
+
+#: store/views/phone_scanner.py
+msgid "Please log in."
+msgstr "Жүйеге кіріңіз."
+
+#: store/templates/store/phone_scanner.html
+msgid "Point the back camera at the product barcode."
+msgstr "Артқы камераны тауардың штрихкодына бағыттаңыз."
+
+#: store/templates/store/adjust_stock.html
+msgid "Post adjustment"
+msgstr "Түзетуді жүргізу"
+
+#: store/templates/store/help.html
+msgid "Press <strong>Complete sale</strong>. Stock decreases automatically."
+msgstr "<strong>Сатуды аяқтау</strong> батырмасын басыңыз. Қалдық автоматты түрде азаяды."
+
+#: store/templates/store/help.html
+msgid "Press <strong>Daily report</strong>. You see for today:"
+msgstr "<strong>Күндік есеп</strong> батырмасын басыңыз. Бүгінгі күн бойынша көресіз:"
+
+#: store/templates/store/help.html
+#, python-format
+msgid "Press <strong>Download Excel</strong> to get a ready report file %(file)s with three sheets."
+msgstr "Үш парақтан тұратын дайын %(file)s есеп файлын алу үшін <strong>Excel жүктеу</strong> батырмасын басыңыз."
+
+#: store/templates/store/help.html
+msgid "Press <strong>Log out</strong> at the top right when you finish your shift."
+msgstr "Ауысымды аяқтаған соң, оң жақ жоғарғы бұрыштағы <strong>Шығу</strong> батырмасын басыңыз."
+
+#: store/templates/store/help.html
+msgid "Press <strong>Receive goods</strong>. Stock increases and the product row turns green."
+msgstr "<strong>Тауарды қабылдау</strong> батырмасын басыңыз. Қалдық көбейеді, тауар жолы жасыл түске боялады."
+
+#: store/templates/store/help.html
+msgid "Press <strong>Receive stock</strong> at the top."
+msgstr "Жоғарыдағы <strong>Тауар қабылдау</strong> батырмасын басыңыз."
+
+#: store/templates/store/help.html
+msgid "Press <strong>Staff</strong> at the top. You see everyone who works in the store."
+msgstr "Жоғарыдағы <strong>Қызметкерлер</strong> батырмасын басыңыз. Дүкенде жұмыс істейтіндердің бәрін көресіз."
+
+#: store/templates/store/inventory_audit.html
+#: store/templates/store/products.html store/templates/store/users.html
+msgid "Previous"
+msgstr "Алдыңғы"
+
+#: store/templates/store/mobile/product.html store/templates/store/pos.html
+msgid "Price"
+msgstr "Баға"
+
+#: store/templates/store/products.html store/templates/store/search.html
+msgid "Price (₸)"
+msgstr "Баға (₸)"
+
+#: store/templates/store/pos.html store/templates/store/receipt.html
+msgid "Print"
+msgstr "Басып шығару"
+
+#: store/models.py store/templates/store/mobile/receive.html
+#: store/templates/store/pos.html
+msgid "Product"
+msgstr "Тауар"
+
+#: store/services/receiving.py
+#, python-format
+msgid "Product %(barcode)s is already expired (%(expiry)s)."
+msgstr "%(barcode)s тауарының жарамдылық мерзімі өтіп кеткен (%(expiry)s)."
+
+#: store/views/catalog.py
+#, python-format
+msgid "Product %(name)s saved."
+msgstr "«%(name)s» тауары сақталды."
+
+#: store/templates/store/inventory_audit.html
+#: store/templates/store/products.html store/templates/store/search.html
+msgid "Product / barcode"
+msgstr "Тауар / штрихкод"
+
+#: store/templates/store/receive.html
+msgid "Product barcode (13 digits) or name"
+msgstr "Тауар штрихкоды (13 сан) немесе атауы"
+
+#: store/templates/store/catalog_base.html
+msgid "Product catalog"
+msgstr "Тауар каталогы"
+
+#: store/views/catalog.py
+msgid "Product deleted."
+msgstr "Тауар жойылды."
+
+#: store/templates/store/mobile/sell.html
+msgid "Product name or barcode"
+msgstr "Тауар атауы немесе штрихкод"
+
+#: store/templates/store/help.html store/views/mobile.py
+msgid "Product not found"
+msgstr "Тауар табылмады"
+
+#: store/views/phone_scanner.py
+msgid "Product not found in the catalog."
+msgstr "Тауар каталогта табылмады."
+
+#: store/views/pos.py
+#, python-format
+msgid "Product with barcode %(barcode)s not found"
+msgstr "%(barcode)s штрихкоды бар тауар табылмады"
+
+#: store/services/receiving.py
+#, python-format
+msgid "Product with barcode %(barcode)s not found."
+msgstr "%(barcode)s штрихкоды бар тауар табылмады."
+
+#: store/templates/store/search.html
+msgid "Product, barcode, category, supplier, sale #, cashier"
+msgstr "Тауар, штрихкод, санат, жеткізуші, сату №, кассир"
+
+#: store/models.py store/templates/store/catalog_base.html
+#: store/templates/store/help.html
+msgid "Products"
+msgstr "Тауарлар"
+
+msgid "Products are added to the linked form on the Mac."
+msgstr "Тауарлар Mac-тағы байланысқан формаға қосылады."
+
+#: store/templates/store/phone_scanner.html
+msgid "Products are added to the linked form on the computer."
+msgstr "Тауарлар компьютердегі байланысқан формаға қосылады."
+
+#: store/templates/store/receive.html
+msgid "Products in this delivery"
+msgstr "Осы жеткізілімдегі тауарлар"
+
+#: store/views/catalog.py
+msgid "Products with stock cannot be deleted."
+msgstr "Қалдығы бар тауарларды жоюға болмайды."
+
+#: store/templates/store/mobile/base.html
+#: store/templates/store/mobile/home.html
+#: store/templates/store/mobile/profile.html
+msgid "Profile"
+msgstr "Профиль"
+
+#: store/templates/store/receive.html
+msgid "Purchase price"
+msgstr "Сатып алу бағасы"
+
+#: store/services/receiving.py
+#, python-format
+msgid "Purchase price must be greater than 0 (barcode %(barcode)s)."
+msgstr "Сатып алу бағасы 0-ден көп болуы керек (штрихкод %(barcode)s)."
+
+#: store/templates/store/receive.html
+msgid "Purchase price per unit (₸)"
+msgstr "Бірлігінің сатып алу бағасы (₸)"
+
+#: store/templates/store/mobile/receive.html store/templates/store/receive.html
+msgid "Purchase price, ₸"
+msgstr "Сатып алу бағасы, ₸"
+
+#: store/templates/admin/store/stockreceipt/change_form.html
+msgid "QR code for connecting the phone"
+msgstr "Телефонды қосуға арналған QR-код"
+
+#: store/templates/store/pos.html store/templates/store/receive.html
+msgid "QR code to connect the phone"
+msgstr "Телефонды қосуға арналған QR-код"
+
+#: store/admin.py
+msgid "Qoyma ERP — Bereke Grocery Store"
+msgstr "Qoyma ERP — «Береке» дүкені"
+
+#: store/templates/store/mobile/offline.html
+msgid "Qoyma keeps stock live, so it needs the store's Wi-Fi. Check the connection and try again."
+msgstr "Qoyma қалдықты нақты уақытта жүргізеді, сондықтан дүкеннің Wi-Fi желісі қажет. Байланысты тексеріп, қайта көріңіз."
+
+#: store/admin.py
+msgid "Qoyma role"
+msgstr "Qoyma жүйесіндегі рөл"
+
+#: store/templates/store/pos.html store/templates/store/report.html
+msgid "Qty"
+msgstr "Саны"
+
+#: store/templates/store/mobile/receive.html store/templates/store/receive.html
+msgid "Quantity"
+msgstr "Саны"
+
+#: store/templates/store/mobile/receive.html
+msgid "Quantity and price must be above 0. Expired goods and unknown barcodes are rejected — nothing is saved."
+msgstr "Саны мен бағасы 0-ден үлкен болуы керек. Мерзімі өткен тауар мен белгісіз штрихкодтар қабылданбайды — ештеңе сақталмайды."
+
+#: store/views/pos.py
+#, python-format
+msgid "Quantity must be greater than 0 (barcode %(barcode)s)"
+msgstr "Саны 0-ден көп болуы керек (штрихкод %(barcode)s)"
+
+#: store/services/receiving.py
+#, python-format
+msgid "Quantity must be greater than 0 (barcode %(barcode)s)."
+msgstr "Саны 0-ден көп болуы керек (штрихкод %(barcode)s)."
+
+#: store/templates/store/receive.html
+msgid "Quantity received"
+msgstr "Қабылданған саны"
+
+#: store/forms.py
+msgid "Quantity to add"
+msgstr "Қосылатын саны"
+
+#: store/forms.py store/templates/store/mobile/product.html
+msgid "Quantity to remove"
+msgstr "Шығарылатын саны"
+
+#: store/templates/store/mobile/product.html
+msgid "Reason"
+msgstr "Себебі"
+
+#: store/forms.py
+msgid "Reason for the difference"
+msgstr "Айырмашылықтың себебі"
+
+#: store/templates/store/pos.html store/templates/store/receipt.html
+#: store/templates/store/report.html
+msgid "Receipt"
+msgstr "Қабылдау"
+
+#: store/templates/store/receipt.html
+#, python-format
+msgid "Receipt #%(id)s"
+msgstr "Чек №%(id)s"
+
+#: store/templates/store/mobile/sales.html store/templates/store/report.html
+msgid "Receipts"
+msgstr "Чектер"
+
+#: store/templates/store/mobile/home.html
+#: store/templates/store/mobile/report.html
+#, python-format
+msgid "Receipts · avg %(avg)s ₸"
+msgstr "Чектер · орташа %(avg)s ₸"
+
+#: store/templates/store/mobile/base.html
+#: store/templates/store/mobile/home.html
+#: store/templates/store/mobile/receive.html
+msgid "Receive"
+msgstr "Қабылдау"
+
+#: store/templates/admin/store/stockreceipt/change_form.html
+msgid "Receive by barcode"
+msgstr "Штрихкод бойынша қабылдау"
+
+#: store/templates/store/mobile/receive.html
+msgid "Receive delivery"
+msgstr "Жеткізілімді қабылдау"
+
+#: store/templates/store/help.html store/templates/store/mobile/receive.html
+#: store/templates/store/receive.html
+msgid "Receive goods"
+msgstr "Тауарды қабылдау"
+
+#: store/templates/store/adjust_stock.html
+#: store/templates/store/catalog_base.html store/templates/store/help.html
+msgid "Receive stock"
+msgstr "Тауар қабылдау"
+
+#: store/views/receiving.py
+#, python-format
+msgid "Received %(count)s products in one delivery. Stock: %(lines)s"
+msgstr "Бір жеткізілімде қабылданған тауарлар: %(count)s. Қалдық: %(lines)s"
+
+#: store/views/mobile.py
+#, python-format
+msgid "Received %(qty)s × %(name)s. Stock %(before)s → %(after)s."
+msgstr "Қабылданды %(qty)s × %(name)s. Қалдық %(before)s → %(after)s."
+
+#: store/views/receiving.py
+#, python-format
+msgid "Received %(qty)s × %(name)s. Stock: %(before)s → %(after)s"
+msgstr "Қабылданды: %(qty)s × %(name)s. Қалдық: %(before)s → %(after)s"
+
+#: store/templates/store/phone_scanner.html
+msgid "Receiving scanner"
+msgstr "Қабылдау сканері"
+
+#: store/templates/store/mobile/product.html
+msgid "Recent stock movements"
+msgstr "Тауардың соңғы қозғалыстары"
+
+#: store/templates/store/inventory_audit.html
+msgid "Recorded"
+msgstr "Жазылған уақыты"
+
+#: store/templates/store/adjust_stock.html
+msgid "Recorded stock when opened"
+msgstr "Ашылған кездегі қалдық"
+
+#: store/templates/store/receive.html
+msgid "Remove"
+msgstr "Алып тастау"
+
+#: store/templates/store/adjust_stock.html
+msgid "Remove stock"
+msgstr "Тауарды есептен шығару"
+
+#: store/templates/store/help.html
+msgid "Repeat for every product. To remove a line, press <strong>✕</strong>."
+msgstr "Әр тауар үшін қайталаңыз. Жолды жою үшін <strong>✕</strong> басыңыз."
+
+#: store/templates/store/mobile/base.html
+#: store/templates/store/mobile/home.html
+#: store/templates/store/mobile/report.html
+msgid "Report"
+msgstr "Есеп"
+
+#: store/templates/store/admin_index.html
+msgid "Reports"
+msgstr "Есептер"
+
+#: store/templates/store/products.html store/templates/store/users.html
+msgid "Reset"
+msgstr "Тазарту"
+
+#: store/forms.py store/templates/store/help.html
+#: store/templates/store/mobile/profile.html
+msgid "Role"
+msgstr "Рөл"
+
+#: store/services/receiving.py
+#, python-format
+msgid "Role '%(role)s' cannot receive stock."
+msgstr "«%(role)s» рөлі тауар қабылдай алмайды."
+
+#: store/models.py store/templates/store/search.html
+msgid "Sale"
+msgstr "Сату"
+
+#: store/templates/store/mobile/sales.html
+#, python-format
+msgid "Sale #%(id)s"
+msgstr "Сату №%(id)s"
+
+#: store/models.py
+msgid "Sale item"
+msgstr "Сату жолы"
+
+#: store/models.py
+msgid "Sale items"
+msgstr "Сату жолдары"
+
+#: store/forms.py
+msgid "Sale price"
+msgstr "Сату бағасы"
+
+#: store/models.py store/templates/store/search.html
+msgid "Sales"
+msgstr "Сатулар"
+
+#: store/templates/store/report.html
+#, python-format
+msgid "Sales on %(day)s"
+msgstr "%(day)s сатылымдары"
+
+#: store/templates/store/mobile/home.html
+msgid "Sales today"
+msgstr "Бүгінгі сату"
+
+#: store/templates/store/inventory_audit.html
+msgid "Sales, receipts and stock counts recorded since inventory logging began. Times are local."
+msgstr "Журнал жүргізіле бастағаннан бергі сатулар, қабылдаулар және қайта санаулар. Уақыт жергілікті."
+
+#: store/views/mobile.py
+msgid "Sales, stock and staff for the Bereke grocery store"
+msgstr "Bereke азық-түлік дүкенінің сатуы, қалдығы және қызметкерлері"
+
+#: store/templates/store/mobile/staff_form.html
+msgid "Save"
+msgstr "Сақтау"
+
+#: store/templates/store/user_form.html
+msgid "Save account"
+msgstr "Жазбаны сақтау"
+
+#: store/templates/store/product_form.html
+msgid "Save product"
+msgstr "Тауарды сақтау"
+
+#: store/templates/store/mobile/sell.html
+msgid "Scan"
+msgstr "Сканерлеу"
+
+#: store/templates/store/mobile/sell.html
+msgid "Scan a barcode or start typing a product name."
+msgstr "Штрихкодты сканерлеңіз немесе тауар атауын тере бастаңыз."
+
+#: store/templates/admin/store/stockreceipt/change_form.html
+msgid "Scan and press Enter"
+msgstr "Сканерлеп, Enter басыңыз"
+
+#: store/templates/store/mobile/receive.html
+msgid "Scan barcode"
+msgstr "Штрихкодты сканерлеу"
+
+#: store/templates/store/pos.html
+msgid "Scan barcode or type product name"
+msgstr "Штрихкодты сканерлеңіз немесе тауар атауын енгізіңіз"
+
+#: store/templates/store/receive.html
+msgid "Scan barcodes or add products below — each product appears here."
+msgstr "Штрихкодтарды сканерлеңіз немесе тауарларды төменде қосыңыз — әр тауар осында шығады."
+
+#: store/templates/store/receive.html
+msgid "Scan the QR code with your phone camera and log in as the same user. Scanned products go straight into this delivery."
+msgstr "QR-кодты телефон камерасымен сканерлеп, сол пайдаланушымен кіріңіз. Сканерленген тауарлар бірден осы жеткізілімге түседі."
+
+#: store/templates/store/pos.html
+msgid "Scan the QR code with your phone camera and log in as the same user. Scanned products go straight to the cart."
+msgstr "QR-кодты телефон камерасымен сканерлеп, сол пайдаланушымен кіріңіз. Сканерленген тауарлар бірден себетке түседі."
+
+#: store/templates/store/help.html
+msgid "Scan the barcode or type it (13 digits) in the barcode field."
+msgstr "Штрихкодты сканерлеңіз немесе оны (13 сан) штрихкод өрісіне енгізіңіз."
+
+#: store/templates/store/receive.html
+msgid "Scan this QR with the phone"
+msgstr "Осы QR-кодты телефонмен сканерлеңіз"
+
+#: store/templates/store/mobile/sell.html
+msgid "Scan with camera"
+msgstr "Камерамен сканерлеу"
+
+#: store/templates/store/pos.html store/templates/store/receive.html
+msgid "Scan with phone"
+msgstr "Телефонмен сканерлеу"
+
+#: store/templates/admin/store/stockreceipt/change_form.html
+msgid "Scan with the phone camera: products will appear in this form on the Mac."
+msgstr "Телефон камерасымен сканерлеңіз — тауарлар Mac-тағы осы формада пайда болады."
+
+msgid "Scan with this device's camera"
+msgstr "Осы құрылғының камерасымен сканерлеу"
+
+#: store/templates/store/receive.html
+msgid "Scan, type a barcode or a product name"
+msgstr "Сканерлеңіз, штрихкодты немесе тауар атауын енгізіңіз"
+
+#: store/templates/store/phone_scanner.html
+msgid "Scanned products go straight into the cart at the POS."
+msgstr "Сканерленген тауарлар бірден кассадағы себетке түседі."
+
+#: store/templates/admin/store/stockreceipt/change_form.html
+msgid "Scanning again adds 1 to the quantity. Enter the purchase price in the product row. Stock changes only after Save."
+msgstr "Қайта сканерлеу санына 1 қосады. Тауар жолында сатып алу бағасын көрсетіңіз. Қалдық тек сақтағаннан кейін өзгереді."
+
+#: store/templates/store/mobile/staff.html
+#: store/templates/store/mobile/stock.html store/templates/store/pos.html
+msgid "Search"
+msgstr "Іздеу"
+
+#: store/templates/store/catalog_base.html store/templates/store/search.html
+msgid "Search everything"
+msgstr "Барлығынан іздеу"
+
+msgid "Search name or barcode"
+msgstr "Атауы немесе штрихкоды бойынша іздеу"
+
+#: store/templates/store/mobile/staff.html store/templates/store/users.html
+msgid "Search name or login"
+msgstr "Аты немесе логині бойынша іздеу"
+
+#: store/templates/store/mobile/stock.html
+msgid "Search name, barcode or category"
+msgstr "Атауы, штрихкоды немесе санаты бойынша іздеу"
+
+#: store/templates/store/mobile/stock.html store/templates/store/products.html
+msgid "Search products"
+msgstr "Тауар іздеу"
+
+#: store/templates/store/mobile/staff.html store/templates/store/users.html
+msgid "Search staff"
+msgstr "Қызметкерлерді іздеу"
+
+#: store/templates/store/search.html
+msgid "Searches products (name, barcode), categories, suppliers (name, phone), sales (number, cashier, payment)"
+msgstr "Тауарлар (атауы, штрихкод), санаттар, жеткізушілер (атауы, телефон), сатулар (нөмірі, кассир, төлем) бойынша іздейді"
+
+#: store/templates/store/help.html store/templates/store/mobile/base.html
+#: store/templates/store/mobile/home.html
+msgid "Sell"
+msgstr "Сату"
+
+#: store/templates/store/help.html
+msgid "Sell a smaller quantity or tell the manager"
+msgstr "Азырақ санын сатыңыз немесе менеджерге хабарлаңыз"
+
+#: store/templates/store/mobile/profile.html
+msgid "Sell by barcode, camera or product name"
+msgstr "Штрихкод, камера немесе тауар атауы бойынша сату"
+
+#: store/templates/store/help.html
+msgid "Sell products"
+msgstr "Тауар сату"
+
+#: store/templates/store/help.html
+msgid "Sell, receive goods, manage products, view the daily report"
+msgstr "Сату, тауар қабылдау, тауарларды басқару, күндік есепті қарау"
+
+#: store/templates/store/phone_scanner.html
+msgid "Send again"
+msgstr "Қайта жіберу"
+
+#: store/templates/store/phone_scanner.html
+msgid "Send code"
+msgstr "Кодты жіберу"
+
+#: store/templates/store/user_password.html
+#, python-format
+msgid "Set a password for %(name)s"
+msgstr "%(name)s үшін құпиясөз орнату"
+
+#: store/templates/store/user_password.html store/templates/store/users.html
+msgid "Set password"
+msgstr "Құпиясөз орнату"
+
+#: store/templates/store/mobile/profile.html
+msgid "Share"
+msgstr "Бөлісу"
+
+#: store/templates/store/adjust_stock.html
+msgid "Shelf recount"
+msgstr "Сөрені қайта санау"
+
+#: store/templates/store/mobile/report.html store/templates/store/report.html
+msgid "Show"
+msgstr "Көрсету"
+
+#: store/templates/store/search.html
+msgid "Show products"
+msgstr "Тауарларды көрсету"
+
+#: store/templates/store/inventory_audit.html
+msgid "Source or reason"
+msgstr "Көзі немесе себебі"
+
+#: store/templates/store/catalog_base.html store/templates/store/help.html
+#: store/templates/store/mobile/base.html
+msgid "Staff"
+msgstr "Қызметкерлер"
+
+#: store/templates/store/users.html
+msgid "Staff accounts"
+msgstr "Қызметкерлердің есептік жазбалары"
+
+#: store/templates/store/mobile/profile.html
+msgid "Staff accounts and roles"
+msgstr "Қызметкерлердің есептік жазбалары мен рөлдері"
+
+#: store/templates/store/mobile/sales.html
+msgid "Start selling"
+msgstr "Сатуды бастау"
+
+#: store/templates/store/users.html
+msgid "Status"
+msgstr "Күйі"
+
+#: store/templates/store/mobile/base.html
+#: store/templates/store/mobile/home.html
+#: store/templates/store/mobile/stock.html
+msgid "Stock"
+msgstr "Қалдық"
+
+#: store/templates/store/products.html store/templates/store/search.html
+msgid "Stock / minimum"
+msgstr "Қалдық / ең аз"
+
+#: store/views/mobile.py
+msgid "Stock changed meanwhile. Check the new balance and try again."
+msgstr "Осы уақытта қалдық өзгерді. Жаңа қалдықты тексеріп, қайта көріңіз."
+
+#: store/views/inventory.py
+msgid "Stock changed since this count was opened. Reload the page and check the stock again."
+msgstr "Санау ашылғаннан бері қалдық өзгерді. Бетті жаңартып, қалдықты қайта тексеріңіз."
+
+#: store/templates/store/adjust_stock.html
+msgid "Stock found during count"
+msgstr "Санау кезінде табылды"
+
+#: store/templates/store/pos.html store/templates/store/receive.html
+msgid "Stock in database"
+msgstr "Базадағы қалдықтар"
+
+#: store/models.py
+msgid "Stock movement"
+msgstr "Тауар қозғалысы"
+
+#: store/models.py
+msgid "Stock movements"
+msgstr "Тауар қозғалыстары"
+
+#: store/models.py
+msgid "Stock receipt"
+msgstr "Тауар қабылдау"
+
+#: store/models.py
+msgid "Stock receipt item"
+msgstr "Қабылдау жолы"
+
+#: store/models.py
+msgid "Stock receipt items"
+msgstr "Қабылдау жолдары"
+
+#: store/models.py
+msgid "Stock receipts"
+msgstr "Тауар қабылдаулары"
+
+#: store/templates/store/mobile/profile.html
+msgid "Stock, write-offs, receiving and the daily report"
+msgstr "Қалдық, есептен шығару, қабылдау және күндік есеп"
+
+#: store/apps.py
+msgid "Store"
+msgstr "Дүкен"
+
+#: store/templates/store/pos.html
+msgid "Subtotal"
+msgstr "Сома"
+
+#: store/templates/store/receive.html
+msgid "Sum, ₸"
+msgstr "Сомасы, ₸"
+
+#: store/forms.py store/models.py store/templates/store/mobile/product.html
+msgid "Supplier"
+msgstr "Жеткізуші"
+
+#: store/models.py store/templates/store/search.html
+msgid "Suppliers"
+msgstr "Жеткізушілер"
+
+#: store/templates/store/receipt.html
+msgid "Thank you for your purchase!"
+msgstr "Сатып алғаныңызға рахмет!"
+
+msgid "The camera scans continuously, you do not need to press anything: after the «done» sound, point it at the next product. Each product is added once while its barcode is in view; to add one more unit of the same product, move the camera away for a second and point it again. Price and total quantity can be changed on the Mac; stock changes after Save."
+msgstr "Камера үздіксіз сканерлейді, ештеңе басудың қажеті жоқ: «дайын» дыбысынан кейін келесі тауарға бағыттаңыз. Штрихкод кадрда тұрғанда әр тауар бір рет қосылады; сол тауардан тағы бір дана қосу үшін камераны бір секундқа алып, қайта бағыттаңыз. Баға мен жалпы санды Mac-та өзгертуге болады; қалдықтар сақтағаннан кейін өзгереді."
+
+#: store/templates/store/phone_scanner.html
+msgid "The camera scans continuously, you do not need to press anything: after the «done» sound, point it at the next product. Each product is added once while its barcode is in view; to add one more unit of the same product, move the camera away for a second and point it again. Price and total quantity can be changed on the computer; stock changes after saving."
+msgstr "Камера үздіксіз сканерлейді, ештеңе басудың қажеті жоқ: «дайын» дыбысынан кейін оны келесі тауарға бағыттаңыз. Штрихкод кадрда тұрғанда тауар бір рет қосылады; сол тауардың тағы бір данасын қосу үшін камераны бір секундқа алып, қайта бағыттаңыз. Бағаны және жалпы санын компьютерде өзгертуге болады; қалдық сақтағаннан кейін өзгереді."
+
+#: store/templates/store/phone_scanner.html
+msgid "The camera scans continuously: after the «done» sound, point it at the next product. To add one more unit of the same product, move the camera away for a second and point it again. Quantity and payment can be changed at the POS."
+msgstr "Камера үздіксіз сканерлейді: «дайын» дыбысынан кейін келесі тауарға бағыттаңыз. Сол тауардан тағы бір дана қосу үшін камераны бір секундқа алып, қайта бағыттаңыз. Саны мен төлемді кассада өзгертуге болады."
+
+#: store/services/adjustments.py
+msgid "The count matches the recorded balance. No adjustment is needed."
+msgstr "Санау есептегі қалдықпен сәйкес келеді. Түзету қажет емес."
+
+#: store/templates/store/user_password.html
+msgid "The person keeps their role and history. Tell them the new password and ask them to log in again."
+msgstr "Қызметкердің рөлі мен тарихы сақталады. Оған жаңа құпиясөзді айтып, қайта кіруін сұраңыз."
+
+#: store/templates/store/pos.html store/templates/store/receive.html
+msgid "The phone camera needs an HTTPS address (see README: runscanner_tls / SCANNER_PUBLIC_BASE_URL). On this computer you can open the link below."
+msgstr "Телефон камерасына HTTPS мекенжайы қажет (README қараңыз: runscanner_tls / SCANNER_PUBLIC_BASE_URL). Бұл компьютерде төмендегі сілтемені ашуға болады."
+
+#: store/views/catalog.py
+msgid "The product conflicts with another saved record. Please retry."
+msgstr "Тауар басқа сақталған жазбамен қайшы келеді. Қайталап көріңіз."
+
+#: store/views/phone_scanner.py
+msgid "The queue is full. Check the tab on the Mac."
+msgstr "Кезек толы. Mac-тағы қойындыны тексеріңіз."
+
+#: store/views/phone_scanner.py
+msgid "The receipt is already posted or not found."
+msgstr "Кіріс құжаты өткізілген немесе табылмады."
+
+#: store/templates/store/users.html
+msgid "The role decides what a person may do. Permissions are set from the role, not by hand."
+msgstr "Қызметкердің не істей алатынын рөл анықтайды. Құқықтар қолмен емес, рөл арқылы беріледі."
+
+#: store/templates/store/help.html
+msgid "The role is all you set: <strong>Cashier</strong> sells at the POS, <strong>Manager</strong> also keeps products, receives goods and reads reports, <strong>Admin</strong> also manages these accounts. The system gives each role its rights by itself."
+msgstr "Сіз тек рөлді таңдайсыз: <strong>Кассир</strong> кассада сатады, <strong>Менеджер</strong> қосымша тауарларды жүргізеді, тауар қабылдайды және есептерді қарайды, <strong>Әкімші</strong> қосымша осы есептік жазбаларды басқарады. Әр рөлдің құқықтарын жүйе өзі береді."
+
+#: store/templates/store/mobile/staff_form.html
+msgid "The role sets the permissions: Cashier sells; Manager also receives goods, controls stock and reads reports; Admin also manages staff."
+msgstr "Рөл құқықтарды анықтайды: Кассир сатады; Менеджер сонымен қатар тауар қабылдайды, қалдықты бақылайды және есептерді көреді; Әкімші сонымен қатар қызметкерлерді басқарады."
+
+#: store/views/phone_scanner.py
+msgid "The session has ended."
+msgstr "Сессия аяқталды."
+
+#: store/views/phone_scanner.py
+msgid "The session has ended. Connect the phone again on the Mac."
+msgstr "Сессия аяқталды. Телефонды Mac-та қайта қосыңыз."
+
+#: store/views/phone_scanner.py
+msgid "The session has ended. Connect the phone again."
+msgstr "Сессия аяқталды. Телефонды қайта қосыңыз."
+
+#: store/templates/store/help.html
+msgid "The system refuses: quantity 0 or less, goods that are already expired, an unknown barcode."
+msgstr "Жүйе қабылдамайды: саны 0 немесе одан аз, мерзімі өтіп кеткен тауар, белгісіз штрихкод."
+
+#: store/views/phone_scanner.py
+msgid "This ID is already used for another scan."
+msgstr "Бұл идентификатор басқа сканерлеуге қолданылған."
+
+#: store/views/catalog.py
+msgid "This product has sales or receipt history, or a recorded stock adjustment, and cannot be deleted."
+msgstr "Бұл тауардың сату не қабылдау тарихы немесе қалдықты түзету жазбасы бар, сондықтан оны жоюға болмайды."
+
+#: store/templates/store/report.html
+msgid "Time"
+msgstr "Уақыт"
+
+#: store/templates/store/mobile/home.html
+#, python-format
+msgid "Today, %(day)s"
+msgstr "Бүгін, %(day)s"
+
+#: store/templates/store/mobile/report.html
+msgid "Top 5 products"
+msgstr "Үздік 5 тауар"
+
+#: store/templates/store/mobile/home.html store/templates/store/report.html
+msgid "Top products today"
+msgstr "Бүгінгі үздік тауарлар"
+
+#: store/templates/store/mobile/sell.html store/templates/store/pos.html
+#: store/templates/store/receipt.html
+msgid "Total"
+msgstr "Барлығы"
+
+#: store/templates/store/mobile/report.html store/templates/store/report.html
+msgid "Total sales"
+msgstr "Сату сомасы"
+
+#: store/templates/store/mobile/offline.html
+msgid "Try again"
+msgstr "Қайталау"
+
+#: store/templates/store/phone_scanner.html
+msgid "Turn off camera"
+msgstr "Камераны өшіру"
+
+#: store/templates/store/phone_scanner.html
+msgid "Turn on camera"
+msgstr "Камераны қосу"
+
+#: store/templates/store/inventory_audit.html
+msgid "Type"
+msgstr "Түрі"
+
+#: store/views/inventory.py
+msgid "Unknown adjustment type."
+msgstr "Түзетудің белгісіз түрі."
+
+#: store/views/pos.py
+#, python-format
+msgid "Unknown payment method: %(method)s"
+msgstr "Белгісіз төлем тәсілі: %(method)s"
+
+#: store/models.py store/templates/store/inventory_audit.html
+msgid "User"
+msgstr "Пайдаланушы"
+
+#: store/templates/store/help.html
+msgid "User Guide"
+msgstr "Пайдаланушы нұсқаулығы"
+
+#: store/templates/store/help.html
+msgid "User guide for the store staff"
+msgstr "Дүкен қызметкерлеріне арналған нұсқаулық"
+
+#: store/templates/store/phone_scanner.html
+#, python-format
+msgid "User: <strong>%(name)s</strong>."
+msgstr "Пайдаланушы: <strong>%(name)s</strong>."
+
+#: store/templates/store/login.html store/templates/store/mobile/profile.html
+#: store/templates/store/search.html
+msgid "Username"
+msgstr "Пайдаланушы аты"
+
+#: store/models.py
+msgid "Users"
+msgstr "Пайдаланушылар"
+
+#: store/templates/store/pos.html store/templates/store/receive.html
+msgid "Valid for 30 minutes. Keep this tab open."
+msgstr "30 минут жарамды. Бұл қойындыны жаппаңыз."
+
+#: store/templates/store/mobile/product.html
+msgid "What"
+msgstr "Не"
+
+#: store/templates/store/adjust_stock.html
+msgid "What happened?"
+msgstr "Не болды?"
+
+#: store/templates/store/help.html
+msgid "What to do"
+msgstr "Не істеу керек"
+
+#: store/templates/store/help.html store/templates/store/mobile/profile.html
+msgid "What you can do"
+msgstr "Сіз не істей аласыз"
+
+#: store/templates/store/mobile/product.html
+msgid "When"
+msgstr "Қашан"
+
+#: store/templates/store/mobile/product.html
+msgid "Write off"
+msgstr "Есептен шығару"
+
+#: store/views/mobile.py
+#, python-format
+msgid "Written off %(qty)s (%(reason)s). Stock %(before)s → %(after)s."
+msgstr "Есептен шығарылды %(qty)s (%(reason)s). Қалдық %(before)s → %(after)s."
+
+#: store/templates/store/login.html
+msgid "Wrong username or password."
+msgstr "Логин немесе құпиясөз қате."
+
+#: store/views/phone_scanner.py
+msgid "You are not allowed to change the receipt."
+msgstr "Кіріс құжатын өзгертуге құқығыңыз жоқ."
+
+#: store/views/phone_scanner.py
+msgid "You are not allowed to create receipts."
+msgstr "Кіріс құжатын жасауға құқығыңыз жоқ."
+
+#: store/views/mobile.py
+msgid "You cannot change your own role."
+msgstr "Өз рөліңізді өзгертуге болмайды."
+
+#: store/views/users.py
+msgid "You cannot change your own role. Ask another administrator."
+msgstr "Өз рөліңізді өзгерте алмайсыз. Басқа әкімшіге жүгініңіз."
+
+#: store/views/mobile.py store/views/users.py
+msgid "You cannot disable your own account."
+msgstr "Өз есептік жазбаңызды өшіруге болмайды."
+
+#: store/templates/store/help.html
+msgid "amounts by payment method;"
+msgstr "төлем тәсілдері бойынша сомалар;"
+
+#: store/templates/store/search.html
+msgid "and staff accounts"
+msgstr "және қызметкерлердің есептік жазбалары"
+
+#: store/templates/store/mobile/staff.html store/templates/store/search.html
+msgid "disabled"
+msgstr "өшірілген"
+
+#: store/templates/store/mobile/stock.html
+#, python-format
+msgid "exp %(date)s"
+msgstr "%(date)s дейін"
+
+#: store/templates/store/mobile/stock.html
+msgid "low"
+msgstr "аз"
+
+#: store/templates/store/mobile/profile.html
+msgid "menu"
+msgstr "мәзір"
+
+#: store/templates/store/users.html
+msgid "never"
+msgstr "ешқашан"
+
+#: store/templates/store/receive.html
+msgid "no expired goods"
+msgstr "мерзімі өткен тауарсыз"
+
+#: store/templates/store/mobile/offline.html
+msgid "offline"
+msgstr "желі жоқ"
+
+#: store/templates/store/mobile/stock.html
+msgid "ok"
+msgstr "жақсы"
+
+#: store/templates/store/receive.html
+msgid "one delivery = one receipt, all products saved together or nothing"
+msgstr "бір жеткізілім = бір қабылдау, барлық тауар бірге сақталады немесе ешқайсысы сақталмайды"
+
+#: store/templates/store/receive.html
+msgid "only Manager/Admin"
+msgstr "тек Менеджер/Әкімші"
+
+#: store/templates/store/help.html
+msgid "products at or below the minimum stock — order them."
+msgstr "қалдығы ең аз деңгейде немесе одан төмен тауарлар — оларға тапсырыс беріңіз."
+
+#: store/templates/store/receive.html
+msgid "quantity"
+msgstr "саны"
+
+#: store/templates/store/login.html
+msgid "staff login"
+msgstr "қызметкерлерге кіру"
+
+#: store/templates/store/receive.html
+msgid "stock increases"
+msgstr "қалдық артады"
+
+#: store/templates/store/help.html
+msgid "top 5 products;"
+msgstr "ең көп сатылған 5 тауар;"
+
+#: store/templates/store/help.html
+msgid "total sales, number of receipts and average receipt;"
+msgstr "сатудың жалпы сомасы, чектер саны және орташа чек;"
+
+msgctxt "sales slip"
+msgid "Receipt"
+msgstr "Чек"
+
+msgid "Phone connected. Scan products with the phone."
+msgstr "Телефон қосылды. Тауарларды телефонмен сканерлеңіз."
+
+msgid "Show QR"
+msgstr "QR көрсету"
+
+msgid "Sales report for a period"
+msgstr "Кезеңдегі сатылым есебі"
+
+msgid "Report for a period"
+msgstr "Кезең бойынша есеп"
+
+msgid "Report type"
+msgstr "Есеп түрі"
+
+msgid "One day"
+msgstr "Бір күн"
+
+msgid "Period"
+msgstr "Кезең"
+
+msgid "From"
+msgstr "Бастап"
+
+msgid "To"
+msgstr "Дейін"
+
+msgid "Best day"
+msgstr "Ең жақсы күн"
+
+msgid "Days with sales"
+msgstr "Сатылым болған күндер"
+
+msgid "No sales in this period"
+msgstr "Бұл кезеңде сатылым болған жоқ"
+
+msgid "Sales by day"
+msgstr "Күндер бойынша сатылым"
+
+msgid "Click a day to open its daily report and receipts."
+msgstr "Сол күннің есебі мен чектерін ашу үшін күнді басыңыз."
+
+msgid "This month"
+msgstr "Осы ай"
+
+msgid "Last month"
+msgstr "Өткен ай"
+
+msgid "Last 7 days"
+msgstr "Соңғы 7 күн"
+
+msgid "Last 30 days"
+msgstr "Соңғы 30 күн"
+
+#, python-format
+msgid "Sales from %(first)s to %(last)s"
+msgstr "%(first)s – %(last)s аралығындағы сатылым"
+
+#, python-format
+msgid "on %(n)s day with sales"
+msgid_plural "on %(n)s days with sales"
+msgstr[0] "сатылым болған %(n)s күнде"
+msgstr[1] "сатылым болған %(n)s күнде"
+
+msgid "Sales floor stock"
+msgstr "Сауда залындағы қор"
+
+msgid "Sales floor"
+msgstr "Сауда залы"
+
+msgid "Backroom"
+msgstr "Қойма"
+
+msgid "Restock"
+msgstr "Толықтыру"
+
+msgid "Restock from backroom"
+msgstr "Қоймадан толықтыру"
+
+msgid "Stock locations"
+msgstr "Сақтау орындары"
+
+msgid "Stock alerts"
+msgstr "Қор туралы ескертулер"
+
+#, python-format
+msgid "Insufficient stock on the sales floor for %(name)s. Ask a manager to restock."
+msgstr "Сауда залында «%(name)s» тауары жеткіліксіз. Менеджерден қорды толықтыруды сұраңыз."
+
+msgid "Sales floor stock is at or below the product minimum. Move the earliest expiring available batch first."
+msgstr "Сауда залындағы қор ең төменгі деңгейге жетті немесе одан төмен. Алдымен жарамдылық мерзімі ең жақын қолжетімді партияны ауыстырыңыз."
+
+msgid "Next backroom expiry"
+msgstr "Қоймадағы ең жақын жарамдылық мерзімі"
+
+msgid "Transfer"
+msgstr "Ауыстыру"
+
+msgid "Choose batch"
+msgstr "Партияны таңдау"
+
+msgid "No backroom transfers needed."
+msgstr "Қоймадан толықтыру қажет емес."
+
+msgid "Total available stock across both locations is at or below the product minimum."
+msgstr "Сауда залы мен қоймадағы жалпы қолжетімді қор ең төменгі деңгейде немесе одан төмен."
+
+msgid "Available batches only"
+msgstr "Тек қолжетімді партиялар"
+
+msgid "Only sales floor stock can be sold. Available quantities exclude expired, undated and reserved units."
+msgstr "Кассада тек сауда залындағы тауарлар сатылады. Мерзімі өткен, жарамдылық мерзімі белгісіз және резервтегі тауарлар қолжетімді қорға кірмейді."
+
+msgid "Move to sales floor"
+msgstr "Сауда залына ауыстыру"
+
+msgid "Move to backroom"
+msgstr "Қоймаға ауыстыру"
+
+#, python-format
+msgid "Moved %(quantity)s units of %(product)s to %(location)s."
+msgstr "«%(product)s» тауарының %(quantity)s данасы «%(location)s» орнына ауыстырылды."
+
+msgid "Check the sales floor quantity and ask a manager to restock."
+msgstr "Сауда залындағы қорды тексеріп, менеджерден толықтыруды сұраңыз."
+
+msgid "Receipts go to the backroom. Open Alerts, choose a batch under Restock from backroom, and move the quantity you put on the sales floor. Checkout uses the earliest expiry on the floor first."
+msgstr "Қабылданған тауарлар қоймаға түседі. Ескертулерден толықтыруға арналған партияны таңдап, сауда залына шығарылған санын көрсетіңіз. Касса алдымен залдағы жарамдылық мерзімі ең жақын тауарды есептен шығарады."
+
+msgid "This forecast assumes staff transfer backroom stock to the sales floor in time."
+msgstr "Болжам қызметкерлердің қоймадағы тауарды сауда залына уақытында шығаратынын ескереді."
+
+msgid "Batch balances"
+msgstr "Партиялар бойынша қалдықтар"
+
+msgid "Batch"
+msgstr "Партия"
+
+msgid "Available"
+msgstr "Қолжетімді"
+
+msgid "On hand"
+msgstr "Қолда бар"
+
+msgid "Reserved"
+msgstr "Резервте"
+
+msgid "Batch expiry"
+msgstr "Партиялардың жарамдылық мерзімі"
+
+msgid "Location"
+msgstr "Сақтау орны"
+
+msgid "All locations"
+msgstr "Барлық сақтау орындары"
+
+msgid "Pieces (pcs)"
+msgstr "Дана"
+
+msgid "Kilograms (kg)"
+msgstr "Килограмм (кг)"
+
+msgid "Litres (L)"
+msgstr "Литр (л)"
+
+msgid "Unit of measure"
+msgstr "Өлшем бірлігі"
+
+#, python-format
+msgid "%(name)s is sold by the piece. Enter a whole quantity."
+msgstr "«%(name)s» данамен сатылады. Бүтін сан енгізіңіз."
+
+msgid "Create a new product to change the unit after stock or transactions exist."
+msgstr "Тауардың қалдығы немесе операциялар тарихы бар. Басқа өлшем бірлігі үшін жаңа тауар жасаңыз."
+
+msgid "System"
+msgstr "Жүйе"
+
+msgid "1 day"
+msgstr "1 күн"
+
+msgid "7 days"
+msgstr "7 күн"
+
+msgid "30 days"
+msgstr "30 күн"
+
+msgid "Automatic"
+msgstr "Автоматты түрде"
+
+msgid "Cashier or customer"
+msgstr "Кассир немесе сатып алушы"
+
+msgid "Compare in-store payment totals with the till. Use current low stock and supplier lead times to prioritize replenishment."
+msgstr "Дүкендегі төлемдерді кассамен салыстырыңыз. Тауарға тапсырыс бергенде қалдық пен жеткізу мерзімін ескеріңіз."
+
+msgid "Current low stock"
+msgstr "Қоры аз тауарлар"
+
+msgid "Customer"
+msgstr "Сатып алушы"
+
+msgid "Customers"
+msgstr "Сатып алушылар"
+
+msgid "Daily revenue"
+msgstr "Күндік түсім"
+
+msgid "Demand forecast"
+msgstr "Сұраныс болжамы"
+
+msgid "Discount"
+msgstr "Жеңілдік"
+
+msgid "End date"
+msgstr "Соңғы күн"
+
+msgid "Enter barcode manually"
+msgstr "Штрихкодты қолмен енгізу"
+
+msgid "Export"
+msgstr "Экспорттау"
+
+msgid "Forecast during lead time"
+msgstr "Жеткізу мерзіміндегі болжам"
+
+msgid "Lead time (days)"
+msgstr "Жеткізу мерзімі (күн)"
+
+msgid "Low-stock products now"
+msgstr "Қазір қоры аз тауарлар"
+
+msgid "Low-stock reorder suggestions"
+msgstr "Қорды толықтыру ұсыныстары"
+
+msgid "Minimum-stock fallback"
+msgstr "Ең аз қор бойынша"
+
+msgid "No suppliers"
+msgstr "Жеткізушілер жоқ"
+
+msgid "Open receipt scanner"
+msgstr "Қабылдау сканерін ашу"
+
+msgid "Open the link on your phone and sign in with the same account. The session lasts 30 minutes. Keep this receipt tab open while scanning."
+msgstr "Сілтемені телефонда ашып, сол есептік жазбамен кіріңіз. Сеанс 30 минутқа созылады. Сканерлеу кезінде қабылдау қойындысын жаппаңыз."
+
+msgid "Orders"
+msgstr "Тапсырыстар"
+
+msgid "Product, barcode, category, supplier, sale #, cashier, customer"
+msgstr "Тауар, штрихкод, санат, жеткізуші, сату №, кассир, сатып алушы"
+
+msgid "Receipt scanner"
+msgstr "Қабылдау сканері"
+
+msgid "Replenishment"
+msgstr "Қорды толықтыру"
+
+msgid "Report navigation"
+msgstr "Есептер мәзірі"
+
+msgid "Revenue, ₸"
+msgstr "Түсім, ₸"
+
+msgid "Review suggested reorder quantities"
+msgstr "Ұсынылған тапсырыс көлемін қарау"
+
+msgid "Sales dashboard"
+msgstr "Сатылым шолуы"
+
+msgid "Scan with your phone's camera to add products to this receipt."
+msgstr "Тауарларды қабылдау құжатына қосу үшін телефон камерасымен сканерлеңіз."
+
+msgid "Searches products (name, barcode), categories, suppliers (name, phone), sales (number, cashier, customer, payment)"
+msgstr "Тауарлар (атауы, штрихкод), санаттар, жеткізушілер (атауы, телефон), сатылымдар (нөмір, кассир, сатып алушы, төлем) бойынша іздеу"
+
+msgid "Select the barcode field before scanning. Set your USB or Bluetooth scanner to keyboard mode with an Enter suffix. Each repeat scan adds one unit. Enter the purchase price and save the receipt."
+msgstr "Штрихкод өрісін таңдаңыз. USB немесе Bluetooth сканерін соңында Enter басатын пернетақта режиміне қойыңыз. Әр қайталау бір дана қосады. Сатып алу бағасын енгізіп, қабылдау құжатын сақтаңыз."
+
+msgid "Shop as a customer"
+msgstr "Сатып алушы ретінде кіру"
+
+msgid "Show pairing link"
+msgstr "Қосылу сілтемесін көрсету"
+
+msgid "Start the camera or enter a barcode manually."
+msgstr "Камераны қосыңыз немесе штрихкодты қолмен енгізіңіз."
+
+msgid "Stock and replenishment"
+msgstr "Қор және оны толықтыру"
+
+msgid "Suggested quantities keep the minimum stock as a reserve and cover forecast sales during delivery. With limited history, the target is one unit above the minimum. Review incoming stock before placing a supplier order."
+msgstr "Ұсыныс ең аз қорды және жеткізу мерзіміндегі болжамды сатылымды ескереді. Дерек аз болса, мақсат ең аз қордан бір дана артық. Тапсырыс бермес бұрын күтілетін жеткізілімдерді тексеріңіз."
+
+msgid "Suggested units"
+msgstr "Ұсыныс, дана"
+
+msgid "Suppliers and delivery times"
+msgstr "Жеткізушілер мен жеткізу мерзімдері"
+
+msgid "To scan a delivery with a phone, select <strong>Scan with phone</strong> on the Receive stock page. For the Django admin receipt form, choose <strong>Open receipt scanner</strong>. A USB or Bluetooth scanner in keyboard mode can enter barcodes on either form. Repeated scans increase the quantity. Enter the purchase prices and save the delivery to update stock."
+msgstr "Телефонмен сканерлеу үшін қабылдау бетінде <strong>Телефонмен сканерлеу</strong> тармағын таңдаңыз. Django панелінде <strong>Қабылдау сканерін ашу</strong> тармағын таңдаңыз. Екі нысанда да пернетақта режиміндегі USB немесе Bluetooth сканері жұмыс істейді. Қайталау санды арттырады. Қорды жаңарту үшін сатып алу бағаларын енгізіп, қабылдау құжатын сақтаңыз."
+
+msgid "Top products in period"
+msgstr "Кезеңдегі ең көп сатылған тауарлар"
+
+msgid "Units sold"
+msgstr "Сатылған дана"
+
+msgid "View daily totals"
+msgstr "Күндік қорытындыны көру"
+
+msgid "Wait for confirmation before scanning the next item. To add another unit of the same item, move its barcode out of view for about two seconds and scan it again."
+msgstr "Растауды күтіңіз. Тағы бір дана қосу үшін штрихкодты шамамен екі секундқа кадрдан шығарып, қайта сканерлеңіз."
+
+msgid "Cart total exceeds the supported amount"
+msgstr "Себет сомасы рұқсат етілген шектен асады"
+
+msgid "Checkout data must be an object"
+msgstr "Сату деректері нысан болуы керек"
+
+msgid "Choose an outcome for the test payment."
+msgstr "Сынақ төлемінің нәтижесін таңдаңыз."
+
+msgid "Delivered"
+msgstr "Жеткізілді"
+
+msgid "Each cart item must be an object"
+msgstr "Әр жол нысан болуы керек"
+
+msgid "Items must be a list"
+msgstr "Тауарлар тізімі қажет"
+
+msgid "New products start at zero. Receive stock after saving."
+msgstr "Бастапқы қор нөлге тең. Сақтаған соң тауарды қабылдаңыз."
+
+msgid "Order total must be at least 0.01."
+msgstr "Тапсырыс сомасы кемінде 0,01 болуы керек."
+
+msgid "Packed"
+msgstr "Жиналды"
+
+msgid "Paid"
+msgstr "Төленді"
+
+msgid "Placed"
+msgstr "Қабылданды"
+
+msgid "Regulars"
+msgstr "Тұрақты"
+
+msgid "Standard"
+msgstr "Қалыпты"
+
+msgid "Test payment declined. You can try again."
+msgstr "Сынақ төлемі қабылданбады. Қайталап көріңіз."
+
+msgid "The catalog changed while placing this order. Review your cart and try again."
+msgstr "Каталог өзгерді. Себетті тексеріп, қайта тапсырыс беріңіз."
+
+msgid "The scan queue is full. Check the open tab."
+msgstr "Сканерлеу кезегі толды. Ашық қойындыны тексеріңіз."
+
+msgid "This order must complete the previous step first."
+msgstr "Алдымен тапсырыстың алдыңғы кезеңін аяқтаңыз."
+
+msgid "Unknown order status."
+msgstr "Тапсырыс күйі белгісіз."
+
+msgid "Unknown payment method"
+msgstr "Төлем әдісі белгісіз"
+
+msgid "Test card"
+msgstr "Сынақ картасы"
+
+msgid "Skip to content"
+msgstr "Мазмұнға өту"
+
+msgid "Main navigation"
+msgstr "Негізгі мәзір"
+
+msgid "Shop"
+msgstr "Дүкен"
+
+msgid "My orders"
+msgstr "Тапсырыстарым"
+
+msgid "Customer login"
+msgstr "Сатып алушыға кіру"
+
+msgid "Fulfillment"
+msgstr "Тапсырыстарды өңдеу"
+
+msgid "Dashboard"
+msgstr "Шолу"
+
+msgid "Your cart"
+msgstr "Себетіңіз"
+
+msgid "Continue shopping"
+msgstr "Сатып алуды жалғастыру"
+
+msgid "Cart items"
+msgstr "Себеттегі тауарлар"
+
+msgid "per unit"
+msgstr "бір данаға"
+
+msgid "Product unavailable"
+msgstr "Тауар қолжетімсіз"
+
+msgid "Update"
+msgstr "Жаңарту"
+
+msgid "Order summary"
+msgstr "Тапсырыс құрамы"
+
+msgid "Regulars promotion"
+msgstr "Тұрақты сатып алушыға жеңілдік"
+
+msgid "Place order"
+msgstr "Тапсырыс беру"
+
+msgid "Sign in to see your total and place your order."
+msgstr "Жалпы соманы көру және тапсырыс беру үшін жүйеге кіріңіз."
+
+msgid "Your cart is empty."
+msgstr "Себет бос."
+
+msgid "Browse groceries"
+msgstr "Тауарларды қарау"
+
+msgid "Shop groceries"
+msgstr "Азық-түлік"
+
+msgid "Add items to your cart and track your order from payment through delivery."
+msgstr "Тауарларды себетке қосып, тапсырысты төлемнен жеткізуге дейін бақылаңыз."
+
+msgid "Find a product"
+msgstr "Тауар іздеу"
+
+msgid "All categories"
+msgstr "Барлық санаттар"
+
+msgid "available"
+msgstr "қолжетімді"
+
+msgid "Add to cart"
+msgstr "Себетке қосу"
+
+msgid "Out of stock"
+msgstr "Таусылды"
+
+msgid "No products match your search."
+msgstr "Сұрауыңызға сай тауар табылмады."
+
+msgid "See all products"
+msgstr "Барлық тауарды көру"
+
+msgid "Find a customer"
+msgstr "Сатып алушыны іздеу"
+
+msgid "Name or username"
+msgstr "Аты немесе логині"
+
+msgid "Group"
+msgstr "Топ"
+
+msgid "All groups"
+msgstr "Барлық топтар"
+
+msgid "No customers match this filter."
+msgstr "Сүзгіге сай сатып алушы табылмады."
+
+msgid "Customer history"
+msgstr "Сатып алушының тарихы"
+
+msgid "Customer group"
+msgstr "Сатып алушы тобы"
+
+msgid "Save group"
+msgstr "Топты сақтау"
+
+msgid "Group changes apply to future online orders."
+msgstr "Топ өзгерісі кейінгі онлайн тапсырыстарға қолданылады."
+
+msgid "Order history"
+msgstr "Тапсырыстар тарихы"
+
+msgid "Order #"
+msgstr "Тапсырыс №"
+
+msgid "This customer has no orders yet."
+msgstr "Бұл сатып алушы әлі тапсырыс берген жоқ."
+
+msgid "Order fulfillment"
+msgstr "Тапсырыстарды өңдеу"
+
+msgid "There are no orders in this view."
+msgstr "Бұл күйдегі тапсырыстар жоқ."
+
+msgid "New to Bereke Market?"
+msgstr "Bereke Market-ке алғаш келдіңіз бе?"
+
+msgid "Create a customer account"
+msgstr "Тіркелу"
+
+msgid "Staff login"
+msgstr "Қызметкерлерге кіру"
+
+msgid "Sale receipt #"
+msgstr "Чек №"
+
+msgid "Order status"
+msgstr "Тапсырыс күйі"
+
+msgid "Pending"
+msgstr "Күтілуде"
+
+msgid "Test payment"
+msgstr "Сынақ төлемі"
+
+msgid "Choose a test result. No card details or money are collected."
+msgstr "Сынақ төлемінің нәтижесін таңдаңыз. Карта деректері қажет емес, ақша алынбайды."
+
+msgid "Approve test payment"
+msgstr "Сынақ төлемін растау"
+
+msgid "Simulate decline"
+msgstr "Төлемді қабылдамауды сынау"
+
+msgid "Test payments are disabled in this environment."
+msgstr "Сынақ төлемдері өшірілген."
+
+msgid "You have no orders yet."
+msgstr "Әзірге тапсырысыңыз жоқ."
+
+msgid "Pagination"
+msgstr "Беттер"
+
+msgid "Page"
+msgstr "Бет"
+
+msgid "Create customer account"
+msgstr "Сатып алушыны тіркеу"
+
+msgid "Create account"
+msgstr "Тіркелу"
+
+msgid "Already registered?"
+msgstr "Тіркелгенсіз бе?"
+
+msgid "Sales report"
+msgstr "Сатылым есебі"
+
+msgid "Forecast navigation"
+msgstr "Болжам мәзірі"
+
+msgid "Show forecast"
+msgstr "Болжамды көрсету"
+
+msgid "Forecast by product"
+msgstr "Тауар бойынша болжам"
+
+msgid "Add products to start collecting sales history."
+msgstr "Сату тарихын жинау үшін тауар қосыңыз."
+
+msgid "Forecast units for the full day"
+msgstr "Күні бойғы сату болжамы"
+
+msgid "Units in stock now"
+msgstr "Ағымдағы қалдық"
+
+msgid "Weekday model MAE"
+msgstr "Апта күні моделінің орташа қатесі (MAE)"
+
+msgid "Baseline MAE"
+msgstr "Базалық модельдің орташа қатесі (MAE)"
+
+msgid "Model and evaluation"
+msgstr "Модель және дәлдікті бағалау"
+
+msgid "View holdout predictions"
+msgstr "Тексеру кезеңінің болжамдарын көру"
+
+msgid "Actual"
+msgstr "Нақты"
+
+msgid "Model"
+msgstr "Модель"
+
+msgid "Baseline"
+msgstr "Базалық болжам"
+
+msgid "Manager review"
+msgstr "Сатып алу алдында"
+
+msgid "Check current stock, incoming deliveries, and planned promotions before choosing a purchase quantity. Stockouts or closures can lower recorded sales and understate demand."
+msgstr "Сатып алу көлемін анықтамас бұрын қалдықтарды, күтілетін жеткізілімдер мен жоспарланған акцияларды тексеріңіз. Тауардың таусылуы немесе дүкеннің жабылуы сұраныс болжамын төмендетуі мүмкін."
+
+msgid "Mark as packed"
+msgstr "Оралды деп белгілеу"
+
+msgid "Mark as delivered"
+msgstr "Жеткізілді деп белгілеу"
+
+msgid "Ready for fulfillment"
+msgstr "Өңдеуге дайын"
+
+msgid "All orders"
+msgstr "Барлық тапсырыстар"
+
+msgid "This username is unavailable."
+msgstr "Бұл пайдаланушы аты бос емес."
+
+msgid "Remove unavailable items to continue."
+msgstr "Жалғастыру үшін қолжетімсіз тауарларды себеттен алып тастаңыз."
+
+msgid "Enter a quantity greater than zero with up to two decimal places."
+msgstr "Нөлден үлкен сан енгізіңіз. Үтірден кейін екі таңбаға дейін болады."
+
+#, python-format
+msgid "Only %(qty)s of %(name)s are currently in stock."
+msgstr "Қоймада «%(name)s» тауарының тек %(qty)s данасы бар."
+
+msgid "Add available products to your cart before placing an order."
+msgstr "Тапсырыс беру үшін себетке қолда бар тауарларды қосыңыз."
+
+msgid "Test payment approved. Your order is ready for the store to pack."
+msgstr "Сынақ төлемі қабылданды. Тапсырыс жинауға жіберілді."
+
+msgid "Order status updated."
+msgstr "Тапсырыс күйі жаңартылды."
+
+msgid "Customer group saved."
+msgstr "Сатып алушы тобы сақталды."
+
+#, python-format
+msgid "Quantity of %(name)s"
+msgstr "«%(name)s» саны"
+
+#, python-format
+msgid "Regulars receive a %(rate)s%% discount automatically on new online orders."
+msgstr "Тұрақты сатып алушылар жаңа онлайн тапсырыстарға автоматты түрде %(rate)s%% жеңілдік алады."
+
+#, python-format
+msgid "Forecasting needs at least %(days)s completed days from the product’s first recorded sale in the recent history."
+msgstr "Болжам үшін қарастырылған кезеңдегі алғашқы сатылымнан бері кемінде %(days)s толық күн қажет."
+
+#, python-format
+msgid "Recorded units sold from %(first)s through %(last)s. Days with no sale after the first observation count as zero."
+msgstr "%(first)s мен %(last)s аралығындағы сатылған дана саны. Алғашқы бақылаудан кейін сатылым болмаған күндер нөл деп саналады."
+
+#, python-format
+msgid "The model learns average units for each weekday. It fits on %(days)s days for evaluation. The baseline uses the average of the last seven training days."
+msgstr "Модель аптаның әр күніне орташа сатылымды есептейді. Бағалау үшін %(days)s күндік дерекпен оқытылады. Базалық модель соңғы жеті оқу күнінің орташа мәнін алады."
+
+#, python-format
+msgid "Both predict the next %(days)s days starting %(start)s. Mean absolute error (MAE) is measured in units per day. The forecast for today refits on all completed days."
+msgstr "Екі модель де %(start)s күнінен бастап %(days)s күнге болжам жасайды. Орташа абсолютті қате (MAE) күніне дана санымен өлшенеді. Бүгінгі болжам барлық аяқталған күнді ескереді."
+
+msgid "pcs"
+msgstr "дана"
+
+msgid "kg"
+msgstr "кг"
+
+msgid "L"
+msgstr "л"
+
+msgid "POS"
+msgstr "Касса"
+
+msgid "Qoyma POS"
+msgstr "Qoyma кассасы"
+
+msgid "Pickups"
+msgstr "Алып кету"
+
+msgid "Store pickups"
+msgstr "Дүкеннен алып кететін тапсырыстар"
+
+msgid "Click & Collect"
+msgstr "Дүкеннен алып кету"
+
+msgid "Click & Collect at Bereke Market. Order here and pick up at the store counter when your order is ready."
+msgstr "Тапсырыс беріңіз. Дайын болғанда оны Bereke Market дүкенінен алып кетіңіз."
+
+msgid "Click & Collect · Pickup at Bereke Market"
+msgstr "Bereke Market дүкенінен алып кету"
+
+msgid "Customer shop · Click & Collect"
+msgstr "Дүкен · Өзіңіз алып кету"
+
+msgid "Bereke Grocery Store"
+msgstr "«Береке» дүкені"
+
+#, python-format
+msgid "%(amount)s %(unit_name)s available"
+msgstr "Қолда бар көлемі — %(amount)s %(unit_name)s"
+
+msgid "Pickup at the Bereke Market counter. Check My orders before you come."
+msgstr "Тапсырысты Bereke Market дүкенінен алып кетіңіз. Келмес бұрын «Тапсырыстарым» бөлімін тексеріңіз."
+
+msgid "Customer:"
+msgstr "Сатып алушы"
+
+msgid "Archived order · Read only"
+msgstr "Мұрағаттағы тапсырыс · Тек көруге болады"
+
+msgid "Check the name and order number on the customer’s phone before handing over the bags."
+msgstr "Тапсырысты бермес бұрын сатып алушының аты мен телефонындағы тапсырыс нөмірін салыстырыңыз."
+
+msgid "Show this order at the Bereke Market pickup counter to collect your items."
+msgstr "Тауарларды алу үшін осы тапсырысты Bereke Market дүкеніндегі қызметкерге көрсетіңіз."
+
+msgid "Pack the reserved items below and bring them to the pickup counter before marking the order ready."
+msgstr "Тізімдегі резервке қойылған тауарларды жинап, тапсырыс беру орнына апарыңыз. Содан кейін тапсырысты дайын деп белгілеңіз."
+
+msgid "We’re preparing your order. Refresh this page before you come to the pickup counter."
+msgstr "Тапсырысыңызды жинап жатырмыз. Дүкенге келмес бұрын осы бетті жаңартыңыз."
+
+msgid "Collected at the Bereke Market counter."
+msgstr "Тапсырыс Bereke Market дүкенінде берілді."
+
+msgid "Ready for pickup"
+msgstr "Алып кетуге дайын"
+
+msgid "Confirm collection"
+msgstr "Берілгенін растау"
+
+msgid "Collected"
+msgstr "Берілді"
+
+msgid "To pack or hand over"
+msgstr "Жинау немесе беру керек"
+
+msgid "All pickups"
+msgstr "Алып кететін барлық тапсырыс"
+
+#, python-format
+msgid "Available stock for %(name)s: %(amount)s %(unit)s."
+msgstr "«%(name)s» қалдығы — %(amount)s %(unit)s."
+
+msgid "Unknown cart action."
+msgstr "Себетке қатысты әрекет белгісіз."
+
+msgid "Test payments are disabled."
+msgstr "Сынақ төлемдері өшірілген."
+
+msgid "Select a test payment result."
+msgstr "Сынақ төлемінің нәтижесін таңдаңыз."
+
+#, python-format
+msgid "Regulars receive a %(rate)s%% discount automatically on new pickup orders."
+msgstr "Тұрақты сатып алушылар дүкеннен алып кететін жаңа тапсырыстарға автоматты түрде %(rate)s%% жеңілдік алады."
+
+msgid "Group changes apply to future pickup orders."
+msgstr "Топ өзгерісі дүкеннен алып кететін келесі тапсырыстарға қолданылады."
+
+#, python-format
+msgid "Page %(number)s of %(total)s"
+msgstr "%(number)s-бет, барлығы %(total)s"
+
+#, python-format
+msgid "%(count)s batch balance needs more sales history. The model requires %(days)s completed days of history."
+msgid_plural "%(count)s batch balances need more sales history. The model requires %(days)s completed days of history."
+msgstr[0] "Дерек жеткіліксіз партиялар саны — %(count)s. Болжамға %(days)s толық күннің сату тарихы қажет."
+msgstr[1] "Дерек жеткіліксіз партиялар саны — %(count)s. Болжамға %(days)s толық күннің сату тарихы қажет."
+
+msgid "Alert categories"
+msgstr "Ескерту санаттары"
+
+msgid "All products are above their minimum stock."
+msgstr "Барлық тауардың қалдығы ең аз мөлшерден жоғары."
+
+msgid "Available stock"
+msgstr "Қолжетімді қалдық"
+
+msgid "Batch expiry forecast"
+msgstr "Жарамдылық мерзімі аяқталғандағы қалдық болжамы"
+
+msgid "Choose a different destination location."
+msgstr "Басқа сақтау орнын таңдаңыз."
+
+msgid "Choose a stock balance for this product."
+msgstr "Осы тауардың партия бойынша қалдығын таңдаңыз."
+
+msgid "Choose a valid stock location."
+msgstr "Тізімнен сақтау орнын таңдаңыз."
+
+msgid "Clear filters"
+msgstr "Сүзгілерді тазарту"
+
+msgid "Count this batch"
+msgstr "Партияны қайта санау"
+
+msgid "Destination"
+msgstr "Қайда"
+
+msgid "Due soon"
+msgstr "Мерзімі жақында аяқталады"
+
+msgid "Enter a valid transfer quantity and location."
+msgstr "Дұрыс сан мен сақтау орнын көрсетіңіз."
+
+msgid "Enter the physical quantity you counted for this batch at this location."
+msgstr "Осы сақтау орнында санаған партияның нақты санын енгізіңіз."
+
+msgid "Enter the total unreserved stock you counted. Open Stock locations to count a specific batch."
+msgstr "Резервке қойылмаған жалпы қалдықты енгізіңіз. Жеке партияны санау үшін «Сақтау орындары» бөлімін ашыңыз."
+
+msgid "Expired"
+msgstr "Мерзімі өтті"
+
+msgid "Expired. Refresh this pick list before packing."
+msgstr "Мерзімі өтті. Жинамас бұрын тізімді жаңартыңыз."
+
+msgid "Expires"
+msgstr "Жарамдылық мерзімі"
+
+msgid "Expires today"
+msgstr "Мерзімі бүгін аяқталады"
+
+msgid "Expiry unknown"
+msgstr "Мерзімі белгісіз"
+
+msgid "Expiry unknown. Refresh this pick list before packing."
+msgstr "Мерзімі белгісіз. Жинамас бұрын тізімді жаңартыңыз."
+
+msgid "Fully reserved"
+msgstr "Толық резервте"
+
+#, python-format
+msgid "Insufficient stock for %(name)s in unexpired, unreserved batches."
+msgstr "Мерзімі өтпеген партияларда «%(name)s» тауарының бос қалдығы жеткіліксіз."
+
+msgid "Management"
+msgstr "Басқару"
+
+msgid "Moved by"
+msgstr "Ауыстырған қызметкер"
+
+msgid "No available batches expire in this window."
+msgstr "Осы кезеңде қолжетімді партиялардың жарамдылық мерзімі аяқталмайды."
+
+msgid "No expired or soon-to-expire stock on hand."
+msgstr "Мерзімі өткен немесе жақында аяқталатын тауарлар жоқ."
+
+msgid "No matching transfers yet."
+msgstr "Сүзгіге сай ауыстырулар әзірге жоқ."
+
+msgid "No stock balances match these filters."
+msgstr "Сүзгілерге сай қалдықтар жоқ."
+
+#, python-format
+msgid "Only %(quantity)s unreserved units can be moved."
+msgstr "Резервтен тыс ауыстыруға болатын саны — %(quantity)s."
+
+msgid "Opening balance"
+msgstr "Бастапқы қалдық"
+
+msgid "Projected units left at expiry"
+msgstr "Мерзім соңындағы болжамды қалдық"
+
+msgid "Recent transfers"
+msgstr "Соңғы ауыстырулар"
+
+msgid "Refresh pick list"
+msgstr "Жинау тізімін жаңарту"
+
+msgid "Related tools"
+msgstr "Қосымша құралдар"
+
+msgid "Reorder suggestions"
+msgstr "Сатып алу ұсыныстары"
+
+msgid "Reserved stock to pick"
+msgstr "Жинауға арналған резерв"
+
+msgid "Some reservations changed. Review the updated pick list, then confirm the order is ready."
+msgstr "Резерв өзгерді. Жаңартылған тізімді тексеріп, тапсырыстың дайын екенін растаңыз."
+
+msgid "Source"
+msgstr "Қайдан"
+
+msgid "Stock has already been allocated for this order line."
+msgstr "Осы тапсырыс жолындағы тауар резервке қойылған."
+
+msgid "Stock pages"
+msgstr "Қалдық беттері"
+
+msgid "Store navigation"
+msgstr "Дүкен мәзірі"
+
+msgid "The count cannot remove units reserved for paid orders."
+msgstr "Төленген тапсырыстарға резервтелген тауарды есептен шығаруға болмайды."
+
+msgid "The count would remove units reserved for paid orders."
+msgstr "Көрсетілген қалдық төленген тапсырыстардың резервінен аз."
+
+msgid "The forecast expects the batches it assessed to sell by expiry."
+msgstr "Болжам бойынша бағаланған партиялар жарамдылық мерзімі біткенше сатылады."
+
+msgid "The order has no items to pack."
+msgstr "Тапсырыста жинайтын тауар жоқ."
+
+msgid "The paid order does not have a complete stock allocation."
+msgstr "Төленген тапсырыстың барлық тауары резервке қойылмаған."
+
+msgid "The reserved units no longer match this order."
+msgstr "Резерв осы тапсырысқа сәйкес келмейді."
+
+msgid "This order has no active stock reservations."
+msgstr "Бұл тапсырыста белсенді резерв жоқ."
+
+#, python-format
+msgid "Quantity for batch %(batch)s at %(location)s"
+msgstr "№%(batch)s партиясының саны, сақтау орны — %(location)s"
+
+#, python-format
+msgid "Stock on hand in batches that have expired or are due by %(date)s."
+msgstr "Мерзімі өткен немесе %(date)s күніне дейін жарамды партиялардың нақты қалдығы."
+
+#, python-format
+msgid "Estimated stock left at expiry for batches expiring through %(end)s. The forecast uses weekday sales, accounts for sales recorded today, and projects earlier-expiring stock being sold first."
+msgstr "Мерзімі %(end)s күніне дейін аяқталатын партиялардың болжамды қалдығы. Апта күндері бойынша сатылым мен бүгінгі сатылым ескерілді. Мерзімі ертерек аяқталатын партиялар алдымен сатылады."
+
+#, python-format
+msgid "%(local_name)s on %(today)s"
+msgstr "%(local_name)s · %(today)s"
+
+#, python-format
+msgid "Forecasting needs at least %(minimum_days)s completed days from the product’s first recorded sale in the recent history."
+msgstr "Болжам жасау үшін есептік кезеңдегі алғашқы сатылымнан бері кемінде %(minimum_days)s толық күн өтуі керек."
+
+#, python-format
+msgid "Recorded units sold from %(history_start)s through %(history_end)s. Days with no sale after the first observation count as zero."
+msgstr "%(history_start)s мен %(history_end)s аралығындағы сатылымдар ескерілді. Алғашқы сатылымнан кейін тауар сатылмаған күндер нөл деп есептеледі."
+
+#, python-format
+msgid "The model learns average units for each weekday. It fits on %(training_days)s days for evaluation. The baseline uses the average of the last seven training days."
+msgstr "Модель %(training_days)s күннің деректері бойынша аптаның әр күніне орташа сатылымды есептейді. Базалық болжам оқыту кезеңінің соңғы жеті күніндегі орташа мәнді алады."
+
+#, python-format
+msgid "Both predict the next %(holdout_days)s days starting %(holdout_start)s. Mean absolute error (MAE) is measured in units per day. The forecast for today refits on all completed days."
+msgstr "Екі модель де %(holdout_start)s күнінен бастап келесі %(holdout_days)s күнге тексеріледі. Орташа абсолютті қате (MAE) тәулігіне тауар бірлігімен өлшенеді. Бүгінгі болжамға барлық толық күндер кіреді."
+
+msgid "Description"
+msgstr "Сипаттама"
+
+msgid "Email"
+msgstr "Электрондық пошта"
+
+msgid "Received at"
+msgstr "Қабылданған уақыт"
+
+msgid "Received by"
+msgstr "Қабылдаған қызметкер"
+
+msgid "Total amount"
+msgstr "Жалпы сома"
+
+msgid "Posted"
+msgstr "Есепке алынды"
+
+msgid "Created at"
+msgstr "Жасалған уақыт"
+
+msgid "Payment method"
+msgstr "Төлем әдісі"
+
+msgid "Unit price"
+msgstr "Бірлік бағасы"
+
+#, python-format
+msgid "Sale item #%(id)s"
+msgstr "Чек жолы №%(id)s"
+
+#, python-format
+msgid "Stock receipt item #%(id)s"
+msgstr "Қабылдау жолы №%(id)s"
+
+msgid "Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only."
+msgstr "Міндетті өріс. 150 таңбаға дейін. Тек әріптер, сандар және @/./+/-/_ таңбалары рұқсат етіледі."
+
+msgid "Your password can’t be too similar to your other personal information."
+msgstr "Құпиясөз жеке деректеріңізге тым ұқсас болмауы керек."
+
+msgid "Your password can’t be a commonly used password."
+msgstr "Жиі қолданылатын құпиясөзді таңдамаңыз."
+
+msgid "Your password can’t be entirely numeric."
+msgstr "Құпиясөз тек сандардан тұрмауы керек."
+
+msgid "Enter the same password as before, for verification."
+msgstr "Растау үшін құпиясөзді қайта енгізіңіз."
+
+msgid "The two password fields didn’t match."
+msgstr "Құпиясөздер сәйкес келмейді."
+
+msgid "A user with that username already exists."
+msgstr "Бұл пайдаланушы аты бос емес."
+
+msgid "This password is entirely numeric."
+msgstr "Құпиясөз тек сандардан тұрады."
+
+msgid "This password is too common."
+msgstr "Бұл құпиясөз тым жиі қолданылады."
+
+#, python-format
+msgid "The password is too similar to the %(verbose_name)s."
+msgstr "Құпиясөз «%(verbose_name)s» өрісіне тым ұқсас."
+
+#, python-format
+msgid "Please enter a correct %(username)s and password. Note that both fields may be case-sensitive."
+msgstr "«%(username)s» өрісі мен құпиясөзді тексеріңіз. Бас және кіші әріптерді ескеріңіз."
+
+msgid "Enter a valid username. This value may contain only letters, numbers, and @/./+/-/_ characters."
+msgstr "Пайдаланушы атын дұрыс енгізіңіз. Тек әріптер, сандар және @/./+/-/_ таңбалары рұқсат етіледі."
+
+msgid "No password set."
+msgstr "Құпиясөз орнатылмаған."
+
+msgid "Enable password-based authentication for this user by setting a password."
+msgstr "Бұл пайдаланушы құпиясөз арқылы кіруі үшін құпиясөз орнатыңыз."
+
+msgid "email address"
+msgstr "электрондық пошта"
+
+msgid "The groups this user belongs to. A user will get all permissions granted to each of their groups."
+msgstr "Пайдаланушы өзі кіретін барлық топтың рұқсаттарын алады."
+
+msgid "Specific permissions for this user."
+msgstr "Осы пайдаланушыға берілген жеке рұқсаттар."
+
+msgid "After you’ve created a user, you’ll be able to edit more user options."
+msgstr "Пайдаланушыны жасаған соң қосымша баптауларды өзгертуге болады."
+
+msgid "Password-based authentication"
+msgstr "Құпиясөзбен кіру"
+
+msgid "Enabled"
+msgstr "Қосулы"
+
+msgid "Whether the user will be able to authenticate using a password or not. If disabled, they may still be able to authenticate using other backends, such as Single Sign-On or LDAP."
+msgstr "Пайдаланушының құпиясөзбен кіру мүмкіндігі. Өшірілсе, SSO немесе LDAP сияқты басқа кіру тәсілдері қолжетімді болуы мүмкін."
+
+msgid "Please enter your old password, for security’s sake, and then enter your new password twice so we can verify you typed it in correctly."
+msgstr "Қазіргі құпиясөзді енгізіңіз, содан кейін жаңа құпиясөзді екі рет енгізіңіз."
+
+msgid "Skip to main content"
+msgstr "Негізгі мазмұнға өту"
+
+msgid "View site"
+msgstr "Сайтты ашу"
+
+msgid "Show counts"
+msgstr "Санын көрсету"
+
+msgid "Hide counts"
+msgstr "Санын жасыру"
+
+msgid "Toggle theme (current theme: auto)"
+msgstr "Тақырыпты өзгерту (қазір жүйелік)"
+
+msgid "Toggle theme (current theme: light)"
+msgstr "Тақырыпты өзгерту (қазір ашық)"
+
+msgid "Toggle theme (current theme: dark)"
+msgstr "Тақырыпты өзгерту (қазір күңгірт)"
+
+msgid "Authentication and Authorization"
+msgstr "Кіру және қол жеткізу құқықтары"
+
+msgid "Model name"
+msgstr "Модель атауы"
+
+msgid "Add link"
+msgstr "Қосу сілтемесі"
+
+msgid "Change or view list link"
+msgstr "Тізімді көру немесе өзгерту сілтемесі"
+
+msgid "Recent actions"
+msgstr "Соңғы әрекеттер"
+
+msgid "My actions"
+msgstr "Менің әрекеттерім"
+
+msgid "Administration"
+msgstr "Әкімшілік"
+
+#, python-format
+msgid "%(app)s administration"
+msgstr "«%(app)s» қолданбасын басқару"
+
+msgid "Start typing to filter…"
+msgstr "Сүзу үшін мәтін енгізіңіз…"
+
+msgid "This object doesn’t have a change history. It probably wasn’t added via this admin site."
+msgstr "Өзгерістер тарихы жоқ. Жазба әкімші панелінен тыс жасалған болуы мүмкін."
+
+#, python-format
+msgid "View %s"
+msgstr "Көру — %s"
+
+msgid "Close"
+msgstr "Жабу"
+
+msgid "Content Types"
+msgstr "Мазмұн түрлері"
+
+msgid "Log entry"
+msgstr "Журнал жазбасы"
+
+msgid "Session"
+msgstr "Сеанс"
+
+msgid "Permission"
+msgstr "Рұқсат"
+
+msgid "Order line"
+msgstr "Тапсырыс жолы"
+
+msgid "Order"
+msgstr "Тапсырыс"
+
+msgid "Customer profile"
+msgstr "Сатып алушы профилі"
+
+msgid "Stock balance"
+msgstr "Тауар қалдығы"
+
+msgid "Stock location"
+msgstr "Сақтау орны"
+
+msgid "Stock lot"
+msgstr "Тауар партиясы"
+
+msgid "Stock move"
+msgstr "Тауар қозғалысы"
+
+msgid "Stock reservation"
+msgstr "Тауар резерві"
+
+msgid "Receipt scan event"
+msgstr "Қабылдау кезінде сканерлеу"
+
+msgid "Receipt scan session"
+msgstr "Сканерлеу сеансы"
+
+msgid "View"
+msgstr "Көру"
+
+#, python-format
+msgid "Your password must contain at least %(min_length)d character."
+msgid_plural "Your password must contain at least %(min_length)d characters."
+msgstr[0] "Құпиясөз кемінде %(min_length)d таңбадан тұруы керек."
+msgstr[1] "Құпиясөз кемінде %(min_length)d таңбадан тұруы керек."
+
+#, python-format
+msgid "This password is too short. It must contain at least %d character."
+msgid_plural "This password is too short. It must contain at least %d characters."
+msgstr[0] "Құпиясөз тым қысқа. Кемінде %d таңба қажет."
+msgstr[1] "Құпиясөз тым қысқа. Кемінде %d таңба қажет."
+
+msgid "Sell products and prepare pickup orders"
+msgstr "Тауар сату және алып кетуге арналған тапсырыстарды жинау"
+
+msgid "Manage sales, pickups, customer groups, inventory and reports"
+msgstr "Сатуды, тапсырыстарды беруді, сатып алушы топтарын, қорлар мен есептерді басқару"
+
+msgid "Open Pickups and select a paid order. Check the batch, location and quantity for each item. After packing, select Ready for pickup. Check the order number at the counter before you confirm collection."
+msgstr "«Алып кету» бөлімінен төленген тапсырысты таңдаңыз. Әр тауардың партиясын, сақтау орнын және санын тексеріңіз. Тапсырысты жинап, «Алып кетуге дайын» түймесін басыңыз. Беруді растамас бұрын тапсырыс нөмірін тексеріңіз."
+
+msgid "Content type"
+msgstr "Мазмұн түрі"
+
+msgid "Online sale"
+msgstr "Онлайн сату"
+
+msgid "Name or barcode"
+msgstr "Тауар не штрихкод"
+
+msgid "Name or login"
+msgstr "Аты не логині"
+
+msgid "Register sales use sales floor stock. Pickups can reserve items in either location. Available quantities exclude expired, undated and reserved units."
+msgstr "Кассада тек сауда залындағы тауар сатылады. Алып кету үшін екі сақтау орнынан да тауарды резервке қоюға болады. Мерзімі өткен, мерзімі белгісіз және резервтегі тауарлар қолжетімді қалдыққа кірмейді."
+
+msgid "Hold down “Control”, or “Command” on a Mac, to select more than one."
+msgstr "Бірнеше мәнді таңдау үшін Ctrl немесе Mac жүйесінде Command пернесін басып тұрыңыз."
+
+msgid "username"
+msgstr "пайдаланушы аты"
+
+msgid "password"
+msgstr "құпиясөз"
+
+msgid "New password"
+msgstr "Жаңа құпиясөз"
+
+msgid "New password confirmation"
+msgstr "Жаңа құпиясөзді растау"
+
+msgid "Old password"
+msgstr "Қазіргі құпиясөз"
+
+msgid "Password confirmation"
+msgstr "Құпиясөзді растау"
+
+msgid "Change password"
+msgstr "Құпиясөзді өзгерту"
+
+msgid "Password change"
+msgstr "Құпиясөзді өзгерту"
+
+msgctxt "order"
+msgid "Subtotal"
+msgstr "Жеңілдікке дейінгі сома"
+
+#, python-format
+msgid "Stock receipt #%(id)s"
+msgstr "Қабылдау №%(id)s"
+
+msgid "Qoyma administration"
+msgstr "Qoyma әкімші панелі"
+
+#, python-format
+msgid "Moved %(quantity)s %(unit)s of %(product)s to %(location)s."
+msgstr "«%(product)s» тауары ауыстырылды. Саны — %(quantity)s %(unit)s. Жаңа сақтау орны — %(location)s."
+
+#, python-format
+msgid "Select %s to change"
+msgstr "Өзгертілетін жазбаны таңдаңыз — %s"
+
+#, python-format
+msgid "Select %s to view"
+msgstr "Көретін жазбаны таңдаңыз — %s"
+
+#, python-format
+msgid "Add %s"
+msgstr "Жазба қосу — %s"
+
+#, python-format
+msgid "Change %s"
+msgstr "Жазбаны өзгерту — %s"
+

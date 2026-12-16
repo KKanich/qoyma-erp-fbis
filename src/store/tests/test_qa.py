@@ -1,4 +1,5 @@
-"""Integration checks for receipt posting and checkout validation."""
+"""Additional integration coverage and regression cases for the fixed defects QA-01 and QA-02."""
+import json
 from datetime import timedelta
 from decimal import Decimal
 
@@ -62,7 +63,21 @@ class QAIntegrationTests(TestCase):
         self.assertEqual(Sale.objects.get().total_amount, Decimal('1100'))
 
     def test_d01_json_array_should_return_400_not_500(self):
-        self.assertEqual(self.post_checkout([{'barcode': self.product.barcode, 'qty': 1}]).status_code, 400)
+        # Fixed defect QA-01: any non-object body or malformed items list is a 400, never a 500.
+        bad_bodies = [[{'barcode': self.product.barcode, 'qty': 1}], None, 5, 'text',
+                      {'items': 'x'}, {'items': [1, 2]}, {'items': [None]}, {'items': {'a': 1}},
+                      {'items': [{'barcode': self.product.barcode, 'qty': 1}], 'payment_method': ['Cash']}]
+        for body in bad_bodies:
+            with self.subTest(body=body):
+                self.assertEqual(self.post_checkout(json.dumps(body)).status_code, 400)
+        self.assertEqual(Sale.objects.count(), 0)
 
     def test_d02_nan_quantity_should_return_400_not_500(self):
-        self.assertEqual(self.post_checkout({'items': [{'barcode': self.product.barcode, 'qty': 'NaN'}]}).status_code, 400)
+        # Fixed defect QA-02: non-finite quantities are rejected and nothing is saved.
+        for qty in ('NaN', 'Infinity', '-Infinity', 'sNaN'):
+            with self.subTest(qty=qty):
+                res = self.post_checkout({'items': [{'barcode': self.product.barcode, 'qty': qty}]})
+                self.assertEqual(res.status_code, 400)
+        self.assertEqual(Sale.objects.count(), 0)
+        self.product.refresh_from_db()
+        self.assertEqual(self.product.quantity, Decimal('20.00'))

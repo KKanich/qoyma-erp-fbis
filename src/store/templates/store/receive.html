@@ -1,83 +1,409 @@
-{% load static %}
+{% load static i18n %}
 <!doctype html>
-<html lang="en">
+<html lang="{{ LANGUAGE_CODE|default:'en' }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Qoyma — Receive stock</title>
+<title>Qoyma — {% trans "Receive stock" %}</title>
 <link rel="stylesheet" href="{% static 'store/css/pos.css' %}">
+<link rel="stylesheet" href="{% static 'store/css/workspace.css' %}">
+<script src="{% static 'store/js/quantity.js' %}"></script>
+<script src="{% url 'javascript-catalog' %}"></script>
 <style>
-  .field { margin-bottom: 12px; }
-  .field label { display: block; font-size: 13px; color: #8fa3bf; margin-bottom: 4px; }
-  .field input, .field select { width: 100%; box-sizing: border-box; }
-  .notice { padding: 12px; border-radius: 8px; margin-bottom: 14px; font-size: 15px; }
+  main.rcv a { color: #91cfff; }
+  main.rcv { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); align-items: start; }
+  .notice { padding: 12px 14px; border-radius: 10px; margin-bottom: 14px; font-size: 15px; }
   .notice.ok { background: #174a32; color: #a6f0c6; }
   .notice.bad { background: #5c1f27; color: #ffb3bd; }
-  .ac { font-size: 12px; color: #8fa3bf; margin-top: 14px; line-height: 1.6; }
+  .notice a { color: inherit; font-weight: 700; }
+  .lbl { display: block; font-size: 12px; color: #8fa3bf; margin-bottom: 4px; text-transform: uppercase; letter-spacing: .04em; }
+
+  /* 1. supplier + scanners in one bar */
+  .toolbar { display: grid; grid-template-columns: minmax(180px, 1fr) auto; gap: 12px; align-items: end;
+    background: #0f1b2d; border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+  .toolbar select { width: 100%; }
+  .scan-btns { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .scan-btns button { padding: 10px 14px; white-space: nowrap; }
+  #phone-status, #phone-pair-details { grid-column: 1 / -1; font-size: 13px; }
+  #phone-status:empty { display: none; }
+  #phone-pair-details img { background: #fff; border-radius: 8px; padding: 6px; }
+  #phone-link { display: block; overflow-wrap: anywhere; }
+  #cam-box { margin: 0 0 12px; position: relative; }
+  #cam-box video { width: 100%; height: 200px; object-fit: cover; border-radius: 12px; background: #000; display: block; }
+  #cam-status { font-size: 13px; color: #8fa3bf; margin-top: 4px; }
+
+  /* 2. one line to add a product, like the POS */
+  .quick { display: grid; grid-template-columns: minmax(0, 2.4fr) .7fr .9fr 1.1fr auto; gap: 8px; align-items: end; margin-bottom: 6px; }
+  .quick input { width: 100%; box-sizing: border-box; }
+  .quick .picker { margin: 0; }
+  .quick button { height: 40px; white-space: nowrap; }
+  #scan-msg { font-size: 14px; min-height: 20px; margin: 4px 0 10px; }
+  #scan-msg.ok { color: #a6f0c6; } #scan-msg.bad { color: #ffb3bd; }
+  #scan-msg a { color: inherit; font-weight: 700; text-decoration: underline; }
+
+  /* 3. the delivery itself */
+  #delivery { background: #0f1b2d; border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+  #delivery h3 { display: flex; justify-content: space-between; font-size: 13px; color: #8fa3bf; margin: 0 0 6px;
+    text-transform: uppercase; letter-spacing: .04em; }
+  #delivery table input { width: 100%; box-sizing: border-box; min-width: 64px; padding: 6px; }
+  #delivery td { vertical-align: middle; }
+  #delivery .pname { font-weight: 600; }
+  #delivery .pcode { font-size: 12px; color: #8fa3bf; }
+  #delivery .sum { text-align: right; white-space: nowrap; font-weight: 600; }
+  #delivery .empty { color: #8fa3bf; font-size: 14px; padding: 18px 4px; text-align: center; }
+  #delivery tfoot td { border-top: 2px solid #26405f; font-weight: 700; font-size: 16px; padding-top: 10px; }
+  #delivery tr.flash td { animation: rowflash .9s; }
+  @keyframes rowflash { from { background: #1f5a3c; } }
+  .submit { width: 100%; padding: 14px; font-size: 17px; }
+  .ac { font-size: 12px; color: #8fa3bf; margin-top: 12px; line-height: 1.6; }
+
+  /* right: stock */
+  .stock-find { width: 100%; box-sizing: border-box; margin-bottom: 8px; }
   tr.changed td { color: #a6f0c6; font-weight: 600; }
+  @media (max-width: 980px) {
+    main.rcv { grid-template-columns: 1fr; }
+    .quick { grid-template-columns: 1fr 1fr; }
+    .quick .picker-wrap { grid-column: 1 / -1; }
+  }
+  @media (max-width: 640px) {
+    .toolbar { grid-template-columns: 1fr; }
+    #delivery table, #delivery thead, #delivery tbody, #delivery tr, #delivery td { display: block; }
+    #delivery thead { display: none; }
+    #delivery tr { border-bottom: 1px solid #22324d; padding: 8px 0; }
+    #delivery td { padding: 3px 0; border: 0; }
+  }
 </style>
 </head>
 <body>
-<header>
-  <div><b>Qoyma — Receive stock</b> <span>Bereke Grocery Store</span></div>
-  <div>
-    <span>{{ request.user.username }} ({{ request.user.role }})</span>
-    <a href="/">POS</a><a href="/admin/">Admin panel</a>
-    <form method="post" action="/logout/" class="logout-form" style="display:inline">{% csrf_token %}<button class="link" type="submit">Log out</button></form>
-  </div>
-</header>
-<main>
+{% trans "Receive stock" as receive_title %}
+{% include "store/_workspace_header.html" with heading=receive_title section="stock" %}
+<main class="rcv">
   <section>
-    <h2>New delivery from supplier</h2>
+    <h2>{% trans "New delivery from supplier" %}</h2>
+    {% if request.user.is_staff and perms.store.add_stockreceipt and perms.store.add_stockreceiptitem %}
+      <p><a href="{% url 'admin:store_stockreceipt_add' %}">{% trans "Open receipt scanner" %}</a></p>
+    {% endif %}
 
     {% if success %}<div class="notice ok">{{ success }}</div>{% endif %}
-    {% if error %}<div class="notice bad">Error: {{ error }} — nothing was saved.</div>{% endif %}
+    {% if error %}<div class="notice bad">{% blocktrans trimmed %}Error: {{ error }} — nothing was saved.{% endblocktrans %}</div>{% endif %}
 
-    <form method="post">
+    <form method="post" id="receive-form">
       {% csrf_token %}
-      <div class="field">
-        <label for="supplier">Supplier</label>
-        <select id="supplier" name="supplier">
-          {% for s in suppliers %}<option value="{{ s.id }}" {% if form.supplier == s.id|stringformat:"s" %}selected{% endif %}>{{ s.name }}</option>{% endfor %}
-        </select>
+      <div class="toolbar">
+        <div>
+          <label class="lbl" for="supplier">{% trans "Supplier" %}</label>
+          <select id="supplier" name="supplier">
+            {% for s in suppliers %}<option value="{{ s.id }}" {% if form.supplier == s.id|stringformat:"s" %}selected{% endif %}>{{ s.name }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="scan-btns">
+          <button type="button" id="cam-toggle">📷 {% trans "Scan with this device's camera" %}</button>
+          {% if request.user.is_staff and perms.store.add_stockreceipt and perms.store.add_stockreceiptitem %}
+            <div id="phone-pairing" data-create-url="{% url 'scanner_create' %}">
+              <button type="button" id="phone-connect">{% trans "Scan with phone" %}</button>
+              <button type="button" id="phone-disconnect" hidden>{% trans "Disconnect phone" %}</button>
+              <button type="button" id="phone-show-qr" aria-controls="phone-pair-details" aria-expanded="false" hidden>{% trans "Show pairing link" %}</button>
+              <p id="phone-status" role="status" aria-live="polite"></p>
+              <div id="phone-pair-details" hidden>
+                <img id="phone-qr" width="192" height="192" alt="{% trans "QR code to connect the phone" %}">
+                <a id="phone-link" target="_blank" rel="noopener">{% trans "Open the phone scanner" %}</a>
+                <p>{% trans "Valid for 30 minutes. Keep this tab open." %}</p>
+              </div>
+            </div>
+          {% endif %}
+        </div>
       </div>
-      <div class="field">
-        <label for="barcode">Product barcode (13 digits)</label>
-        <input id="barcode" name="barcode" value="{{ form.barcode|default:'4870000000012' }}" required>
+      <div id="cam-box" hidden>
+        <video id="cam" playsinline muted></video>
+        <div id="cam-status" role="status"></div>
       </div>
-      <div class="field">
-        <label for="qty">Quantity received</label>
-        <input id="qty" name="qty" type="number" step="0.01" value="{{ form.qty|default:'50' }}" required>
+
+      <div class="quick">
+        <div class="picker-wrap">
+          <label class="lbl" for="barcode">{% trans "Product barcode (13 digits) or name" %}</label>
+          <div class="picker">
+            <input id="barcode" name="barcode" value="" autocomplete="off" placeholder="{% trans "Scan, type a barcode or a product name" %}"
+                   role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="picker-list">
+            <ul id="picker-list" role="listbox" hidden></ul>
+          </div>
+        </div>
+        <div><label class="lbl" for="qty">{% trans "Quantity received" %}</label><span class="muted" id="entry-unit"></span><input id="qty" name="qty" type="number" step="any" min="0.01" value="1"></div>
+        <div><label class="lbl" for="price">{% trans "Purchase price per unit (₸)" %}</label><input id="price" name="price" type="number" step="any" min="0.01" value=""></div>
+        <div><label class="lbl" for="expiry">{% trans "Expiry date of this batch" %}</label><input id="expiry" name="expiry" type="date" value="{{ default_expiry }}"></div>
+        <button type="button" id="add-row">+ {% trans "Add to delivery" %}</button>
       </div>
-      <div class="field">
-        <label for="price">Purchase price per unit (₸)</label>
-        <input id="price" name="price" type="number" step="0.01" value="{{ form.price|default:'400' }}" required>
+      <div id="scan-msg" role="status" aria-live="polite"></div>
+
+      <div id="delivery">
+        <h3><span>{% trans "Products in this delivery" %}</span><span id="delivery-count"></span></h3>
+        <table>
+          <thead><tr><th>{% trans "Product" %}</th><th>{% trans "Quantity" %}</th><th>{% trans "Purchase price, ₸" %}</th><th>{% trans "Expiry date" %}</th><th class="sum">{% trans "Sum, ₸" %}</th><th></th></tr></thead>
+          <tbody id="delivery-rows">
+          {% for r in rows %}
+            <tr data-barcode="{{ r.barcode }}">
+              <td><input type="hidden" name="barcode" value="{{ r.barcode }}"><div class="pname">{{ r.barcode }}</div><div class="pcode">{{ r.barcode }}</div></td>
+              <td><input name="qty" type="number" step="any" min="0.01" value="{{ r.qty }}" aria-label="{% trans "Quantity" %}" required></td>
+              <td><input name="price" type="number" step="any" min="0.01" value="{{ r.price }}" aria-label="{% trans "Purchase price" %}" required></td>
+              <td><input name="expiry" type="date" value="{{ r.expiry }}" aria-label="{% trans "Expiry date" %}" required></td>
+              <td class="sum"></td>
+              <td><button type="button" class="link remove" aria-label="{% trans "Remove" %}">✕</button></td>
+            </tr>
+          {% endfor %}
+          </tbody>
+          <tfoot><tr><td colspan="4">{% trans "Total" %}</td><td class="sum" id="delivery-total">0 ₸</td><td></td></tr></tfoot>
+        </table>
+        <div class="empty" id="delivery-empty" {% if rows %}hidden{% endif %}>📦 {% trans "Scan barcodes or add products below — each product appears here." %}</div>
       </div>
-      <div class="field">
-        <label for="expiry">Expiry date of this batch</label>
-        <input id="expiry" name="expiry" type="date" value="{{ form.expiry|default:default_expiry }}" required>
-      </div>
-      <button class="primary" type="submit">Receive goods</button>
+
+      <button class="primary submit" type="submit">✓ {% trans "Receive goods" %}</button>
     </form>
 
     <div class="ac">
-      AC-R1 stock increases · AC-R2 quantity &gt; 0 · AC-R3 only Manager/Admin · AC-R4 no expired goods
+      AC-R1 {% trans "stock increases" %} · AC-R2 {% trans "quantity" %} &gt; 0 · AC-R3 {% trans "only Manager/Admin" %} · AC-R4 {% trans "no expired goods" %} ·
+      {% trans "one delivery = one receipt, all products saved together or nothing" %}
     </div>
   </section>
 
   <section>
-    <h2>Stock in database</h2>
+    <h2>{% trans "Stock in database" %}</h2>
+    <input type="search" id="stock-find" class="stock-find" placeholder="🔍 {% trans "Find in stock" %}" aria-label="{% trans "Find in stock" %}">
     <table>
-      <thead><tr><th>Barcode</th><th>Product</th><th>In stock</th><th>Expiry</th></tr></thead>
-      <tbody>
+      <thead><tr><th>{% trans "Barcode" %}</th><th>{% trans "Product" %}</th><th>{% trans "In stock" %}</th><th>{% trans "Expiry" %}</th></tr></thead>
+      <tbody id="stock-rows">
       {% for p in products %}
-        <tr class="{% if p.barcode == changed %}changed{% endif %}">
-          <td>{{ p.barcode }}</td><td>{{ p.name }}</td><td>{{ p.quantity }}</td><td>{{ p.expiry_date|date:"Y-m-d" }}</td>
+        <tr class="{% if p.barcode in changed %}changed{% endif %}" data-code="{{ p.barcode }}" title="{% trans "Click to add to the delivery" %}" style="cursor:pointer">
+          <td>{{ p.barcode }}</td><td>{{ p.local_name }}</td><td>{{ p.available_quantity|floatformat:2 }} {% trans p.unit %}</td><td>{{ p.stock_expiry|date:"Y-m-d" }}</td>
         </tr>
       {% endfor %}
       </tbody>
     </table>
   </section>
 </main>
+{{ catalog|json_script:"catalog" }}
+<script>
+(() => {
+  'use strict';
+  const catalog = JSON.parse(document.getElementById('catalog').textContent);
+  const findProduct = code => Object.hasOwn(catalog, code) ? catalog[code] : undefined;
+  const defaultExpiry = '{{ default_expiry }}';
+  const newProductUrl = '{% url "product_create" %}';
+  const rowsBody = document.getElementById('delivery-rows');
+  const empty = document.getElementById('delivery-empty');
+  const msg = document.getElementById('scan-msg');
+  const entry = {
+    barcode: document.getElementById('barcode'), qty: document.getElementById('qty'),
+    price: document.getElementById('price'), expiry: document.getElementById('expiry'),
+  };
+
+  function setEntryUnit(code) {
+    const p = findProduct(code);
+    setQuantityUnit(entry.qty, p?.unit);
+    document.getElementById('entry-unit').textContent = p ? gettext(p.unit) : '';
+  }
+  entry.barcode.addEventListener('input', () => setEntryUnit(entry.barcode.value.trim()));
+  setEntryUnit(entry.barcode.value.trim());
+
+  function say(html, ok) { msg.innerHTML = html; msg.className = ok ? 'ok' : 'bad'; }
+  function esc(t) { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  function refreshEmpty() { empty.hidden = rowsBody.children.length > 0; totals(); }
+  const fmt = n => n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // sum per row and for the whole delivery (qty × purchase price)
+  function totals() {
+    let total = 0;
+    [...rowsBody.children].forEach(tr => {
+      const sum = (parseFloat(tr.querySelector('[name=qty]').value) || 0) * (parseFloat(tr.querySelector('[name=price]').value) || 0);
+      total += sum;
+      tr.querySelector('.sum').textContent = sum ? fmt(sum) : '—';
+    });
+    document.getElementById('delivery-total').textContent = fmt(total) + ' ₸';
+    const n = rowsBody.children.length;
+    document.getElementById('delivery-count').textContent = n ? interpolate(gettext('%(count)s products'), {count: n}, true) : '';
+    rowsBody.closest('table').hidden = !n;
+  }
+
+  function describe(tr) {
+    const p = findProduct(tr.dataset.barcode);
+    if (p) setQuantityUnit(tr.querySelector('[name=qty]'), p.unit);
+    if (p) { tr.querySelector('.pname').textContent = p.name + ' · ' + gettext(p.unit); }
+  }
+
+  function addRow(barcode, qty, price, expiry) {
+    const p = findProduct(barcode);
+    const batchPrice = price || p.last_price || '';
+    const batchExpiry = expiry || defaultExpiry;
+    const scanned = price === undefined && expiry === undefined;
+    const existing = [...rowsBody.children].findLast(row => {
+      if (row.dataset.barcode !== barcode) return false;
+      if (scanned) return true;
+      const rowPrice = row.querySelector('[name=price]').value;
+      return row.querySelector('[name=expiry]').value === batchExpiry &&
+        (rowPrice === batchPrice || (rowPrice && batchPrice && Number(rowPrice) === Number(batchPrice)));
+    });
+    if (existing) {
+      const q = existing.querySelector('[name=qty]');
+      q.value = (Math.round((Number(q.value) + Number(qty)) * 100) / 100).toString();
+      existing.classList.remove('flash'); void existing.offsetWidth; existing.classList.add('flash');
+      totals();
+      return parseFloat(q.value);
+    }
+    const tr = document.createElement('tr');
+    tr.dataset.barcode = barcode;
+    tr.innerHTML = `
+      <td><input type="hidden" name="barcode"><div class="pname"></div><div class="pcode"></div></td>
+      <td><input name="qty" type="number" step="any" min="0.01" required></td>
+      <td><input name="price" type="number" step="any" min="0.01" required></td>
+      <td><input name="expiry" type="date" required></td>
+      <td class="sum"></td>
+      <td><button type="button" class="link remove">✕</button></td>`;
+    tr.querySelector('[name=expiry]').setAttribute('aria-label', gettext('Expiry date'));
+    tr.querySelector('.remove').setAttribute('aria-label', gettext('Remove'));
+    tr.querySelector('[name=barcode]').value = barcode;
+    tr.querySelector('.pname').textContent = p.name + ' · ' + gettext(p.unit);
+    tr.querySelector('.pcode').textContent = `${barcode} · ` + interpolate(gettext('in stock %(stock)s'), {stock: p.stock + ' ' + gettext(p.unit)}, true);
+    setQuantityUnit(tr.querySelector('[name=qty]'), p.unit);
+    tr.querySelector('[name=qty]').value = qty;
+    tr.querySelector('[name=price]').value = batchPrice;
+    tr.querySelector('[name=expiry]').value = batchExpiry;
+    tr.querySelector('[name=price]').setAttribute('aria-label', interpolate(gettext('Purchase price for %(name)s'), {name: p.name}, true));
+    tr.querySelector('[name=qty]').setAttribute('aria-label', interpolate(gettext('Quantity of %(name)s'), {name: p.name}, true));
+    rowsBody.appendChild(tr);
+    refreshEmpty();
+    return parseFloat(qty);
+  }
+
+  rowsBody.addEventListener('click', e => {
+    if (e.target.closest('.remove')) { e.target.closest('tr').remove(); refreshEmpty(); }
+  });
+  rowsBody.addEventListener('input', totals);
+  [...rowsBody.children].forEach(describe);
+
+  function unknown(barcode) {
+    const url = `${newProductUrl}?barcode=${encodeURIComponent(barcode)}&next=receive`;
+    say(interpolate(gettext('Barcode %(barcode)s is not in the catalog.'), {barcode: esc(barcode)}, true) +
+      ` <a href="${url}">+ ${esc(gettext('Create this product'))}</a> — ` +
+      esc(gettext('you will come back here with it in the list.')), false);
+  }
+
+  // One scanned barcode = +1 of that product in the delivery (phone relay and camera use this).
+  function scanned(barcode) {
+    const product = findProduct(barcode);
+    if (!product) {
+      unknown(barcode);
+      return { status: 'rejected', message: interpolate(gettext('%(barcode)s: not in the catalog — create it on the computer'), {barcode: barcode}, true) };
+    }
+    const qty = addRow(barcode, 1);
+    say('✓ ' + interpolate(gettext('%(name)s — %(qty)s in this delivery'), {name: esc(product.name), qty: qty}, true), true);
+    return { status: 'applied', message: interpolate(gettext('%(name)s: qty %(qty)s'), {name: product.name, qty: qty}, true) };
+  }
+  window.qoymaScanBarcode = scanned;
+
+  // ----- Add by hand: barcode or name with a picker -----
+  const list = document.getElementById('picker-list');
+  let matches = [], active = -1;
+  function find(text) {
+    const q = text.trim().toLowerCase();
+    if (!q) return [];
+    return Object.entries(catalog).filter(([c, p]) => p.name.toLowerCase().includes(q) || c.startsWith(q)).slice(0, 8);
+  }
+  function closeList() {
+    list.hidden = true; list.replaceChildren(); matches = []; active = -1;
+    entry.barcode.setAttribute('aria-expanded', 'false');
+    entry.barcode.removeAttribute('aria-activedescendant');
+  }
+  function showList() {
+    matches = find(entry.barcode.value); active = -1; list.innerHTML = '';
+    if (!matches.length || findProduct(entry.barcode.value.trim())) { closeList(); return; }
+    matches.forEach(([c, p], i) => {
+      const li = document.createElement('li');
+      li.setAttribute('role', 'option'); li.id = 'pick-' + i;
+      li.innerHTML = '<b></b><span></span>';
+      li.querySelector('b').textContent = p.name;
+      li.querySelector('span').textContent = `${c} · ` + interpolate(gettext('in stock %(stock)s'), {stock: p.stock + ' ' + gettext(p.unit)}, true);
+      li.addEventListener('mousedown', e => { e.preventDefault(); choose(i); });
+      list.appendChild(li);
+    });
+    list.hidden = false; entry.barcode.setAttribute('aria-expanded', 'true');
+  }
+  function choose(i) {
+    const code = matches[i][0];
+    entry.barcode.value = code; setEntryUnit(code); closeList();
+    if (!entry.price.value && catalog[code].last_price) entry.price.value = catalog[code].last_price;
+    entry.qty.focus(); entry.qty.select();
+  }
+  function highlight(i) {
+    active = (i + matches.length) % matches.length;
+    [...list.children].forEach((li, k) => li.setAttribute('aria-selected', String(k === active)));
+    entry.barcode.setAttribute('aria-activedescendant', 'pick-' + active);
+  }
+  entry.barcode.addEventListener('input', showList);
+  entry.barcode.addEventListener('blur', () => setTimeout(closeList, 100));
+  entry.barcode.addEventListener('keydown', e => {
+    if (!list.hidden && e.key === 'ArrowDown') { e.preventDefault(); highlight(active + 1); }
+    else if (!list.hidden && e.key === 'ArrowUp') { e.preventDefault(); highlight(active - 1); }
+    else if (e.key === 'Escape') closeList();
+    else if (e.key === 'Enter') {
+      e.preventDefault();
+      if (!list.hidden && active >= 0) choose(active);
+      else addEntry();
+    }
+  });
+
+  function addEntry() {
+    let code = entry.barcode.value.trim();
+    if (!code) { say(esc(gettext('Type a barcode or a product name first.')), false); return false; }
+    if (!findProduct(code)) { const f = find(code); if (f.length === 1) code = f[0][0]; }
+    if (!findProduct(code)) {
+      if (/^\d{13}$/.test(code)) unknown(code); else say(esc(interpolate(gettext('Product "%(name)s" not found — pick one from the list.'), {name: code}, true)), false);
+      return false;
+    }
+    setEntryUnit(code);
+    if (!entry.qty.value) { entry.qty.focus(); return false; }
+    if (!entry.qty.reportValidity()) return false;
+    const qty = parseFloat(entry.qty.value);
+    if (!Number.isFinite(qty) || qty < 0.01) { say(esc(gettext('Quantity must be greater than 0.')), false); return false; }
+    addRow(code, qty, entry.price.value, entry.expiry.value);
+    say('✓ ' + esc(interpolate(gettext('%(name)s added to the delivery'), {name: catalog[code].name}, true)), true);
+    entry.barcode.value = ''; setEntryUnit(''); entry.qty.value = 1; entry.price.value = ''; entry.expiry.value = defaultExpiry;
+    entry.barcode.focus();
+    return true;
+  }
+  document.getElementById('add-row').addEventListener('click', addEntry);
+
+  // ----- Camera of this device (phone/tablet opened this page over HTTPS) -----
+  const camBtn = document.getElementById('cam-toggle');
+  const camBox = document.getElementById('cam-box');
+  const camStatus = document.getElementById('cam-status');
+  camBtn.addEventListener('click', async () => {
+    if (QoymaCamera.isOn()) {
+      QoymaCamera.stop(); camBox.hidden = true; camBtn.textContent = '📷 ' + gettext("Scan with this device's camera"); return;
+    }
+    camBox.hidden = false;
+    camBtn.textContent = '✕ ' + gettext('Stop camera');
+    const ok = await QoymaCamera.start(document.getElementById('cam'), scanned, t => { camStatus.textContent = t; });
+    if (!ok && !QoymaCamera.isOn()) camBtn.textContent = '📷 ' + gettext("Scan with this device's camera");
+  });
+
+  // Stock on the right: filter, and click a row to add it to the delivery
+  const stockRows = [...document.querySelectorAll('#stock-rows tr')];
+  document.getElementById('stock-find').addEventListener('input', e => {
+    const q = e.target.value.trim().toLowerCase();
+    stockRows.forEach(tr => { tr.hidden = q && !tr.textContent.toLowerCase().includes(q); });
+  });
+  stockRows.forEach(tr => tr.addEventListener('click', () => {
+    const code = tr.dataset.code;
+    if (!catalog[code]) return;
+    const qty = addRow(code, 1);
+    say('✓ ' + interpolate(gettext('%(name)s — %(qty)s in this delivery'), {name: esc(catalog[code].name), qty: qty}, true), true);
+  }));
+
+  // Back from "Create this product": the new product is already in the list.
+  const add = new URLSearchParams(location.search).get('add');
+  if (add && findProduct(add)) { addRow(add, 1); say('✓ ' + esc(interpolate(gettext('New product %(name)s added — enter quantity and price.'), {name: catalog[add].name}, true)), true); }
+  refreshEmpty();
+})();
+</script>
+<script src="{% static 'store/vendor/zxing-browser.min.js' %}"></script>
+<script src="{% static 'store/app/camera.js' %}"></script>
+<script src="{% static 'store/js/receipt_phone.js' %}"></script>
 </body>
 </html>

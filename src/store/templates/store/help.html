@@ -1,11 +1,14 @@
 {% load static %}
+{% load i18n %}
+{% get_current_language as LANGUAGE_CODE %}
 <!doctype html>
-<html lang="en">
+<html lang="{{ LANGUAGE_CODE }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Qoyma — Help</title>
+<title>Qoyma — {% trans "Help" %}</title>
 <link rel="stylesheet" href="{% static 'store/css/pos.css' %}">
+<link rel="stylesheet" href="{% static 'store/css/workspace.css' %}">
 <style>
   .guide { max-width: 900px; margin: 0 auto; padding: 24px; line-height: 1.55; }
   .guide h1 { font-size: 28px; margin: 0 0 6px; }
@@ -24,31 +27,26 @@
 </style>
 </head>
 <body>
-<header>
-  <div><b>Qoyma — Help</b> <span>User guide for the store staff</span></div>
-  <div>
-    <span>{{ request.user.username }} ({{ request.user.role }})</span>
-    <a href="/">Back to POS</a>
-  </div>
-</header>
+{% trans "Help" as help_title %}
+{% include "store/_workspace_header.html" with heading=help_title %}
 <main style="display:block">
 <article class="guide">
 <div class="toc">
-  <a href="#log-in">Log in</a>
-  <a href="#cashier-sell-products">Sell</a>
-  <a href="#manager-receive-goods-from-a-supplier">Receive goods</a>
-  <a href="#manager-products">Products</a>
-  <a href="#manager-daily-sales-report">Daily report</a>
-  <a href="#admin-staff-accounts">Staff</a>
-  <a href="#log-out">Log out</a>
+  <a href="#log-in">{% trans "Log in" %}</a>
+  <a href="#cashier-sell-products">{% trans "Sell" %}</a>
+  <a href="#manager-receive-goods-from-a-supplier">{% trans "Receive goods" %}</a>
+  <a href="#manager-products">{% trans "Products" %}</a>
+  <a href="#manager-daily-sales-report">{% trans "Daily report" %}</a>
+  <a href="#admin-staff-accounts">{% trans "Staff" %}</a>
+  <a href="#log-out">{% trans "Log out" %}</a>
 </div>
-<h1 id="qoyma-erp-user-guide">Qoyma ERP — User Guide</h1>
-<p>For the staff of Bereke Grocery Store.</p>
-<h2 id="log-in">1. Log in</h2>
-<p>Open the system and enter your username and password.</p>
+<h1 id="qoyma-erp-user-guide">Qoyma ERP — {% trans "User Guide" %}</h1>
+<p>{% trans "For the staff of Bereke Grocery Store." %} {% trans "Author:" %} Aizada Amanova</p>
+<h2 id="log-in">1. {% trans "Log in" %}</h2>
+<p>{% trans "Open the system and enter your username and password." %}</p>
 <figure>
-<img src="{% static 'store/help/login.png' %}" alt="Login" />
-<figcaption aria-hidden="true">Login</figcaption>
+<img src="{% get_static_prefix %}store/help/{% if LANGUAGE_CODE != 'en' %}{{ LANGUAGE_CODE }}/{% endif %}login.png" alt="{% trans "Login" %}" />
+<figcaption aria-hidden="true">{% trans "Login" %}</figcaption>
 </figure>
 <table>
 <colgroup>
@@ -57,149 +55,128 @@
 </colgroup>
 <thead>
 <tr class="header">
-<th>Role</th>
-<th>What you can do</th>
+<th>{% trans "Role" %}</th>
+<th>{% trans "What you can do" %}</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Cashier</td>
-<td>Sell products</td>
+<td>{% trans "Cashier" %}</td>
+<td>{% trans "Sell products and prepare pickup orders" %}</td>
 </tr>
 <tr class="even">
-<td>Manager</td>
-<td>Sell, receive goods, manage products, view the daily report</td>
+<td>{% trans "Manager" %}</td>
+<td>{% trans "Manage sales, pickups, customer groups, inventory and reports" %}</td>
 </tr>
 <tr class="odd">
-<td>Admin</td>
-<td>Everything, including the Admin panel</td>
+<td>{% trans "Admin" %}</td>
+<td>{% trans "Everything, including the Admin panel" %}</td>
 </tr>
 </tbody>
 </table>
-<h2 id="cashier-sell-products">2. Cashier: sell products</h2>
+<h2 id="cashier-sell-products">2. {% trans "Cashier: sell products" %}</h2>
 <figure>
-<img src="{% static 'store/help/pos.png' %}" alt="POS" />
-<figcaption aria-hidden="true">POS</figcaption>
+<img src="{% get_static_prefix %}store/help/{% if LANGUAGE_CODE != 'en' %}{{ LANGUAGE_CODE }}/{% endif %}pos.png" alt="{% trans "POS" %}" />
+<figcaption aria-hidden="true">{% trans "POS" %}</figcaption>
 </figure>
 <ol type="1">
-<li>Scan the barcode or type it (13 digits) in the barcode field.</li>
-<li>Enter the quantity and press <strong>Add</strong> (or Enter).</li>
-<li>Repeat for every product. To remove a line, press
-<strong>✕</strong>.</li>
-<li>Choose the payment method: <strong>Cash</strong>, <strong>Kaspi
-QR</strong> or <strong>Card</strong>.</li>
-<li>Press <strong>Complete sale</strong>. Stock decreases
-automatically.</li>
+<li>{% trans "Scan the barcode or type it (13 digits) in the barcode field." %}</li>
+<li>{% trans "Enter the quantity and press <strong>Add</strong> (or Enter)." %}</li>
+<li>{% trans "Repeat for every product. To remove a line, press <strong>✕</strong>." %}</li>
+<li>{% trans "Choose the payment method: <strong>Cash</strong>, <strong>Kaspi QR</strong> or <strong>Card</strong>." %}</li>
+<li>{% trans "Press <strong>Complete sale</strong>. Stock decreases automatically." %}</li>
 </ol>
-<p>If something is wrong, the system shows a red message and
-<strong>nothing is saved</strong>:</p>
+<p>{% trans "If something is wrong, the system shows a red message and <strong>nothing is saved</strong>:" %}</p>
 <figure>
-<img src="{% static 'store/help/pos_error.png' %}" alt="Error" />
-<figcaption aria-hidden="true">Error</figcaption>
+<img src="{% get_static_prefix %}store/help/{% if LANGUAGE_CODE != 'en' %}{{ LANGUAGE_CODE }}/{% endif %}pos_error.png" alt="{% trans "Error" %}" />
+<figcaption aria-hidden="true">{% trans "Error" %}</figcaption>
 </figure>
 <table>
 <thead>
 <tr class="header">
-<th>Message</th>
-<th>What to do</th>
+<th>{% trans "Message" %}</th>
+<th>{% trans "What to do" %}</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Insufficient stock</td>
-<td>Sell a smaller quantity or tell the manager</td>
+<td>{% trans "Insufficient stock" %}</td>
+<td>{% trans "Check the sales floor quantity and ask a manager to restock." %}</td>
 </tr>
 <tr class="even">
-<td>Product not found</td>
-<td>Check the barcode or tell the manager</td>
+<td>{% trans "Product not found" %}</td>
+<td>{% trans "Check the barcode or tell the manager" %}</td>
 </tr>
 </tbody>
 </table>
-<h2 id="manager-receive-goods-from-a-supplier">3. Manager: receive goods
-from a supplier</h2>
+<h3>{% trans "Store pickups" %}</h3>
+<p>{% trans "Open Pickups and select a paid order. Check the batch, location and quantity for each item. After packing, select Ready for pickup. Check the order number at the counter before you confirm collection." %}</p>
+<h2 id="manager-receive-goods-from-a-supplier">3. {% trans "Manager: receive goods from a supplier" %}</h2>
 <figure>
-<img src="{% static 'store/help/receive.png' %}" alt="Receive stock" />
-<figcaption aria-hidden="true">Receive stock</figcaption>
+<img src="{% get_static_prefix %}store/help/{% if LANGUAGE_CODE != 'en' %}{{ LANGUAGE_CODE }}/{% endif %}receive.png" alt="{% trans "Receive stock" %}" />
+<figcaption aria-hidden="true">{% trans "Receive stock" %}</figcaption>
 </figure>
 <ol type="1">
-<li>Press <strong>Receive stock</strong> at the top.</li>
-<li>Choose the supplier and scan the product barcode.</li>
-<li>Enter the quantity, purchase price and expiry date of the
-batch.</li>
-<li>Press <strong>Receive goods</strong>. Stock increases and the
-product row turns green.</li>
+<li>{% trans "Press <strong>Receive stock</strong> at the top." %}</li>
+<li>{% trans "Choose the supplier and scan the product barcode." %}</li>
+<li>{% trans "Enter the quantity, purchase price and expiry date of the batch." %}</li>
+<li>{% trans "Press <strong>Receive goods</strong>. Stock increases and the product row turns green." %}</li>
 </ol>
-<p>The system refuses: quantity 0 or less, goods that are already
-expired, an unknown barcode.</p>
-<h2 id="manager-products">4. Manager: products</h2>
+<p>{% trans "The system refuses: quantity 0 or less, goods that are already expired, an unknown barcode." %}</p>
+  <p>{% trans "Receipts go to the backroom. Open Alerts, choose a batch under Restock from backroom, and move the quantity you put on the sales floor. Checkout uses the earliest expiry on the floor first." %}</p>
+  <p>{% trans "To scan a delivery with a phone, select <strong>Scan with phone</strong> on the Receive stock page. For the Django admin receipt form, choose <strong>Open receipt scanner</strong>. A USB or Bluetooth scanner in keyboard mode can enter barcodes on either form. Repeated scans increase the quantity. Enter the purchase prices and save the delivery to update stock." %}</p>
+<h2 id="manager-products">4. {% trans "Manager: products" %}</h2>
 <figure>
-<img src="{% static 'store/help/products.png' %}" alt="Products" />
-<figcaption aria-hidden="true">Products</figcaption>
+<img src="{% get_static_prefix %}store/help/{% if LANGUAGE_CODE != 'en' %}{{ LANGUAGE_CODE }}/{% endif %}products.png" alt="{% trans "Products" %}" />
+<figcaption aria-hidden="true">{% trans "Products" %}</figcaption>
 </figure>
 <ul>
-<li><strong>Products</strong> — list of all products; search by name or
-barcode, tick <strong>Low stock only</strong> to see what to order.</li>
-<li><strong>+ New product</strong> — add a product. Price must be
-greater than 0, barcode must be 13 digits.</li>
-<li><strong>Edit / Delete</strong> — change or remove a product.</li>
+<li>{% trans "<strong>Products</strong> — list of all products; search by name or barcode, tick <strong>Low stock only</strong> to see what to order." %}</li>
+<li>{% trans "<strong>+ New product</strong> — add a product. Price must be greater than 0, barcode must be 13 digits." %}</li>
+<li>{% trans "<strong>Edit / Delete</strong> — change or remove a product." %}</li>
 </ul>
-<h2 id="manager-daily-sales-report">5. Manager: daily sales report</h2>
+<h2 id="manager-daily-sales-report">5. {% trans "Manager: daily sales report" %}</h2>
 <figure>
-<img src="{% static 'store/help/report.png' %}" alt="Daily report" />
-<figcaption aria-hidden="true">Daily report</figcaption>
+<img src="{% get_static_prefix %}store/help/{% if LANGUAGE_CODE != 'en' %}{{ LANGUAGE_CODE }}/{% endif %}report.png" alt="{% trans "Daily report" %}" />
+<figcaption aria-hidden="true">{% trans "Daily report" %}</figcaption>
 </figure>
-<p>Press <strong>Daily report</strong>. You see for today:</p>
+<p>{% trans "Press <strong>Daily report</strong>. You see for today:" %}</p>
 <ul>
-<li>total sales, number of receipts and average receipt;</li>
-<li>amounts by payment method;</li>
-<li>top 5 products;</li>
-<li>products at or below the minimum stock — order them.</li>
+<li>{% trans "total sales, number of receipts and average receipt;" %}</li>
+<li>{% trans "amounts by payment method;" %}</li>
+<li>{% trans "top 5 products;" %}</li>
+<li>{% trans "products at or below the minimum stock — order them." %}</li>
 </ul>
-<h3 id="download-excel">Download Excel</h3>
-<p>Press <strong>Download Excel</strong> to get a ready report file
-<code>sales_YYYY-MM-DD.xlsx</code> with three sheets.</p>
-<p><strong>Summary</strong> — key numbers, payment methods with a chart,
-low stock:</p>
+<h3 id="download-excel">{% trans "Download Excel" %}</h3>
+<p>{% blocktrans trimmed with file="<code>sales_YYYY-MM-DD.xlsx</code>" %}Press <strong>Download Excel</strong> to get a ready report file {{ file }} with three sheets.{% endblocktrans %}</p>
+<p>{% trans "<strong>Summary</strong> — key numbers, payment methods with a chart, low stock:" %}</p>
 <figure>
-<img src="{% static 'store/help/excel.png' %}" alt="Excel Summary" />
-<figcaption aria-hidden="true">Excel Summary</figcaption>
+<img src="{% static 'store/help/excel.png' %}" alt="{% trans "Excel Summary" %}" />
+<figcaption aria-hidden="true">{% trans "Excel Summary" %}</figcaption>
 </figure>
-<p><strong>Sales</strong> — every sold item with filters and a total
-row:</p>
+<p>{% trans "<strong>Sales</strong> — every sold item with filters and a total row:" %}</p>
 <figure>
-<img src="{% static 'store/help/excel_sales.png' %}" alt="Excel Sales" />
-<figcaption aria-hidden="true">Excel Sales</figcaption>
+<img src="{% static 'store/help/excel_sales.png' %}" alt="{% trans "Excel Sales" %}" />
+<figcaption aria-hidden="true">{% trans "Excel Sales" %}</figcaption>
 </figure>
-<p><strong>Top products</strong> — best sellers with a chart:</p>
+<p>{% trans "<strong>Top products</strong> — best sellers with a chart:" %}</p>
 <figure>
-<img src="{% static 'store/help/excel_top.png' %}" alt="Excel Top products" />
-<figcaption aria-hidden="true">Excel Top products</figcaption>
+<img src="{% static 'store/help/excel_top.png' %}" alt="{% trans "Excel Top products" %}" />
+<figcaption aria-hidden="true">{% trans "Excel Top products" %}</figcaption>
 </figure>
-<p><strong>Download CSV</strong> gives raw data for other programs (for
-Excel, use <strong>Download Excel</strong>).</p>
-<h2 id="admin-staff-accounts">6. Admin: staff accounts</h2>
-<p>Press <strong>Staff</strong> at the top. You see everyone who works in
-the store.</p>
+<p>{% trans "<strong>Download CSV</strong> gives raw data for other programs (for Excel, use <strong>Download Excel</strong>)." %}</p>
+<h2 id="admin-staff-accounts">6. {% trans "Admin: staff accounts" %}</h2>
+<p>{% trans "Press <strong>Staff</strong> at the top. You see everyone who works in the store." %}</p>
 <ul>
-<li><strong>+ New account</strong> — enter a login, a name, a password
-and choose the role.</li>
-<li><strong>Edit</strong> — change the login, the name or the role.</li>
-<li><strong>Set password</strong> — give a person a new password when
-they forget theirs.</li>
-<li><strong>Disable / Enable</strong> — a disabled person cannot log in
-any more.</li>
+<li>{% trans "<strong>+ New account</strong> — enter a login, a name, a password and choose the role." %}</li>
+<li>{% trans "<strong>Edit</strong> — change the login, the name or the role." %}</li>
+<li>{% trans "<strong>Set password</strong> — give a person a new password when they forget theirs." %}</li>
+<li>{% trans "<strong>Disable / Enable</strong> — a disabled person cannot log in any more." %}</li>
 </ul>
-<p>The role is all you set: <strong>Cashier</strong> sells at the POS,
-<strong>Manager</strong> also keeps products, receives goods and reads
-reports, <strong>Admin</strong> also manages these accounts. The system
-gives each role its rights by itself.</p>
-<p>Accounts are never deleted, because sales and deliveries keep the name
-of the person who made them. Disable the account instead. You cannot
-change your own role or disable yourself, so the store is never left
-without an admin.</p>
-<h2 id="log-out">7. Log out</h2>
-<p>Press <strong>Log out</strong> at the top right when you finish your
-shift.</p>
+<p>{% trans "The role is all you set: <strong>Cashier</strong> sells at the POS, <strong>Manager</strong> also keeps products, receives goods and reads reports, <strong>Admin</strong> also manages these accounts. The system gives each role its rights by itself." %}</p>
+<p>{% trans "Accounts are never deleted, because sales and deliveries keep the name of the person who made them. Disable the account instead. You cannot change your own role or disable yourself, so the store is never left without an admin." %}</p>
+<h2 id="log-out">7. {% trans "Log out" %}</h2>
+<p>{% trans "Press <strong>Log out</strong> at the top right when you finish your shift." %}</p>
 
 
 </article>

@@ -1,0 +1,11 @@
+{% load i18n %}
+{% url route as link_url %}
+{% if link_url %}
+  <a href="{{ link_url }}" class="workspace-link"{% if current_route == route %} aria-current="page"{% elif aliases and current_route and current_route in aliases %} aria-current="location"{% endif %}>
+    {% if icon %}{% include "store/_workspace_icon.html" with icon=icon only %}{% endif %}{% trans label %}
+    {% if route == 'alerts_page' %}
+      <span class="restock-count" title="{% trans 'Restock from backroom' %}" aria-live="polite"
+            data-restock-url="{% url 'dashboard_alerts' %}?only=restock_count"{% if not restock_count %} hidden{% endif %}>{% trans "Restock" %} <span>{{ restock_count }}</span></span>
+    {% endif %}
+  </a>
+{% endif %}

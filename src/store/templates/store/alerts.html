@@ -1,0 +1,125 @@
+{% extends "store/catalog_base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Stock alerts" %}{% endblock %}
+{% block extra_head %}
+<style>
+  .alert-index {display:flex;flex-wrap:wrap;gap:.5rem}
+  .alert-index a {padding:.45rem .65rem;background:#16263d;border:1px solid #385372;border-radius:.45rem}
+  .alert-section {margin:1.5rem 0;scroll-margin-top:1rem}
+  .alert-section .toolbar {align-items:baseline}
+  .alert-section h2 {margin:0 0 .65rem}
+  .alert-section p {margin:0 0 .9rem}
+  .alert-status {font-weight:700;white-space:nowrap}
+  .restock-table td:last-child a {white-space:nowrap}
+  .restock-table td:nth-child(2) {color:#ffca79;font-weight:700}
+  .restock-table small {display:block;font-weight:400;margin-top:.2rem}
+  .alert-status.expired {color:#ffb3bd}
+</style>
+{% endblock %}
+{% block content %}
+<h1>{% trans "Stock alerts" %}</h1>
+<nav class="alert-index" aria-label="{% trans 'Alert categories' %}">
+  <a href="#restock-heading">{% trans "Restock from backroom" %} ({{ restock_alerts|length }})</a>
+  <a href="#low-stock-heading">{% trans "Low stock" %} ({{ low_stock_alerts|length }})</a>
+  <a href="#expiry-alerts-heading">{% trans "Batch expiry" %} ({{ expiry_alerts|length }})</a>
+</nav>
+
+<section class="alert-section" aria-labelledby="restock-heading">
+  <h2 id="restock-heading">{% trans "Restock from backroom" %}</h2>
+  {% if restock_alerts %}
+    <p class="muted">{% trans "Sales floor stock is at or below the product minimum. Move the earliest expiring available batch first." %}</p>
+    <div class="scroll">
+      <table class="restock-table">
+        <thead><tr>
+          <th scope="col">{% trans "Product" %}</th>
+          <th scope="col">{% trans "Sales floor" %}</th>
+          <th scope="col">{% trans "Minimum" %}</th>
+          <th scope="col">{% trans "Backroom" %}</th>
+          <th scope="col">{% trans "Next backroom expiry" %}</th>
+          <th scope="col">{% trans "Transfer" %}</th>
+        </tr></thead>
+        <tbody>
+          {% for alert in restock_alerts %}
+          <tr>
+            <th scope="row">{{ alert.name }} · {% trans alert.unit %}<small class="muted">{{ alert.barcode }}</small></th>
+            <td>{{ alert.floor_qty|floatformat:"-2" }}</td>
+            <td>{{ alert.min_qty|floatformat:"-2" }}</td>
+            <td>{{ alert.backroom_qty|floatformat:"-2" }}</td>
+            <td><time datetime="{{ alert.next_expiry }}">{{ alert.next_expiry }}</time></td>
+            <td><a href="{% url 'stock_locations' %}?q={{ alert.barcode|urlencode }}&amp;location=backroom&amp;available=1">{% trans "Choose batch" %} →</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p>{% trans "No backroom transfers needed." %}</p>
+  {% endif %}
+</section>
+
+<section class="alert-section" aria-labelledby="low-stock-heading">
+  <div class="toolbar">
+    <h2 id="low-stock-heading">{% trans "Low stock" %}</h2>
+    <a href="{% url 'replenishment' %}">{% trans "Reorder suggestions" %}</a>
+  </div>
+  <p class="muted">{% trans "Total available stock across both locations is at or below the product minimum." %}</p>
+  {% if low_stock_alerts %}
+    <div class="scroll">
+      <table>
+        <thead><tr><th scope="col">{% trans "Product" %}</th><th scope="col">{% trans "Available" %}</th><th scope="col">{% trans "Minimum" %}</th></tr></thead>
+        <tbody>
+          {% for alert in low_stock_alerts %}
+          <tr>
+            <th scope="row"><a href="{% url 'stock_locations' %}?q={{ alert.barcode|urlencode }}">{{ alert.name }} · {% trans alert.unit %}</a></th>
+            <td>{{ alert.qty|floatformat:"-2" }}</td>
+            <td>{{ alert.min_qty|floatformat:"-2" }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p>{% trans "All products are above their minimum stock." %}</p>
+  {% endif %}
+</section>
+
+<section class="alert-section" aria-labelledby="expiry-alerts-heading">
+  <div class="toolbar">
+    <h2 id="expiry-alerts-heading">{% trans "Batch expiry" %}</h2>
+    <a href="{% url 'stock_locations' %}">{% trans "Stock locations" %}</a>
+  </div>
+  <p class="muted">{% blocktrans with date=cutoff|date:"Y-m-d" %}Stock on hand in batches that have expired or are due by {{ date }}.{% endblocktrans %}</p>
+  {% if expiry_alerts %}
+    <div class="scroll">
+      <table>
+        <thead><tr>
+          <th scope="col">{% trans "Product" %}</th>
+          <th scope="col">{% trans "Batch" %}</th>
+          <th scope="col">{% trans "Location" %}</th>
+          <th scope="col">{% trans "On hand" %}</th>
+          <th scope="col">{% trans "Expiry date" %}</th>
+          <th scope="col">{% trans "Status" %}</th>
+        </tr></thead>
+        <tbody>
+          {% for alert in expiry_alerts %}
+          <tr>
+            <th scope="row"><a href="{% url 'stock_locations' %}?q={{ alert.barcode|urlencode }}">{{ alert.name }} · {% trans alert.unit %}</a></th>
+            <td>{% if alert.lot_id %}#{{ alert.lot_id }}{% else %}—{% endif %}</td>
+            <td>{% trans alert.location|default:"—" %}</td>
+            <td>{{ alert.qty|floatformat:"-2" }}</td>
+            <td><time datetime="{{ alert.expiry }}">{{ alert.expiry }}</time></td>
+            <td class="alert-status{% if alert.expiry < today_iso %} expired{% endif %}">
+              {% if alert.expiry < today_iso %}{% trans "Expired" %}
+              {% elif alert.expiry == today_iso %}{% trans "Expires today" %}
+              {% else %}{% trans "Due soon" %}{% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p>{% trans "No expired or soon-to-expire stock on hand." %}</p>
+  {% endif %}
+</section>
+{% endblock %}

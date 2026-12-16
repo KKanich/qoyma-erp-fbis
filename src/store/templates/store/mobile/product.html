@@ -1,0 +1,39 @@
+{% extends 'store/mobile/base.html' %}
+{% load i18n l10n %}
+{% block title %}{{ product.local_name }} · {% trans product.unit %}{% endblock %}
+{% block back %}<a class="back" href="{% url 'app_stock' %}" aria-label="{% trans "Back" %}">‹</a>{% endblock %}
+{% block heading %}{{ product.local_name }} · {% trans product.unit %}{% endblock %}
+{% block content %}
+<div class="stats">
+  <div class="stat {% if product.available_quantity <= product.min_quantity %}warn{% endif %}"><b>{{ product.available_quantity|floatformat:-2 }}</b><span>{% blocktrans trimmed with min=product.min_quantity|floatformat:-2 %}In stock · min {{ min }}{% endblocktrans %}</span></div>
+  <div class="stat {% if product.stock_expiry <= soon %}warn{% endif %}"><b>{{ product.stock_expiry|date:"d.m.Y" }}</b><span>{% trans "Expiry date" %}</span></div>
+</div>
+<section class="card">
+  <table class="mini"><tbody>
+    <tr><th>{% trans "Barcode" %}</th><td class="num">{{ product.barcode }}</td></tr>
+    <tr><th>{% trans "Price" %}</th><td class="num">{{ product.sale_price|floatformat:0 }} ₸</td></tr>
+    <tr><th>{% trans "Category" %}</th><td class="num">{{ product.category.local_name }}</td></tr>
+    <tr><th>{% trans "Supplier" %}</th><td class="num">{{ product.supplier.name|default:"—" }}</td></tr>
+  </tbody></table>
+</section>
+<section class="card"><h2>{% trans "Write off" %}</h2>
+  {% if error %}<div class="flash error">{{ error }}</div>{% endif %}
+  <form method="post">{% csrf_token %}
+    <input type="hidden" name="expected" value="{{ product.quantity|unlocalize }}">
+    <input type="hidden" name="last_movement" value="{{ product.last_move }}">
+    <div class="pay" role="radiogroup" aria-label="{% trans "Reason" %}" style="grid-template-columns:1fr 1fr">
+      {% for key, label in reasons.items %}<label><input type="radio" name="reason" value="{{ key }}" {% if forloop.first %}checked{% endif %}><span>{% trans label %}</span></label>{% endfor %}
+    </div>
+    <label for="qty">{% trans "Quantity to remove" %}</label>
+    <input id="qty" name="qty" type="number" inputmode="decimal" step="{{ product.quantity_step }}" min="{{ product.quantity_step }}" max="{{ product.quantity|unlocalize }}" required>
+    <button class="btn danger" style="margin-top:12px">{% trans "Write off" %}</button>
+  </form>
+</section>
+<section class="card"><h2>{% trans "Recent stock movements" %}</h2>
+  <table class="mini"><thead><tr><th>{% trans "When" %}</th><th>{% trans "What" %}</th><th class="num">{% trans "Change" %}</th><th class="num">{% trans "After" %}</th></tr></thead><tbody>
+  {% for m in movements %}<tr><td>{{ m.recorded_at|date:"d.m H:i" }}<br><span class="muted">{{ m.username }}</span></td><td>{% trans m.kind %}<br><span class="muted">{% trans m.reference %}</span></td>
+    <td class="num">{{ m.change|floatformat:2 }}</td><td class="num">{{ m.after|floatformat:2 }}</td></tr>
+  {% empty %}<tr><td colspan="4" class="muted">{% trans "No movements yet." %}</td></tr>{% endfor %}
+  </tbody></table>
+</section>
+{% endblock %}

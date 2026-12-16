@@ -1,74 +1,87 @@
-{% load static %}
+{% load static i18n %}
 <!doctype html>
-<html lang="en">
+<html lang="{{ LANGUAGE_CODE|default:'en' }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Qoyma — POS</title>
+<title>Qoyma — {% trans "POS" %}</title>
 <link rel="stylesheet" href="{% static 'store/css/pos.css' %}">
+<link rel="stylesheet" href="{% static 'store/css/workspace.css' %}">
+<script src="{% url 'javascript-catalog' %}"></script>
+<script src="{% static 'store/vendor/zxing-browser.min.js' %}"></script>
+<script src="{% static 'store/app/camera.js' %}"></script>
+<script src="{% static 'store/js/money.js' %}"></script>
+<script src="{% static 'store/js/quantity.js' %}"></script>
 </head>
 <body>
-<header>
-  <div>
-    <b>Qoyma POS</b> <span>Bereke Grocery Store</span>
-    <div style="font-size: 14px; color: #8fa3bf; margin-top: 4px;">{% now "l, d.m.Y" %}</div>
-  </div>
-  <div>
-    <span>{{ request.user.username }} ({{ request.user.role }})</span>
-    {% if request.user.role != 'Cashier' %}<a href="/products/">Products</a><a href="/receive/">Receive stock</a><a href="/report/">Daily report</a><a href="/api/alerts/">Alerts</a>{% if request.user.role == 'Admin' %}<a href="/users/">Staff</a>{% endif %}<a href="/admin/">Admin panel</a>{% endif %}<a href="/help/">Help</a>
-    <form method="post" action="/logout/" class="logout-form">{% csrf_token %}<button class="link" type="submit">Log out</button></form>
-  </div>
-</header>
+{% include "store/_workspace_header.html" with heading="Qoyma POS" show_today=True detail="Bereke Grocery Store" %}
 <main>
   <section>
-    <h2>Checkout</h2>
+    <h2>{% trans "Checkout" %}</h2>
     <div class="row">
-      <input id="barcode" placeholder="Scan or type barcode (13 digits)" autofocus>
-      <input id="qty" type="number" value="1" min="0.01" step="0.01">
-      <button onclick="addItem()">Add</button>
+      <div class="picker">
+        <input id="barcode" placeholder="{% trans "Barcode or name" %}" autofocus autocomplete="off"
+               role="combobox" aria-label="{% trans "Barcode or product name" %}" aria-autocomplete="list" aria-expanded="false" aria-controls="picker-list">
+        <ul id="picker-list" role="listbox" hidden></ul>
+      </div>
+      <input id="qty" type="number" value="1" min="0.01" step="0.01" max="99999999.99" required>
+      <span class="muted" id="qty-unit"></span>
+      <button onclick="addItem()">{% trans "Add" %}</button>
+      <button type="button" id="cam-toggle" aria-label="{% trans "Scan with camera" %}">📷 {% trans "Scan" %}</button>
     </div>
+    <div class="pos-cam" id="pos-cam" hidden><video id="pos-video" autoplay playsinline muted></video><span class="aim"></span><span class="hint" id="pos-cam-hint"></span></div>
     <table>
-      <thead><tr><th>Product</th><th>Qty</th><th>Price</th><th>Subtotal</th><th></th></tr></thead>
-      <tbody id="cart"><tr><td colspan="5" class="muted">Cart is empty</td></tr></tbody>
+      <thead><tr><th>{% trans "Product" %}</th><th>{% trans "Qty" %}</th><th>{% trans "Price" %}</th><th>{% trans "Subtotal" %}</th><th></th></tr></thead>
+      <tbody id="cart"><tr><td colspan="5" class="muted">{% trans "Cart is empty" %}</td></tr></tbody>
     </table>
-    <div class="total">Total: <span id="total">0.00</span> ₸</div>
+    <div class="total">{% trans "Total" %}: <span id="total">0.00</span> ₸</div>
     <div class="row payment-row">
       <select id="payment">
-        <option value="Cash">Cash</option>
+        <option value="Cash">{% trans "Cash" %}</option>
         <option value="Kaspi_QR">Kaspi QR</option>
-        <option value="Card">Card</option>
+        <option value="Card">{% trans "Card" %}</option>
       </select>
     </div>
-    <button class="primary" onclick="checkout()">Complete sale</button>
+    <button class="primary" id="checkout-button" type="button">{% trans "Complete sale" %}</button>
     <div id="msg"></div>
   </section>
 
   <section>
-    <h2>Stock in database</h2>
+    <h2>{% trans "Sales floor stock" %}</h2>
+    {% if request.user.role == 'Manager' or request.user.role == 'Admin' %}
+      <form class="row" method="get" action="{% url 'global_search' %}" role="search">
+        <input type="search" name="q" maxlength="100" required aria-label="{% trans 'Search' %}" placeholder="{% trans 'Search' %}">
+        <button type="submit">{% trans "Search" %}</button>
+      </form>
+    {% endif %}
     <table>
-      <thead><tr><th>Barcode</th><th>Product</th><th>Price</th><th>In stock</th><th>Expiry</th></tr></thead>
+      <thead><tr><th>{% trans "Barcode" %}</th><th>{% trans "Product" %}</th><th>{% trans "Price" %}</th><th>{% trans "In stock" %}</th><th>{% trans "Expiry" %}</th></tr></thead>
       <tbody>
       {% for p in products %}
         <tr>
           <td>{{ p.barcode }}</td>
-          <td>{{ p.name }}</td>
+          <td>{{ p.local_name }}</td>
           <td>{{ p.sale_price }}</td>
-          <td class="{% if p.quantity <= p.min_quantity %}low{% endif %}">{{ p.quantity }}</td>
-          <td>{{ p.expiry_date|date:"Y-m-d" }}</td>
+          <td class="{% if p.available_quantity <= p.min_quantity %}low{% endif %}">{{ p.available_quantity|floatformat:2 }} {% trans p.unit %}</td>
+          <td>{{ p.stock_expiry|date:"Y-m-d"|default:"—" }}</td>
         </tr>
       {% empty %}
-        <tr><td colspan="5" class="muted">No products. Run: python manage.py seed_demo</td></tr>
+        <tr><td colspan="5" class="muted">{% trans "No products. Run:" %} python manage.py seed_demo</td></tr>
       {% endfor %}
       </tbody>
     </table>
-    <p class="muted">Orange = stock at or below minimum level.</p>
+    <p class="muted">{% trans "Orange = stock at or below minimum level." %}</p>
   </section>
 </main>
 
 {{ products_json|json_script:"products-data" }}
+{% csrf_token %}
 <script>
   const products = JSON.parse(document.getElementById('products-data').textContent);
+  const findProduct = code => Object.hasOwn(products, code) ? products[code] : undefined;
   const cart = [];
+  const checkoutButton = document.getElementById('checkout-button');
+  let checkingOut = false;
 
   function getCookie(name) {
     const m = document.cookie.match('(^|;)\\s*' + name + '=([^;]*)');
@@ -84,60 +97,239 @@
   function render() {
     const body = document.getElementById('cart');
     if (!cart.length) {
-      body.innerHTML = '<tr><td colspan="5" class="muted">Cart is empty</td></tr>';
+      body.innerHTML = '<tr><td colspan="5" class="muted"></td></tr>';
+      body.querySelector('td').textContent = gettext('Cart is empty');
       document.getElementById('total').textContent = '0.00';
       return;
     }
     let total = 0;
     body.innerHTML = '';
     cart.forEach((it, i) => {
-      const sub = it.qty * it.price;
+      const sub = lineCents(it.qty, it.price);
       total += sub;
       const tr = document.createElement('tr');
-      tr.innerHTML = `<td>${it.name}</td><td>${it.qty}</td><td>${it.price.toFixed(2)}</td>` +
-                     `<td>${sub.toFixed(2)}</td><td><button onclick="removeItem(${i})">✕</button></td>`;
+      for (const value of [it.name, it.qty + " " + gettext(products[it.barcode].unit), it.price.toFixed(2), (sub / 100).toFixed(2)]) {
+        tr.insertCell().textContent = value;
+      }
+      const remove = document.createElement('button');
+      remove.textContent = '✕';
+      remove.setAttribute('aria-label', gettext('Remove'));
+      remove.onclick = () => removeItem(i);
+      tr.insertCell().appendChild(remove);
       body.appendChild(tr);
     });
-    document.getElementById('total').textContent = total.toFixed(2);
+    document.getElementById('total').textContent = (total / 100).toFixed(2);
   }
 
-  function addItem() {
-    const barcode = document.getElementById('barcode').value.trim();
-    const qty = parseFloat(document.getElementById('qty').value);
+  function addToCart(barcode, qty) {
     const p = products[barcode];
-    if (!p) { show('Product with barcode ' + barcode + ' not found', false); return; }
-    if (!(qty > 0)) { show('Quantity must be greater than 0', false); return; }
-    cart.push({ barcode, qty, name: p.name, price: parseFloat(p.price) });
-    document.getElementById('barcode').value = '';
+    const line = cart.find(it => it.barcode === barcode);
+    if (line) line.qty = Math.round((line.qty + qty) * 100) / 100;
+    else cart.push({ barcode, qty, name: p.name, price: parseFloat(p.price) });
+    render();
+    return line ? line.qty : qty;
+  }
+
+  // ----- Pick a product by name or barcode -----
+  const input = document.getElementById('barcode');
+  const list = document.getElementById('picker-list');
+  let matches = [], active = -1;
+
+  function findProducts(text) {
+    const q = text.trim().toLowerCase();
+    if (!q) return [];
+    return Object.entries(products)
+      .filter(([code, p]) => p.name.toLowerCase().includes(q) || code.startsWith(q))
+      .slice(0, 8);
+  }
+
+  function closeList() {
+    list.hidden = true; list.innerHTML = ''; matches = []; active = -1;
+    input.setAttribute('aria-expanded', 'false');
+    input.removeAttribute('aria-activedescendant');
+  }
+
+  function showList() {
+    matches = findProducts(input.value);
+    active = -1;
+    list.innerHTML = '';
+    if (!matches.length || findProduct(input.value.trim())) { closeList(); return; }
+    matches.forEach(([code, p], i) => {
+      const li = document.createElement('li');
+      li.setAttribute('role', 'option');
+      li.id = 'pick-' + i;
+      li.innerHTML = '<b></b><span></span>';
+      li.querySelector('b').textContent = p.name;
+      li.querySelector('span').textContent = `${code} · ${parseFloat(p.price).toFixed(2)} ₸ · ` + interpolate(gettext('in stock %(stock)s'), {stock: p.stock + ' ' + gettext(p.unit)}, true);
+      li.addEventListener('mousedown', e => { e.preventDefault(); choose(i); });
+      list.appendChild(li);
+    });
+    list.hidden = false;
+    input.setAttribute('aria-expanded', 'true');
+  }
+
+  function highlight(i) {
+    active = (i + matches.length) % matches.length;
+    [...list.children].forEach((li, k) => li.setAttribute('aria-selected', String(k === active)));
+    input.setAttribute('aria-activedescendant', 'pick-' + active);
+  }
+
+  function updateQuantityUnit(product) {
+    setQuantityUnit(document.getElementById('qty'), product?.unit);
+    document.getElementById('qty-unit').textContent = product ? gettext(product.unit) : '';
+  }
+  input.addEventListener('input', () => updateQuantityUnit(findProduct(input.value.trim())));
+
+  function choose(i) {
+    input.value = matches[i][0];
+    updateQuantityUnit(findProduct(input.value));
+    closeList();
+    const qty = document.getElementById('qty');
+    qty.focus(); qty.select();
+  }
+
+  input.addEventListener('input', showList);
+  input.addEventListener('blur', () => setTimeout(closeList, 100));
+
+  function addItem() {
+    if (checkingOut) return;
+    let barcode = input.value.trim();
+    if (!findProduct(barcode)) {
+      const found = findProducts(barcode);
+      if (found.length === 1) barcode = found[0][0];
+    }
+    const quantity = document.getElementById('qty');
+    const qty = quantity.valueAsNumber;
+    const p = findProduct(barcode);
+    if (!p) { show(interpolate(gettext('Product "%(name)s" not found — pick one from the list'), {name: input.value.trim()}, true), false); return; }
+    updateQuantityUnit(p);
+    if (!quantity.reportValidity()) return;
+    addToCart(barcode, qty);
+    closeList();
+    input.value = '';
     document.getElementById('qty').value = 1;
-    document.getElementById('barcode').focus();
+    updateQuantityUnit(null);
+    input.focus();
     document.getElementById('msg').className = '';
+  }
+
+  function removeItem(i) {
+    if (checkingOut) return;
+    cart.splice(i, 1);
     render();
   }
 
-  function removeItem(i) { cart.splice(i, 1); render(); }
+  input.addEventListener('keydown', e => {
+    if (!list.hidden && e.key === 'ArrowDown') { e.preventDefault(); highlight(active + 1); }
+    else if (!list.hidden && e.key === 'ArrowUp') { e.preventDefault(); highlight(active - 1); }
+    else if (e.key === 'Escape') closeList();
+    else if (e.key === 'Enter') {
+      if (!list.hidden && active >= 0) choose(active);
+      else if (!list.hidden && !findProduct(input.value.trim()) && matches.length > 1) highlight(0);
+      else addItem();
+    }
+  });
+  document.getElementById('qty').addEventListener('keydown', e => { if (e.key === 'Enter') addItem(); });
 
-  document.getElementById('barcode').addEventListener('keydown', e => { if (e.key === 'Enter') addItem(); }); //add by enter
+  // ----- Camera scanner (laptop / USB webcam or tablet camera) -----
+  // Scans continuously: every recognised barcode adds 1 unit to the cart. QoymaCamera counts a code
+  // held in front of the camera once; move it away for ~1.5 s to add another unit of the same product.
+  const camBox = document.getElementById('pos-cam'), camBtn = document.getElementById('cam-toggle');
+  const camHint = document.getElementById('pos-cam-hint');
+  function stopCamera(focusInput = true) {
+    QoymaCamera.stop(); camBox.hidden = true;
+    camBtn.textContent = '📷 ' + gettext('Scan');
+    if (focusInput) input.focus();
+  }
+  function cameraCode(barcode) {
+    if (checkingOut) return;
+    const p = findProduct(barcode);
+    if (!p) {
+      show(interpolate(gettext('Barcode %(code)s is not in the catalog'), {code: barcode}, true), false);
+      return;
+    }
+    const qty = addToCart(barcode, 1);
+    show('📷 ' + interpolate(gettext('%(name)s: qty %(qty)s'), {name: p.name, qty: qty}, true), true);
+  }
+  camBtn.addEventListener('click', async () => {
+    if (QoymaCamera.isOn()) { stopCamera(); return; }
+    camBox.hidden = false;
+    camBtn.textContent = '✕ ' + gettext('Stop camera');
+    const ok = await QoymaCamera.start(document.getElementById('pos-video'), cameraCode, t => { camHint.textContent = t; });
+    if (!ok && !QoymaCamera.isOn() && !camBox.hidden) {
+      stopCamera(false);
+      show(camHint.textContent, false);
+    }
+  });
+
+  // receipt window after a sale: the same page as /sales/<id>/receipt/ (print or photo)
+  function openReceipt(url) {
+    const dlg = document.getElementById('receipt-dialog');
+    dlg.querySelector('iframe').src = url + '?embed=1';
+    dlg.querySelector('.r-open').href = url;
+    dlg.showModal();
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const dlg = document.getElementById('receipt-dialog');
+    dlg.querySelector('.r-print').onclick = () => dlg.querySelector('iframe').contentWindow.print();
+    dlg.querySelector('.r-new').onclick = () => location.reload();  // fresh stock numbers for the next customer
+    const frame = dlg.querySelector('iframe');  // fit the window to the receipt (same origin, so we can measure it)
+    frame.addEventListener('load', () => {
+      const h = frame.contentDocument.body.scrollHeight;  // body, not <html>: <html> is never shorter than the frame
+      frame.style.height = Math.min(h + 12, window.innerHeight * 0.78) + 'px';
+    });
+    dlg.addEventListener('close', () => location.reload());
+  });
 
   async function checkout() {
-    if (!cart.length) { show('Cart is empty', false); return; }
-    const res = await fetch('/api/checkout/', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCookie('csrftoken') },
-      body: JSON.stringify({
-        items: cart.map(it => ({ barcode: it.barcode, qty: it.qty })),
-        payment_method: document.getElementById('payment').value,
-      }),
-    });
-    const data = await res.json();
-    if (res.ok) {
-      show(`Sale #${data.sale_id} completed. Total: ${data.total} ₸. Stock updated — reloading…`, true);
+    if (checkingOut) return;
+    if (!cart.length) { show(gettext('Cart is empty'), false); return; }
+    checkingOut = checkoutButton.disabled = camBtn.disabled = true;
+    let completed = false;
+    try {
+      if (window.QoymaCamera) stopCamera(false);
+      const res = await fetch('{% url "pos_checkout" %}', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json', 'X-CSRFToken': getCookie('csrftoken')},
+        body: JSON.stringify({
+          items: cart.map(it => ({barcode: it.barcode, qty: it.qty})),
+          payment_method: document.getElementById('payment').value,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        show(interpolate(gettext('Error: %(error)s (nothing was saved — transaction rolled back)'), {error: data.error}, true), false);
+        return;
+      }
+      completed = true;
+      show(interpolate(gettext('Sale #%(id)s completed. Total: %(total)s ₸.'), {id: data.sale_id, total: data.total}, true), true);
       cart.length = 0; render();
-      setTimeout(() => location.reload(), 1800);
-    } else {
-      show('Error: ' + data.error + ' (nothing was saved — transaction rolled back)', false);
+      openReceipt('{% url "receipt_page" 0 %}'.replace('/0/', `/${data.sale_id}/`));
+    } catch {
+      if (completed) location.reload();
+      else show(gettext('Could not confirm whether the sale was completed.'), false);
+    } finally {
+      if (!completed) checkingOut = checkoutButton.disabled = camBtn.disabled = false;
     }
   }
+  checkoutButton.addEventListener('click', checkout);
 </script>
+<dialog id="receipt-dialog" aria-label="{% trans "Receipt" context "sales slip" %}">
+  <iframe title="{% trans "Receipt" context "sales slip" %}"></iframe>
+  <div class="r-actions">
+    <button type="button" class="r-print">🖨 {% trans "Print" %}</button>
+    <a class="r-open" target="_blank" rel="noopener">{% trans "Open receipt" %} ↗</a>
+    <button type="button" class="r-new">{% trans "New sale" %}</button>
+  </div>
+</dialog>
+<style>
+  #receipt-dialog { border: 0; padding: 0; background: transparent; width: min(420px, 94vw); }
+  #receipt-dialog::backdrop { background: rgba(5, 10, 20, .72); }
+  #receipt-dialog iframe { display: block; width: 100%; height: min(70vh, 620px); border: 0; overflow: auto; background: transparent; }
+  #receipt-dialog .r-actions { display: flex; gap: 8px; margin-top: 8px; }
+  #receipt-dialog .r-actions > * { flex: 1; display: flex; align-items: center; justify-content: center; box-sizing: border-box; line-height: 1.2; margin: 0; height: 46px; padding: 0 11px; border-radius: 10px; border: 0; cursor: pointer;
+    font: 600 15px -apple-system, system-ui, sans-serif; text-decoration: none; background: #1c3050; color: #e8eef7; }
+  #receipt-dialog .r-new { background: #2bbf6e; color: #06210f; }
+</style>
 </body>
 </html>

@@ -1,0 +1,61 @@
+{% extends 'store/customer/base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Your cart" %}{% endblock %}
+{% block content %}
+<p class="breadcrumb"><a href="{% url 'commerce:catalog' %}">{% trans "Continue shopping" %}</a></p>
+<h1>{% trans "Your cart" %}</h1>
+{% if rows %}
+  <div class="two-column">
+    <section class="panel" aria-label="{% trans "Cart items" %}">
+      {% for row in rows %}
+        <article class="cart-line">
+          <div>
+            {% if row.product %}
+              <h2>{{ row.product.local_name }}</h2>
+              <p>{{ row.product.sale_price|floatformat:2 }} ₸ / {% trans row.product.unit %}</p>
+            {% else %}
+              <h2>{% trans "Product unavailable" %}</h2>
+            {% endif %}
+          </div>
+          <div class="line-actions">
+            {% if row.product %}
+              <form action="{% url 'commerce:cart_item' row.key %}" method="post" class="add-form">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="set">
+                <label>{% trans "Qty" %}<input name="quantity" type="number" inputmode="decimal" min="{{ row.product.quantity_step }}" step="{{ row.product.quantity_step }}" value="{{ row.quantity }}" aria-label="{% blocktrans with name=row.product.local_name %}Quantity of {{ name }}{% endblocktrans %}" required></label>
+                <button type="submit" class="button subtle">{% trans "Update" %}</button>
+              </form>
+            {% endif %}
+            <form action="{% url 'commerce:cart_item' row.key %}" method="post">
+              {% csrf_token %}
+              <button type="submit" name="action" value="remove" class="link-button">{% trans "Remove" %}</button>
+            </form>
+          </div>
+        </article>
+      {% endfor %}
+    </section>
+    <aside class="panel summary">
+      <h2>{% trans "Order summary" %}</h2>
+      <p>{% trans "Pickup at the Bereke Market counter. Check My orders before you come." %}</p>
+      {% if quote_error %}
+        <p class="notice notice-error" role="alert">{{ quote_error }}</p>
+      {% elif quote %}
+        <dl class="totals">
+          <div><dt>{% trans "Subtotal" context "order" %}</dt><dd>{{ quote.subtotal|floatformat:2 }} ₸</dd></div>
+          {% if quote.discount %}<div class="savings"><dt>{% trans "Regulars promotion" %}</dt><dd>−{{ quote.discount|floatformat:2 }} ₸</dd></div>{% endif %}
+          <div class="total"><dt>{% trans "Total" %}</dt><dd>{{ quote.total_amount|floatformat:2 }} ₸</dd></div>
+        </dl>
+        <form action="{% url 'commerce:checkout' %}" method="post">
+          {% csrf_token %}<button class="button full-width" type="submit">{% trans "Place order" %}</button>
+        </form>
+      {% elif not request.user.is_authenticated %}
+        {% url 'commerce:cart' as cart_url %}
+        <p>{% trans "Sign in to see your total and place your order." %}</p>
+        <a class="button" href="{% url 'commerce:login' %}?next={{ cart_url|urlencode }}">{% trans "Customer login" %}</a>
+      {% endif %}
+    </aside>
+  </div>
+{% else %}
+  <div class="panel"><p>{% trans "Your cart is empty." %}</p><a class="button" href="{% url 'commerce:catalog' %}">{% trans "Browse groceries" %}</a></div>
+{% endif %}
+{% endblock %}

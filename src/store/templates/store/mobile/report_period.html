@@ -1,0 +1,51 @@
+{% extends 'store/mobile/base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Report" %}{% endblock %}
+{% block heading %}{% trans "Report for a period" %}{% endblock %}
+{% block content %}
+<nav class="seg" aria-label="{% trans "Report type" %}">
+  <a href="{% url 'app_report' %}">{% trans "One day" %}</a>
+  <a href="{% url 'app_report_period' %}" class="on">{% trans "Period" %}</a>
+</nav>
+<form method="get" class="card period-form">
+  <div class="row">
+    <div class="grow"><label for="from">{% trans "From" %}</label>
+      <input type="date" id="from" name="from" value="{{ s.first|date:'Y-m-d' }}" max="{{ today|date:'Y-m-d' }}"></div>
+    <div class="grow"><label for="to">{% trans "To" %}</label>
+      <input type="date" id="to" name="to" value="{{ s.last|date:'Y-m-d' }}" max="{{ today|date:'Y-m-d' }}"></div>
+  </div>
+  <button class="btn" type="submit" style="margin-top:10px">{% trans "Show" %}</button>
+</form>
+<div class="chips">
+  {% for p in presets %}<a href="?from={{ p.first|date:'Y-m-d' }}&amp;to={{ p.last|date:'Y-m-d' }}" class="chip{% if p.on %} on{% endif %}">{{ p.label }}</a>{% endfor %}
+</div>
+<p class="muted" style="margin:0 0 10px">{{ s.first|date:"d.m.Y" }} – {{ s.last|date:"d.m.Y" }}</p>
+<div class="stats">
+  <div class="stat"><b>{{ s.total|floatformat:0 }} ₸</b><span>{% trans "Total sales" %}</span></div>
+  <div class="stat"><b>{{ s.receipts }}</b><span>{% blocktrans trimmed with avg=s.average|floatformat:0 %}Receipts · avg {{ avg }} ₸{% endblocktrans %}</span></div>
+  {% if s.best_day %}<div class="stat"><b>{{ s.best_day.total|floatformat:0 }} ₸</b><span>{% trans "Best day" %} · {{ s.best_day.day|date:"d.m" }}</span></div>{% endif %}
+  <div class="stat"><b>{{ s.active_days }}</b><span>{% trans "Days with sales" %}</span></div>
+</div>
+<section class="card"><h2>{% trans "By payment method" %}</h2>
+  <table class="mini"><tbody>{% for method, amount in payments %}<tr><td>{{ method }}</td><td class="num">{{ amount|floatformat:0 }} ₸</td></tr>{% endfor %}</tbody></table>
+</section>
+<section class="card"><h2>{% trans "Top 5 products" %}</h2>
+  <table class="mini"><tbody>
+  {% for t in s.top_products %}<tr><td>{{ t.product__name }}</td><td class="num">× {{ t.qty|floatformat:-2 }} {% trans t.product__unit %}</td><td class="num">{{ t.amount|floatformat:0 }} ₸</td></tr>
+  {% empty %}<tr><td class="muted">{% trans "No sales in this period" %}</td></tr>{% endfor %}
+  </tbody></table>
+</section>
+<section class="card"><h2>📅 {% trans "Sales by day" %}</h2>
+  <table class="mini byday"><tbody>
+  {% for d in s.days reversed %}<tr class="rc{% if not d.receipts %} zero{% endif %}" onclick="location.href=this.querySelector('a').href">
+    <td><a href="{% url 'app_report' %}?day={{ d.day|date:'Y-m-d' }}">{{ d.day|date:"d.m" }}</a> <span class="muted">· {{ d.receipts }}</span></td>
+    <td class="barcell">{% if d.pct %}<div class="b" style="width:{{ d.pct }}%"></div>{% endif %}</td>
+    <td class="num"><b>{{ d.total|floatformat:0 }} ₸</b></td></tr>
+  {% empty %}<tr><td class="muted">{% trans "No sales in this period" %}</td></tr>{% endfor %}
+  </tbody></table>
+</section>
+<div class="row">
+  <a class="btn" href="{% url 'report_period_xlsx' %}?{{ query }}">⬇ Excel</a>
+  <a class="btn" href="{% url 'report_period_csv' %}?{{ query }}">⬇ CSV</a>
+</div>
+{% endblock %}

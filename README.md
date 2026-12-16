@@ -1,55 +1,50 @@
-# Qoyma ERP
+# Qoyma ERP final exam — Click & Collect
 
-Qoyma ERP is a Django and SQLite application for grocery-store checkout, supplier receiving, stock control, sales reporting, and staff administration.
+Qoyma connects in-store pickup orders, checkout, inventory, fulfillment, CRM, and management reporting in one Django app and SQLite database. Customers collect orders at the Bereke Market counter. Alan supermarket is the business case. Bereke is the synthetic one-store demo.
 
-## Run locally
+## Open the demo
 
-Use Python 3.11 or newer. Create a virtual environment with `python -m venv .venv`, then activate it with `.\.venv\Scripts\Activate.ps1` in PowerShell or `source .venv/bin/activate` on macOS and Linux.
+From the unpacked folder, use Python 3.11+ and Windows PowerShell.
 
-Install the dependencies with `python -m pip install -r requirements.txt`. If `.env` is missing, copy `.env.example` to `.env`. Generate a key with `python -c "import secrets; print(secrets.token_urlsafe(50))"` and set it as `SECRET_KEY` in `.env`.
-
-```sh
-python manage.py migrate
-python manage.py seed_fbis_demo
-python manage.py changepassword admin
-python manage.py changepassword manager
-python manage.py changepassword cashier
-python manage.py runserver
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\final_exam\Start-Demo.ps1
 ```
 
-Open [the app](http://127.0.0.1:8000/) and sign in with one of the accounts above. The synthetic demo loads 70 completed trading days ending yesterday into a fresh database. An identical rerun keeps the existing data. For the report snapshot, start with a fresh database and use `python manage.py seed_fbis_demo --end-date 2026-12-02`.
+The launcher migrates and seeds `click-collect-demo.sqlite3` and starts the demo on port **8788**. Use separate browser profiles or sign out between roles. All three demo accounts use `Bereke-Shop-2026`.
 
-## FBIS demonstration
+| Role | Username | Open |
+| --- | --- | --- |
+| Customer | `aruzhan.sapar` | [Shop](http://localhost:8788/shop/) |
+| Cashier | `cashier` | [Pickups](http://localhost:8788/shop/fulfillment/) |
+| Manager | `manager` | [Dashboard](http://localhost:8788/report/) |
 
-1. Sign in as `cashier` and post a barcode sale. Compare the resulting balance and audit entry as `manager`.
-2. Open the [sales dashboard](http://127.0.0.1:8000/report/) as `manager`. Use a 7-day period ending on the last seeded day. The sales cards follow that period, the low-stock card shows current inventory, and exports cover the selected end date.
-3. Open [Demand forecast](http://127.0.0.1:8000/report/forecast/) and choose a product such as Rice 1kg. Compare the weekday model with the baseline using holdout MAE. The forecast estimates units sold from completed days. A manager decides whether and how much to reorder.
+For a clean rehearsal, stop the server and rerun `.\final_exam\Start-Demo.ps1 -DatabaseName rehearsal.sqlite3` with a new SQLite filename. For a phone on the same private network, add `-Address 192.168.1.20`, replacing the address with your computer’s private IPv4, and open `http://192.168.1.20:8788/shop/` on the phone. A phone-sized desktop window also works. Standard browser checkout needs no camera. Camera scanning has an optional [HTTPS setup](docs/mobile-scanning.md).
 
-The fixture is in [seed/fbis_sales.csv](seed/fbis_sales.csv). Open the migrated SQLite database with [the five business queries](docs/business_queries.sql) in a SQLite viewer. The seven-day queries end on the most recent completed trading day. Select that same end date on the dashboard for a comparison. The [dashboard screenshot](fbis/evidence/dashboard.png) and [forecast screenshot](fbis/evidence/forecast.png) use the fixed synthetic snapshot.
+## Rehearse the order and stock decisions
 
-The [endterm report](fbis/Qoyma_FBiz_Endterm_Report_Weeks_14-15.docx) includes the design and business case. The [seven-minute defense guide](fbis/DEFENSE.md) and [version history](fbis/VERSION_HISTORY.md) accompany the prototype.
+1. As the manager, open [Stock locations](http://localhost:8788/inventory/locations/?q=4870000000203). Record **Rice 1kg** on-hand and available totals across both locations. On a fresh demo they match, with zero reserved. On the [Products page](http://localhost:8788/products/?q=4870000000203), confirm that available stock starts one unit above its minimum. The opening count can vary by date.
+2. As the customer, search for **Rice 1kg** and add one unit. Select **Place order**, then **Approve test payment**. The Regulars discount applies automatically and the test total is **655.50 ₸**. Note the order number. Refresh the manager’s stock view to see the same **on-hand** count, **1 reserved**, and **available stock at the minimum**. [Current low stock](http://localhost:8788/report/) now includes Rice.
+3. As the cashier, open the matching order, read the batch and location in **Reserved stock to pick**, then select **Ready for pickup**. On-hand stock falls by one and the reservation returns to zero. Available stock stays at the minimum. Refresh the customer order and check **Ready for pickup**. Match the name and order number at the counter, hand over the bag, select **Confirm collection** and refresh the customer screen to see **Collected**.
+4. As the manager, open [Replenishment](http://localhost:8788/inventory/replenishment/#batch-expiry). Under **Batch expiry forecast**, find the **Water 1.5L** batch due tomorrow and read **Projected units left at expiry**. Open that batch through its product link. In its **Backroom** row, enter **1** and select **Move to sales floor**. Filter **All locations** to see the same batch in both locations and confirm that total availability is unchanged.
 
-## Store workflows
+5. As the manager, check **Customers** for the shopper’s group and order history. On **Daily report**, check the four sales indicators and the new low-stock alert. Use **Replenishment** to review Rice’s reorder quantity and follow its link to compare forecast errors.
 
-| Role | Workflows |
-| --- | --- |
-| Cashier | Barcode checkout and the in-app user guide |
-| Manager | Checkout, product catalog, supplier receiving, stock adjustments, audit history, and sales reports |
-| Admin | Manager workflows, staff accounts, and role assignments |
+Register sales use the earliest unexpired, unreserved sales-floor batches. **Alerts** shows managers which items need a backroom transfer. Pickup orders can reserve stock in either location. Sealed packages require whole pieces. Loose goods use kg or L in increments of 0.01. The register and pickup orders share stock and sales.
 
-The in-app guide is available at `/help/`. The Django admin receipt form supports a keyboard barcode scanner and phone pairing. The phone camera uses a trusted HTTPS origin. See the scanner settings in `.env.example`.
+Test payment is simulated. The [stock guide](docs/stock-locations.md) explains the reservation and expiry rules.
 
-## Check and test
+## Tests and presentation
 
-```sh
-python manage.py check
-python manage.py test store
+```powershell
+$env:SECRET_KEY = & .\.venv\Scripts\python.exe -c "import secrets; print(secrets.token_urlsafe(50))"
+.\.venv\Scripts\python.exe manage.py test store
+.\.venv\Scripts\python.exe -m pip install -r requirements-test.txt
+.\.venv\Scripts\python.exe -m playwright install chromium
+.\.venv\Scripts\python.exe manage.py test qa
 ```
 
-For the Chromium browser suite, install `requirements-test.txt`, run `python -m playwright install chromium`, then run `python manage.py test qa.test_browser`.
-
-## Database backup and recovery
-
-Run `python manage.py backup_db` to create a verified snapshot in `backup/`. For a recovery drill, run `python manage.py restore_db backup/snapshot.sqlite3 --target backup/recovery-drill.sqlite3` with the name of an existing snapshot. The command restores into a new file that can be inspected separately.
-
-For an offline recovery, stop every process using the database, preserve `db.sqlite3` and any SQLite sidecar files together, and install the verified restore. Check migrations before restarting the app.
+- [Three-slide presentation](final_exam/Qoyma_Final_Exam.pptx)
+- [Ten-minute defense guide](final_exam/DEFENSE.md)
+- [Team contribution sheet](final_exam/TEAM_CONTRIBUTIONS.pdf)

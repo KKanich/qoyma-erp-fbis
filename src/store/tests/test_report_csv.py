@@ -50,7 +50,8 @@ class ReportCsvTest(TestCase):
         """AC-D10: header + 1 row per sold item (Milk, Bread)."""
         rows = self.rows(self.download())
         self.assertEqual(rows[0], ['sale_id', 'time', 'cashier', 'product', 'qty',
-                                   'unit_price', 'subtotal', 'payment'])
+                                   'unit_price', 'subtotal', 'payment', 'unit'])
+        self.assertEqual(rows[1][-1], 'pcs')
         self.assertEqual(len(rows), 3)
         self.assertEqual(rows[1][3], 'Milk')
         self.assertEqual(rows[1][6], '1100.00')

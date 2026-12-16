@@ -1,0 +1,58 @@
+{% extends 'store/mobile/base.html' %}
+{% load i18n %}
+{% load static %}
+{% block title %}{% trans "Stock" %}{% endblock %}
+{% block heading %}{% trans "Stock" %}{% endblock %}
+{% block content %}
+<div class="cam" id="cam" hidden><video id="video" autoplay playsinline muted></video><span class="aim"></span><span class="hint" id="cam-hint"></span></div>
+<form method="get" class="row">
+  <input class="grow" name="q" value="{{ query }}" placeholder="{% trans "Barcode or name" %}" aria-label="{% trans "Search name, barcode or category" %}">
+  {% if show %}<input type="hidden" name="show" value="{{ show }}">{% endif %}
+  <button class="btn small" type="submit" aria-label="{% trans "Search" %}">🔍</button>
+  <button class="btn small primary" id="scan" type="button" aria-label="{% trans "Find by scanning" %}">📷</button>
+</form>
+<p class="muted" id="status" role="status" aria-live="polite" style="margin:6px 0 0"></p>
+<a class="btn small" id="add-new" href="{% url 'app_product_new' %}" style="margin-top:8px">＋ {% trans "New product" %}</a>
+<nav class="chips" aria-label="{% trans "Filter" %}">
+  <a href="?q={{ query|urlencode }}" class="{% if not show %}on{% endif %}">{% trans "All" %}</a>
+  <a href="?show=low&q={{ query|urlencode }}" class="{% if show == 'low' %}on{% endif %}">{% trans "Low stock" %}</a>
+  <a href="?show=expiring&q={{ query|urlencode }}" class="{% if show == 'expiring' %}on{% endif %}">{% trans "Expiring ≤ 7 days" %}</a>
+</nav>
+<section class="card" style="padding:4px 14px">
+  <ul class="list">
+  {% for p in products %}
+    <li><a class="item" href="{% url 'app_product' p.pk %}">
+      <div class="grow"><div class="name">{{ p.local_name }}</div>
+      <div class="sub">{{ p.barcode }} · {{ p.category.local_name }} · {{ p.sale_price|floatformat:0 }} ₸</div></div>
+      <div class="num"><b>{{ p.available_quantity|floatformat:-2 }} {% trans p.unit %}</b><br>
+        {% if p.available_quantity <= p.min_quantity %}<span class="pill low">{% trans "low" %}</span>
+        {% elif p.stock_expiry <= soon %}<span class="pill exp">{% blocktrans trimmed with date=p.stock_expiry|date:"d.m" %}exp {{ date }}{% endblocktrans %}</span>
+        {% else %}<span class="pill ok">{% trans "ok" %}</span>{% endif %}</div>
+    </a></li>
+  {% empty %}<li class="muted">{% trans "Nothing found." %}</li>{% endfor %}
+  </ul>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'store/vendor/zxing-browser.min.js' %}"></script>
+<script src="{% static 'store/app/camera.js' %}"></script>
+<script>
+  const scan = document.getElementById('scan'), cam = document.getElementById('cam');
+  const say = t => { document.getElementById('status').textContent = t; document.getElementById('cam-hint').textContent = t; };
+  scan.addEventListener('click', async () => {
+    if (QoymaCamera.isOn()) { QoymaCamera.stop(); cam.hidden = true; return; }
+    cam.hidden = false;
+    const ok = await QoymaCamera.start(document.getElementById('video'), async code => {
+      const res = await fetch('{% url "app_find" %}?code=' + code);
+      if (res.ok) { QoymaCamera.stop(); location.href = (await res.json()).url; return; }
+      // Unknown code: offer to create the product card with this barcode already filled in.
+      say(interpolate(gettext('Barcode %(code)s is not in the catalog'), {code: code}, true));
+      const add = document.getElementById('add-new');
+      add.href = '{% url "app_product_new" %}?barcode=' + encodeURIComponent(code);
+      add.textContent = '＋ ' + interpolate(gettext('Add product %(code)s'), {code: code}, true);
+      add.classList.add('primary');
+    }, say);
+    if (!ok) cam.hidden = true;
+  });
+</script>
+{% endblock %}

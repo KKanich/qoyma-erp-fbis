@@ -1,11 +1,34 @@
 from django.contrib.auth import views as auth_views
-from django.urls import path
+from django.urls import include, path
 
 from . import views
-from .views import catalog, guide, inventory, phone_scanner, reports, users
+from .views import catalog, guide, inventory, mobile, phone_scanner, reports, search, users
+from .views import stock_locations
+from .views.login import StoreLoginView
 
 urlpatterns = [
+    path('shop/', include('store.commerce_urls')),
+    # Mobile app (PWA) for Cashier, Manager and Admin
+    path('app/', mobile.home, name='app_home'),
+    path('app/sell/', mobile.sell, name='app_sell'),
+    path('app/sales/', mobile.my_sales, name='app_sales'),
+    path('app/stock/', mobile.stock, name='app_stock'),
+    path('app/stock/find/', mobile.find_by_barcode, name='app_find'),
+    path('app/stock/new/', mobile.product_new, name='app_product_new'),
+    path('app/stock/<int:pk>/', mobile.product_detail, name='app_product'),
+    path('app/receive/', mobile.receive, name='app_receive'),
+    path('app/report/', mobile.report, name='app_report'),
+    path('app/report/period/', mobile.report_period, name='app_report_period'),
+    path('app/staff/', mobile.staff, name='app_staff'),
+    path('app/staff/new/', mobile.staff_edit, name='app_staff_new'),
+    path('app/staff/<int:pk>/', mobile.staff_edit, name='app_staff_edit'),
+    path('app/staff/<int:pk>/active/', mobile.staff_toggle, name='app_staff_toggle'),
+    path('app/profile/', mobile.profile, name='app_profile'),
+    path('app/offline/', mobile.offline, name='app_offline'),
+    path('app/manifest.webmanifest', mobile.manifest, name='app_manifest'),
+    path('app/sw.js', mobile.service_worker, name='app_sw'),
     path('scanner/sessions/', phone_scanner.create_session, name='scanner_create'),
+    path('scanner/product/', phone_scanner.lookup_product, name='scanner_product'),
     path('scanner/<uuid:session_id>/', phone_scanner.phone_page, name='scanner_phone'),
     path('scanner/<uuid:session_id>/qr/', phone_scanner.qr_code, name='scanner_qr'),
     path('scanner/<uuid:session_id>/poll/', phone_scanner.poll, name='scanner_poll'),
@@ -14,6 +37,9 @@ urlpatterns = [
     path('scanner/<uuid:session_id>/close/', phone_scanner.close_session, name='scanner_close'),
     path('scanner/<uuid:session_id>/events/<int:event_id>/', phone_scanner.event_status, name='scanner_event'),
     path('products/<int:pk>/adjust/', inventory.adjust_stock, name='adjust_stock'),
+    path('inventory/locations/', stock_locations.stock_locations, name='stock_locations'),
+    path('inventory/alerts/', views.alerts_page, name='alerts_page'),
+    path('inventory/replenishment/', inventory.replenishment, name='replenishment'),
     path('inventory/audit/', inventory.inventory_audit, name='inventory_audit'),
     path('inventory/audit/xlsx/', inventory.inventory_xlsx, name='inventory_xlsx'),
     path('products/', catalog.product_list, name='product_list'),
@@ -26,7 +52,7 @@ urlpatterns = [
     path('users/<int:pk>/password/', users.user_password, name='user_password'),
     path('users/<int:pk>/active/', users.user_toggle_active, name='user_toggle_active'),
     path('', views.pos_page, name='pos_page'),
-    path('login/', auth_views.LoginView.as_view(template_name='store/login.html'), name='login'),
+    path('login/', StoreLoginView.as_view(), name='login'),
     path('logout/', auth_views.LogoutView.as_view(), name='logout'),
     path('api/checkout/', views.pos_checkout, name='pos_checkout'),
     path('api/alerts/', views.dashboard_alerts, name='dashboard_alerts'),
@@ -37,4 +63,9 @@ urlpatterns = [
     path('report/csv/', views.report_csv, name='report_csv'),
     path('report/xlsx/', views.report_xlsx, name='report_xlsx'),
     path('help/', guide.help_page, name='help_page'),
+    path('report/period/', views.report_period_page, name='report_period'),
+    path('report/period/xlsx/', views.report_period_xlsx, name='report_period_xlsx'),
+    path('report/period/csv/', views.report_period_csv, name='report_period_csv'),
+    path('sales/<int:pk>/receipt/', views.receipt_page, name='receipt_page'),
+    path('search/', search.global_search, name='global_search'),
 ]

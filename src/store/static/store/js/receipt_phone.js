@@ -1,75 +1,149 @@
 (() => {
     'use strict';
     const panel = document.getElementById('phone-pairing');
-    if (!panel) return;
+    if (!panel || !window.qoymaScanBarcode) return;
     const connect = document.getElementById('phone-connect');
     const disconnect = document.getElementById('phone-disconnect');
     const status = document.getElementById('phone-status');
     const details = document.getElementById('phone-pair-details');
-    const csrf = document.querySelector('[name=csrfmiddlewaretoken]').value;
-    let session = null, timer = null, connecting = false;
-    const handled = new Map();
+    const link = document.getElementById('phone-link');
+    const qr = document.getElementById('phone-qr');
+    const showLink = document.getElementById('phone-show-qr');
+    const form = panel.closest('form');
+    const csrf = form.querySelector('[name=csrfmiddlewaretoken]').value;
+    let session = null;
+    let connecting = false;
+    let attempt = 0;
+
     async function post(url, data = {}) {
-        const response = await fetch(url, {method: 'POST', credentials: 'same-origin',
-            headers: {'Content-Type': 'application/json', 'X-CSRFToken': csrf}, body: JSON.stringify(data)});
-        const body = await response.json().catch(() => ({}));
-        if (!response.ok) throw Object.assign(new Error(body.error || 'Ошибка соединения.'), {status: response.status});
-        return body;
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 8000);
+        try {
+            const response = await fetch(url, {method: 'POST', credentials: 'same-origin',
+                headers: {'Content-Type': 'application/json', 'X-CSRFToken': csrf},
+                body: JSON.stringify(data), signal: controller.signal});
+            const body = await response.json().catch(() => ({}));
+            if (!response.ok) {
+                throw Object.assign(new Error(body.error || gettext('Connection error.')), {status: response.status});
+            }
+            return body;
+        } finally {
+            clearTimeout(timeout);
+        }
     }
+
+    function endSession(current) {
+        const data = new FormData();
+        data.append('csrfmiddlewaretoken', csrf);
+        fetch(current.close_url, {method: 'POST', body: data, keepalive: true}).catch(() => {});
+    }
+
+    function setDetails(visible) {
+        details.hidden = !visible;
+        showLink.setAttribute('aria-expanded', String(visible));
+        showLink.textContent = visible ? gettext('Hide pairing link') : gettext('Show pairing link');
+    }
+
+    showLink.addEventListener('click', () => setDetails(details.hidden));
+
     function close() {
-        clearTimeout(timer);
+        attempt += 1;
         if (session) {
-            const data = new FormData();
-            data.append('csrfmiddlewaretoken', csrf);
-            navigator.sendBeacon(session.close_url, data);
+            clearTimeout(session.timer);
+            endSession(session);
         }
         session = null;
-        handled.clear();
-        details.hidden = true;
+        setDetails(false);
+        showLink.hidden = true;
         disconnect.hidden = true;
-        connect.disabled = false;
+        qr.removeAttribute('src');
+        connect.disabled = connecting;
     }
+
     async function poll(current) {
-        if (session !== current) return;
+        if (session !== current || current.polling) return;
+        clearTimeout(current.timer);
+        current.polling = true;
         try {
             const data = await post(current.poll_url);
+            if (session !== current) return;
+            if (current.interrupted) status.textContent = gettext('Connection restored.');
+            current.interrupted = false;
+            if (!current.phoneConnected && data.phone_connected) {
+                current.phoneConnected = true;
+                setDetails(false);
+                showLink.hidden = false;
+                status.textContent = gettext('Phone connected. Scan products with the phone.');
+            }
             for (const event of data.events) {
-                if (session !== current) return;
-                if (!handled.has(event.id)) {
-                    // Cache before acknowledgement: retrying a lost ACK never adds twice.
-                    handled.set(event.id, window.qoymaScanBarcode(event.barcode));
+                if (!current.handled.has(event.id)) {
+                    const result = await window.qoymaScanBarcode(event.barcode, () => session === current);
+                    if (session !== current) return;
+                    // Keep the result until an acknowledgement succeeds so retries never add twice.
+                    current.handled.set(event.id, result);
                 }
-                const result = handled.get(event.id);
+                const result = current.handled.get(event.id);
                 await post(current.ack_url, {id: event.id, ...result});
+                if (session !== current) return;
+                current.handled.delete(event.id);
                 status.textContent = result.message;
             }
         } catch (error) {
-            status.textContent = error.message;
-            if ([401, 403, 404, 410].includes(error.status)) { close(); return; }
+            if (session !== current) return;
+            if ([401, 403, 404, 410].includes(error.status)) {
+                close();
+                status.textContent = error.status === 404 ? gettext('The session has ended. Connect the phone again.') : error.message;
+                return;
+            }
+            current.interrupted = true;
+            status.textContent = gettext('Connection lost. Reconnecting…');
+        } finally {
+            current.polling = false;
+            if (session === current) current.timer = setTimeout(() => poll(current), 1000);
         }
-        if (session === current) timer = setTimeout(() => poll(current), 1000);
     }
+
     connect.addEventListener('click', async () => {
         if (connecting || session) return;
+        const started = ++attempt;
         connecting = true;
         connect.disabled = true;
+        status.textContent = gettext('Creating a pairing link…');
         try {
-            session = await post(panel.dataset.createUrl, {receipt_id: panel.dataset.receiptId || null});
-            const link = document.getElementById('phone-link');
-            link.href = session.phone_url;
-            link.textContent = session.phone_url;
-            document.getElementById('phone-qr').src = session.qr_url;
-            details.hidden = false;
+            const data = await post(panel.dataset.createUrl, {receipt_id: panel.dataset.receiptId || null});
+            if (attempt !== started) {
+                endSession(data);
+                return;
+            }
+            session = {...data, handled: new Map()};
+            link.href = data.phone_url;
+            link.textContent = data.phone_url;
+            qr.hidden = !data.phone_ready;
+            if (data.phone_ready) qr.src = data.qr_url;
+            setDetails(true);
             disconnect.hidden = false;
-            status.textContent = session.phone_ready
-                ? 'Отсканируйте QR-код камерой телефона и войдите под тем же пользователем.'
-                : 'Для телефона нужен HTTPS-адрес. Настройте SCANNER_PUBLIC_BASE_URL и ALLOWED_HOSTS по README. localhost доступен только на Mac.';
+            status.textContent = data.phone_ready
+                ? gettext('Scan the QR code and sign in with the same account.')
+                : gettext('Camera scanning requires an HTTPS address your phone can reach. Follow the scanner setup instructions in the README.');
             poll(session);
-        } catch (error) { status.textContent = error.message; connect.disabled = false; }
-        finally { connecting = false; }
+        } catch (error) {
+            if (attempt === started) status.textContent = error.status ? error.message : gettext('Could not connect your phone. Try again.');
+        } finally {
+            connecting = false;
+            connect.disabled = Boolean(session);
+        }
     });
-    disconnect.addEventListener('click', () => { close(); status.textContent = 'Телефон отключён.'; });
-    // A new document/form gets a new pairing; no old events replay after navigation.
+
+    disconnect.addEventListener('click', () => {
+        close();
+        status.textContent = gettext('Phone disconnected.');
+    });
+    const resume = () => { if (session && !document.hidden) poll(session); };
+    document.addEventListener('visibilitychange', resume);
+    window.addEventListener('online', resume);
     window.addEventListener('pagehide', close);
-    panel.closest('form').addEventListener('submit', close);
+    window.addEventListener('pageshow', event => {
+        if (event.persisted) status.textContent = gettext('Reconnect your phone to resume scanning.');
+    });
+    form.addEventListener('submit', close);
 })();

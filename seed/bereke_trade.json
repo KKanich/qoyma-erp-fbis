@@ -1,0 +1,777 @@
+{
+  "vendors": [
+    {
+      "sku": "barley",
+      "category": "Pantry staples",
+      "name": "Pearl barley 800g",
+      "price": 620,
+      "supplier": "Kokbel Pantry Supply",
+      "phone": "+7 000 468 72 15",
+      "email": "orders@kokbel-pantry.invalid",
+      "lead_days": 3,
+      "quantity": 24,
+      "minimum": 5,
+      "shelf_days": 260,
+      "received_days_ago": 24
+    },
+    {
+      "sku": "chickpeas",
+      "category": "Canned foods",
+      "name": "Chickpeas 400g",
+      "price": 480,
+      "supplier": "Arna Preserves Wholesale",
+      "phone": "+7 000 538 20 47",
+      "email": "sales@arna-preserves.invalid",
+      "lead_days": 4,
+      "quantity": 24,
+      "minimum": 4,
+      "shelf_days": 430,
+      "received_days_ago": 22
+    },
+    {
+      "sku": "apricots",
+      "category": "Dried fruit",
+      "name": "Dried apricots 150g",
+      "price": 730,
+      "supplier": "Zhetysu Dried Fruit Co.",
+      "phone": "+7 000 416 39 72",
+      "email": "dispatch@zhetysu-driedfruit.invalid",
+      "lead_days": 2,
+      "quantity": 18,
+      "minimum": 4,
+      "shelf_days": 170,
+      "received_days_ago": 20
+    },
+    {
+      "sku": "oats",
+      "category": "Breakfast",
+      "name": "Rolled oats 500g",
+      "price": 650,
+      "supplier": "Sarybel Breakfast Foods",
+      "phone": "+7 000 592 07 43",
+      "email": "orders@sarybel-breakfast.invalid",
+      "lead_days": 6,
+      "quantity": 24,
+      "minimum": 6,
+      "shelf_days": 250,
+      "received_days_ago": 25
+    },
+    {
+      "sku": "paste",
+      "category": "Condiments",
+      "name": "Tomato paste 200g",
+      "price": 380,
+      "supplier": "Karatal Kitchen Supply",
+      "phone": "+7 000 607 83 29",
+      "email": "sales@karatal-kitchen.invalid",
+      "lead_days": 3,
+      "quantity": 36,
+      "minimum": 6,
+      "shelf_days": 390,
+      "received_days_ago": 23
+    },
+    {
+      "sku": "baking",
+      "category": "Baking",
+      "name": "Baking powder 100g",
+      "price": 280,
+      "supplier": "Orta Bakery Ingredients",
+      "phone": "+7 000 732 51 86",
+      "email": "dispatch@orta-bakery.invalid",
+      "lead_days": 5,
+      "quantity": 18,
+      "minimum": 3,
+      "shelf_days": 310,
+      "received_days_ago": 20
+    },
+    {
+      "sku": "coffee",
+      "category": "Tea and coffee",
+      "name": "Ground coffee 200g",
+      "price": 1800,
+      "supplier": "Kaskelen Coffee Wholesale",
+      "phone": "+7 000 584 16 37",
+      "email": "orders@kaskelen-coffee.invalid",
+      "lead_days": 4,
+      "quantity": 18,
+      "minimum": 4,
+      "shelf_days": 220,
+      "received_days_ago": 21
+    },
+    {
+      "sku": "pear",
+      "category": "Juices",
+      "name": "Pear juice 1L",
+      "price": 540,
+      "supplier": "Akbulak Beverage Supply",
+      "phone": "+7 000 667 54 83",
+      "email": "sales@akbulak-beverage.invalid",
+      "lead_days": 2,
+      "quantity": 36,
+      "minimum": 8,
+      "shelf_days": 190,
+      "received_days_ago": 19
+    },
+    {
+      "sku": "seeds",
+      "category": "Snacks",
+      "name": "Roasted seeds 100g",
+      "price": 420,
+      "supplier": "Saumal Snack Merchants",
+      "phone": "+7 000 441 82 60",
+      "email": "dispatch@saumal-snacks.invalid",
+      "lead_days": 3,
+      "quantity": 30,
+      "minimum": 5,
+      "shelf_days": 175,
+      "received_days_ago": 23
+    },
+    {
+      "sku": "millet",
+      "category": "Grains",
+      "name": "Millet 800g",
+      "price": 530,
+      "supplier": "Turan Grain Depot",
+      "phone": "+7 000 739 15 24",
+      "email": "orders@turan-grain.invalid",
+      "lead_days": 7,
+      "quantity": 24,
+      "minimum": 4,
+      "shelf_days": 290,
+      "received_days_ago": 26
+    },
+    {
+      "sku": "lentils",
+      "category": "Legumes",
+      "name": "Red lentils 500g",
+      "price": 760,
+      "supplier": "Kokterek Pulse Co.",
+      "phone": "+7 000 624 38 05",
+      "email": "sales@kokterek-pulses.invalid",
+      "lead_days": 5,
+      "quantity": 24,
+      "minimum": 5,
+      "shelf_days": 365,
+      "received_days_ago": 21
+    },
+    {
+      "sku": "paprika",
+      "category": "Spices",
+      "name": "Ground paprika 50g",
+      "price": 560,
+      "supplier": "Bostandyk Spice Supply",
+      "phone": "+7 000 801 26 48",
+      "email": "dispatch@bostandyk-spices.invalid",
+      "lead_days": 4,
+      "quantity": 18,
+      "minimum": 4,
+      "shelf_days": 380,
+      "received_days_ago": 25
+    },
+    {
+      "sku": "couscous",
+      "category": "Pantry staples",
+      "name": "Couscous 500g",
+      "price": 800,
+      "supplier": "Kulan Dry Goods",
+      "phone": "+7 000 392 14 70",
+      "email": "orders@kulan-drygoods.invalid",
+      "lead_days": 6,
+      "quantity": 18,
+      "minimum": 4,
+      "shelf_days": 300,
+      "received_days_ago": 23
+    },
+    {
+      "sku": "corn",
+      "category": "Canned foods",
+      "name": "Sweetcorn 340g",
+      "price": 470,
+      "supplier": "Besagash Canned Foods",
+      "phone": "+7 000 746 13 52",
+      "email": "sales@besagash-canned.invalid",
+      "lead_days": 3,
+      "quantity": 30,
+      "minimum": 6,
+      "shelf_days": 440,
+      "received_days_ago": 24
+    },
+    {
+      "sku": "flakes",
+      "category": "Breakfast",
+      "name": "Corn flakes 300g",
+      "price": 780,
+      "supplier": "Aksengir Cereal Supply",
+      "phone": "+7 000 283 67 51",
+      "email": "dispatch@aksengir-cereal.invalid",
+      "lead_days": 5,
+      "quantity": 24,
+      "minimum": 6,
+      "shelf_days": 200,
+      "received_days_ago": 22
+    },
+    {
+      "sku": "vinegar",
+      "category": "Condiments",
+      "name": "Apple vinegar 500ml",
+      "price": 560,
+      "supplier": "Shamalgan Orchard Products",
+      "phone": "+7 000 619 48 35",
+      "email": "orders@shamalgan-orchard.invalid",
+      "lead_days": 4,
+      "quantity": 18,
+      "minimum": 4,
+      "shelf_days": 410,
+      "received_days_ago": 19
+    },
+    {
+      "sku": "crackers",
+      "category": "Snacks",
+      "name": "Salted crackers 200g",
+      "price": 460,
+      "supplier": "Aksu Biscuit Wholesale",
+      "phone": "+7 000 437 68 15",
+      "email": "sales@aksu-biscuit.invalid",
+      "lead_days": 2,
+      "quantity": 30,
+      "minimum": 6,
+      "shelf_days": 160,
+      "received_days_ago": 20
+    },
+    {
+      "sku": "cumin",
+      "category": "Spices",
+      "name": "Cumin seeds 40g",
+      "price": 510,
+      "supplier": "Merke Seasoning Supply",
+      "phone": "+7 000 539 27 04",
+      "email": "dispatch@merke-seasoning.invalid",
+      "lead_days": 6,
+      "quantity": 18,
+      "minimum": 4,
+      "shelf_days": 360,
+      "received_days_ago": 24
+    }
+  ],
+  "customers": [
+    {
+      "username": "zhanar.bek",
+      "first_name": "Zhanar",
+      "last_name": "Bekzhan",
+      "regular": true
+    },
+    {
+      "username": "ruslan.nur",
+      "first_name": "Ruslan",
+      "last_name": "Nurpeis",
+      "regular": true
+    },
+    {
+      "username": "aliya.kasym",
+      "first_name": "Aliya",
+      "last_name": "Kasym",
+      "regular": false
+    },
+    {
+      "username": "aidyn.serik",
+      "first_name": "Aidyn",
+      "last_name": "Serik",
+      "regular": true
+    },
+    {
+      "username": "dinara.oraz",
+      "first_name": "Dinara",
+      "last_name": "Oraz",
+      "regular": false
+    },
+    {
+      "username": "murat.bolat",
+      "first_name": "Murat",
+      "last_name": "Bolat",
+      "regular": false
+    },
+    {
+      "username": "gulmira.asan",
+      "first_name": "Gulmira",
+      "last_name": "Asan",
+      "regular": true
+    },
+    {
+      "username": "beibarys.karim",
+      "first_name": "Beibarys",
+      "last_name": "Karim",
+      "regular": false
+    },
+    {
+      "username": "leila.turan",
+      "first_name": "Leila",
+      "last_name": "Turan",
+      "regular": true
+    },
+    {
+      "username": "aizada.sabit",
+      "first_name": "Aizada",
+      "last_name": "Sabit",
+      "regular": false
+    },
+    {
+      "username": "bolat.madi",
+      "first_name": "Bolat",
+      "last_name": "Madi",
+      "regular": false
+    },
+    {
+      "username": "dana.aman",
+      "first_name": "Dana",
+      "last_name": "Aman",
+      "regular": true
+    },
+    {
+      "username": "arman.alim",
+      "first_name": "Arman",
+      "last_name": "Alim",
+      "regular": false
+    },
+    {
+      "username": "madina.yesim",
+      "first_name": "Madina",
+      "last_name": "Yesim",
+      "regular": true
+    },
+    {
+      "username": "sanzhar.abai",
+      "first_name": "Sanzhar",
+      "last_name": "Abai",
+      "regular": false
+    },
+    {
+      "username": "inkar.rakhim",
+      "first_name": "Inkar",
+      "last_name": "Rakhim",
+      "regular": false
+    },
+    {
+      "username": "nurlan.ospan",
+      "first_name": "Nurlan",
+      "last_name": "Ospan",
+      "regular": true
+    },
+    {
+      "username": "aslan.samat",
+      "first_name": "Aslan",
+      "last_name": "Samat",
+      "regular": false
+    },
+    {
+      "username": "aliya.saken",
+      "first_name": "Aliya",
+      "last_name": "Saken",
+      "regular": false
+    },
+    {
+      "username": "yerlan.kairat",
+      "first_name": "Yerlan",
+      "last_name": "Kairat",
+      "regular": false
+    }
+  ],
+  "orders": [
+    {
+      "days_ago": 17,
+      "at": "10:34",
+      "customer": "zhanar.bek",
+      "basket": {
+        "barley": 2,
+        "paste": 1,
+        "paprika": 1
+      },
+      "minutes_after_placement": {
+        "paid": 3,
+        "packed": 38,
+        "collected": 112
+      }
+    },
+    {
+      "days_ago": 17,
+      "at": "17:58",
+      "customer": "ruslan.nur",
+      "basket": {
+        "coffee": 1,
+        "pear": 2
+      },
+      "minutes_after_placement": {
+        "paid": 1,
+        "packed": 26,
+        "collected": 73
+      }
+    },
+    {
+      "days_ago": 16,
+      "at": "13:11",
+      "customer": "aliya.kasym",
+      "basket": {
+        "flakes": 2,
+        "oats": 1,
+        "apricots": 1
+      },
+      "minutes_after_placement": {
+        "paid": 4,
+        "packed": 21,
+        "collected": 86
+      }
+    },
+    {
+      "days_ago": 15,
+      "at": "10:02",
+      "customer": "aidyn.serik",
+      "basket": {
+        "couscous": 1,
+        "lentils": 2,
+        "cumin": 1
+      },
+      "minutes_after_placement": {
+        "paid": 2,
+        "packed": 49,
+        "collected": 173
+      }
+    },
+    {
+      "days_ago": 14,
+      "at": "16:43",
+      "customer": "dinara.oraz",
+      "basket": {
+        "crackers": 3,
+        "pear": 2
+      },
+      "minutes_after_placement": {
+        "paid": 5,
+        "packed": 44,
+        "collected": 108
+      }
+    },
+    {
+      "days_ago": 13,
+      "at": "11:08",
+      "customer": "murat.bolat",
+      "basket": {
+        "corn": 2,
+        "paste": 2,
+        "chickpeas": 2,
+        "vinegar": 1
+      },
+      "minutes_after_placement": {
+        "paid": 2,
+        "packed": 18,
+        "collected": 91
+      }
+    },
+    {
+      "days_ago": 12,
+      "at": "13:32",
+      "customer": "gulmira.asan",
+      "basket": {
+        "millet": 1,
+        "barley": 1,
+        "oats": 2
+      },
+      "minutes_after_placement": {
+        "paid": 7,
+        "packed": 29,
+        "collected": 67
+      }
+    },
+    {
+      "days_ago": 12,
+      "at": "18:15",
+      "customer": "beibarys.karim",
+      "basket": {
+        "coffee": 2
+      },
+      "minutes_after_placement": {
+        "paid": 1,
+        "packed": 36,
+        "collected": 97
+      }
+    },
+    {
+      "days_ago": 11,
+      "at": "09:56",
+      "customer": "leila.turan",
+      "basket": {
+        "baking": 2,
+        "oats": 2,
+        "apricots": 2
+      },
+      "minutes_after_placement": {
+        "paid": 4,
+        "packed": 52,
+        "collected": 126
+      }
+    },
+    {
+      "days_ago": 10,
+      "at": "17:21",
+      "customer": "aizada.sabit",
+      "basket": {
+        "chickpeas": 2,
+        "lentils": 2
+      },
+      "minutes_after_placement": {
+        "paid": 2,
+        "packed": 21,
+        "collected": 113
+      }
+    },
+    {
+      "days_ago": 9,
+      "at": "12:38",
+      "customer": "bolat.madi",
+      "basket": {
+        "crackers": 1,
+        "seeds": 2,
+        "pear": 1
+      },
+      "minutes_after_placement": {
+        "paid": 4,
+        "packed": 31,
+        "collected": 72
+      }
+    },
+    {
+      "days_ago": 8,
+      "at": "18:04",
+      "customer": "dana.aman",
+      "basket": {
+        "flakes": 1,
+        "seeds": 1,
+        "pear": 2
+      },
+      "minutes_after_placement": {
+        "paid": 2,
+        "packed": 48,
+        "collected": 102
+      }
+    },
+    {
+      "days_ago": 7,
+      "at": "11:45",
+      "customer": "arman.alim",
+      "basket": {
+        "millet": 2,
+        "cumin": 1
+      },
+      "minutes_after_placement": {
+        "paid": 8,
+        "packed": 35,
+        "collected": 133
+      }
+    },
+    {
+      "days_ago": 7,
+      "at": "16:45",
+      "customer": "zhanar.bek",
+      "basket": {
+        "paste": 2,
+        "barley": 1
+      },
+      "minutes_after_placement": {
+        "paid": 3,
+        "packed": 25,
+        "collected": 51
+      }
+    },
+    {
+      "days_ago": 6,
+      "at": "09:27",
+      "customer": "madina.yesim",
+      "basket": {
+        "coffee": 1,
+        "crackers": 2,
+        "apricots": 1
+      },
+      "minutes_after_placement": {
+        "paid": 5,
+        "packed": 53,
+        "collected": 140
+      }
+    },
+    {
+      "days_ago": 5,
+      "at": "12:36",
+      "customer": "sanzhar.abai",
+      "basket": {
+        "couscous": 2,
+        "corn": 1,
+        "vinegar": 1
+      },
+      "minutes_after_placement": {
+        "paid": 2,
+        "packed": 39,
+        "collected": 95
+      }
+    },
+    {
+      "days_ago": 4,
+      "at": "15:10",
+      "customer": "ruslan.nur",
+      "basket": {
+        "coffee": 1,
+        "oats": 2,
+        "pear": 1
+      },
+      "minutes_after_placement": {
+        "paid": 3,
+        "packed": 20,
+        "collected": 106
+      }
+    },
+    {
+      "days_ago": 4,
+      "at": "19:21",
+      "customer": "aliya.kasym",
+      "basket": {
+        "flakes": 1,
+        "crackers": 1
+      },
+      "minutes_after_placement": {
+        "paid": 6,
+        "packed": 33,
+        "collected": 79
+      }
+    },
+    {
+      "days_ago": 3,
+      "at": "10:01",
+      "customer": "inkar.rakhim",
+      "basket": {
+        "baking": 1,
+        "apricots": 2,
+        "seeds": 1
+      },
+      "minutes_after_placement": {
+        "paid": 1,
+        "packed": 45,
+        "collected": 132
+      }
+    },
+    {
+      "days_ago": 3,
+      "at": "16:55",
+      "customer": "aidyn.serik",
+      "basket": {
+        "lentils": 1,
+        "cumin": 2,
+        "chickpeas": 1,
+        "paste": 1
+      },
+      "minutes_after_placement": {
+        "paid": 6,
+        "packed": 29,
+        "collected": 88
+      }
+    },
+    {
+      "days_ago": 2,
+      "at": "11:21",
+      "customer": "gulmira.asan",
+      "basket": {
+        "millet": 2,
+        "oats": 1
+      },
+      "minutes_after_placement": {
+        "paid": 2,
+        "packed": 14,
+        "collected": 97
+      }
+    },
+    {
+      "days_ago": 2,
+      "at": "17:38",
+      "customer": "murat.bolat",
+      "basket": {
+        "corn": 3,
+        "paste": 1,
+        "chickpeas": 1
+      },
+      "minutes_after_placement": {
+        "paid": 4,
+        "packed": 34,
+        "collected": 105
+      }
+    },
+    {
+      "days_ago": 1,
+      "at": "10:14",
+      "customer": "nurlan.ospan",
+      "basket": {
+        "barley": 1,
+        "vinegar": 1,
+        "apricots": 1
+      },
+      "minutes_after_placement": {
+        "paid": 3,
+        "packed": 27,
+        "collected": 95
+      }
+    },
+    {
+      "days_ago": 1,
+      "at": "14:20",
+      "customer": "leila.turan",
+      "basket": {
+        "baking": 1,
+        "flakes": 2,
+        "pear": 1
+      },
+      "minutes_after_placement": {
+        "paid": 5,
+        "packed": 43,
+        "collected": null
+      }
+    },
+    {
+      "days_ago": 1,
+      "at": "17:02",
+      "customer": "madina.yesim",
+      "basket": {
+        "coffee": 2,
+        "apricots": 1
+      },
+      "minutes_after_placement": {
+        "paid": 3,
+        "packed": null,
+        "collected": null
+      }
+    },
+    {
+      "days_ago": 1,
+      "at": "19:41",
+      "customer": "dana.aman",
+      "basket": {
+        "crackers": 2,
+        "seeds": 2,
+        "pear": 1
+      },
+      "minutes_after_placement": {
+        "paid": null,
+        "packed": null,
+        "collected": null
+      }
+    },
+    {
+      "days_ago": 1,
+      "at": "20:19",
+      "customer": "aslan.samat",
+      "basket": {
+        "corn": 1,
+        "couscous": 1,
+        "paprika": 1
+      },
+      "minutes_after_placement": {
+        "paid": null,
+        "packed": null,
+        "collected": null
+      }
+    }
+  ]
+}

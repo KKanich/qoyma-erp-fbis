@@ -1,0 +1,3108 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Qoyma ERP\n"
+"PO-Revision-Date: 2026-12-08 11:59\n"
+"Language-Team: Russian\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: store/templates/store/users.html
+#, python-format
+msgid "%(n)s accounts"
+msgstr "Учётных записей: %(n)s"
+
+#: store/templates/store/products.html
+#, python-format
+msgid "%(n)s products found"
+msgstr "Найдено товаров: %(n)s"
+
+#: store/templates/store/search.html
+#, python-format
+msgid "%(n)s results for «%(q)s»"
+msgstr "Найдено: %(n)s по запросу «%(q)s»"
+
+#: store/views/mobile.py
+#, python-format
+msgid "%(name)s is now active."
+msgstr "%(name)s теперь активен."
+
+#: store/views/mobile.py
+#, python-format
+msgid "%(name)s is now disabled."
+msgstr "%(name)s теперь отключён."
+
+#: store/views/mobile.py
+#, python-format
+msgid "%(name)s saved as %(role)s."
+msgstr "%(name)s сохранён с ролью %(role)s."
+
+#: store/templates/store/phone_scanner.html
+msgid "13 digits"
+msgstr "13 цифр"
+
+#: store/templates/store/help.html
+msgid "<strong>+ New account</strong> — enter a login, a name, a password and choose the role."
+msgstr "<strong>+ Новая учётная запись</strong> — введите логин, имя, пароль и выберите роль."
+
+#: store/templates/store/help.html
+msgid "<strong>+ New product</strong> — add a product. Price must be greater than 0, barcode must be 13 digits."
+msgstr "<strong>+ Новый товар</strong> — добавить товар. Цена должна быть больше 0, штрихкод — 13 цифр."
+
+#: store/templates/store/help.html
+msgid "<strong>Disable / Enable</strong> — a disabled person cannot log in any more."
+msgstr "<strong>Отключить / Включить</strong> — отключённый сотрудник больше не может войти."
+
+#: store/templates/store/help.html
+msgid "<strong>Download CSV</strong> gives raw data for other programs (for Excel, use <strong>Download Excel</strong>)."
+msgstr "<strong>Скачать CSV</strong> даёт сырые данные для других программ (для Excel используйте <strong>Скачать Excel</strong>)."
+
+#: store/templates/store/help.html
+msgid "<strong>Edit / Delete</strong> — change or remove a product."
+msgstr "<strong>Изменить / Удалить</strong> — изменить или удалить товар."
+
+#: store/templates/store/help.html
+msgid "<strong>Edit</strong> — change the login, the name or the role."
+msgstr "<strong>Изменить</strong> — изменить логин, имя или роль."
+
+#: store/templates/store/help.html
+msgid "<strong>Products</strong> — list of all products; search by name or barcode, tick <strong>Low stock only</strong> to see what to order."
+msgstr "<strong>Товары</strong> — список всех товаров; ищите по названию или штрихкоду, отметьте <strong>Только мало на складе</strong>, чтобы увидеть, что заказать."
+
+#: store/templates/store/help.html
+msgid "<strong>Sales</strong> — every sold item with filters and a total row:"
+msgstr "<strong>Sales</strong> — каждый проданный товар с фильтрами и строкой итога:"
+
+#: store/templates/store/help.html
+msgid "<strong>Set password</strong> — give a person a new password when they forget theirs."
+msgstr "<strong>Задать пароль</strong> — выдать новый пароль, если сотрудник забыл свой."
+
+#: store/templates/store/help.html
+msgid "<strong>Summary</strong> — key numbers, payment methods with a chart, low stock:"
+msgstr "<strong>Summary</strong> — ключевые показатели, способы оплаты с диаграммой, товары, которых мало на складе:"
+
+#: store/templates/store/help.html
+msgid "<strong>Top products</strong> — best sellers with a chart:"
+msgstr "<strong>Top products</strong> — самые продаваемые товары с диаграммой:"
+
+#: store/views/phone_scanner.py
+msgid "A 13-digit barcode is required."
+msgstr "Нужен штрихкод из 13 цифр."
+
+#: store/views/decorators.py
+#, python-format
+msgid "Access Denied: Role '%(role)s' lacks permissions."
+msgstr "Доступ запрещён: у роли «%(role)s» нет прав."
+
+#: store/views/users.py
+#, python-format
+msgid "Account %(username)s is now active."
+msgstr "Учётная запись %(username)s включена."
+
+#: store/views/users.py
+#, python-format
+msgid "Account %(username)s is now disabled."
+msgstr "Учётная запись %(username)s отключена."
+
+#: store/views/users.py
+#, python-format
+msgid "Account %(username)s saved as %(role)s."
+msgstr "Учётная запись %(username)s сохранена с ролью «%(role)s»."
+
+#: store/templates/store/help.html
+msgid "Accounts are never deleted, because sales and deliveries keep the name of the person who made them. Disable the account instead. You cannot change your own role or disable yourself, so the store is never left without an admin."
+msgstr "Учётные записи не удаляются, потому что в продажах и поставках сохраняется имя сотрудника, который их провёл. Вместо удаления отключите учётную запись. Нельзя изменить свою роль или отключить себя, поэтому магазин никогда не останется без администратора."
+
+#: store/templates/store/users.html
+msgid "Accounts are never deleted: sales and deliveries keep the name of the person who made them. Disable an account instead."
+msgstr "Учётные записи не удаляются: в продажах и поставках сохраняется имя сотрудника. Вместо удаления отключите запись."
+
+#: store/templates/store/mobile/staff.html
+msgid "Accounts are never deleted: sales keep the cashier's name. Disable an account instead."
+msgstr "Учётные записи не удаляются: в продажах сохраняется имя кассира. Вместо этого отключите учётную запись."
+
+#: store/templates/store/products.html store/templates/store/search.html
+#: store/templates/store/users.html
+msgid "Actions"
+msgstr "Действия"
+
+#: store/templates/store/users.html
+msgid "Active"
+msgstr "Активна"
+
+#: store/templates/store/pos.html
+msgid "Add"
+msgstr "Добавить"
+
+msgid "Add a product by hand"
+msgstr "Добавить товар вручную"
+
+#: store/views/receiving.py
+msgid "Add at least one product to the delivery."
+msgstr "Добавьте в поставку хотя бы один товар."
+
+#: store/templates/admin/store/stockreceipt/change_form.html
+msgid "Add product"
+msgstr "Добавить товар"
+
+#: store/templates/store/adjust_stock.html
+msgid "Add stock"
+msgstr "Добавить остаток"
+
+#: store/templates/store/mobile/profile.html
+msgid "Add to Home Screen"
+msgstr "На экран «Домой»"
+
+#: store/templates/store/receive.html
+msgid "Add to delivery"
+msgstr "Добавить в поставку"
+
+#: store/templates/store/adjust_stock.html store/templates/store/products.html
+#: store/templates/store/search.html
+msgid "Adjust stock"
+msgstr "Скорректировать остаток"
+
+msgid "Adjustment"
+msgstr "Корректировка"
+
+#: store/views/inventory.py
+#, python-format
+msgid "Adjustment #%(id)s saved for %(name)s. %(before)s → %(after)s (%(change)s)."
+msgstr "Корректировка №%(id)s для «%(name)s» сохранена. %(before)s → %(after)s (%(change)s)."
+
+#: store/templates/store/help.html
+msgid "Admin"
+msgstr "Администратор"
+
+#: store/templates/store/pos.html store/templates/store/receive.html
+#: store/templates/store/report.html
+msgid "Admin panel"
+msgstr "Админ-панель"
+
+#: store/templates/store/help.html
+msgid "Admin: staff accounts"
+msgstr "Администратор: учётные записи сотрудников"
+
+#: store/templates/store/inventory_audit.html
+#: store/templates/store/mobile/product.html
+msgid "After"
+msgstr "После"
+
+#: store/templates/store/pos.html
+msgid "Alerts"
+msgstr "Уведомления"
+
+#: store/templates/store/mobile/stock.html
+msgid "All"
+msgstr "Все"
+
+#: store/templates/store/mobile/report.html
+msgid "All products above minimum."
+msgstr "Все товары выше минимума."
+
+#: store/templates/store/report.html
+msgid "All products are above minimum"
+msgstr "Все товары выше минимума"
+
+#: store/templates/store/receipt.html
+msgid "Almaty"
+msgstr "Алматы"
+
+#: store/templates/store/report.html
+msgid "Amount, ₸"
+msgstr "Сумма, ₸"
+
+#: store/templates/store/mobile/base.html store/templates/store/pos.html
+msgid "App"
+msgstr "Приложение"
+
+#: store/templates/store/mobile/base.html
+msgid "App sections"
+msgstr "Разделы приложения"
+
+#: store/templates/store/help.html
+msgid "Author:"
+msgstr "Автор:"
+
+#: store/templates/store/report.html
+msgid "Average receipt"
+msgstr "Средний чек"
+
+#: store/templates/store/mobile/product.html
+#: store/templates/store/mobile/staff_form.html
+#: store/templates/store/receipt.html
+msgid "Back"
+msgstr "Назад"
+
+#: store/templates/store/help.html
+msgid "Back to POS"
+msgstr "Назад к кассе"
+
+#: store/templates/store/report.html
+msgid "Back to today"
+msgstr "Вернуться к сегодня"
+
+#: store/forms.py store/templates/store/adjust_stock.html
+#: store/templates/store/mobile/product.html
+msgid "Barcode"
+msgstr "Штрихкод"
+
+#: store/templates/store/phone_scanner.html
+msgid "Barcode (manual entry)"
+msgstr "Штрихкод вручную"
+
+#: store/models.py
+msgid "Barcode must be exactly 13 digits (EAN-13)."
+msgstr "Штрихкод должен состоять ровно из 13 цифр (EAN-13)."
+
+#: store/templates/store/mobile/receive.html
+msgid "Barcode or name"
+msgstr "Штрихкод или товар"
+
+#: store/templates/store/pos.html
+msgid "Barcode or product name"
+msgstr "Штрихкод или название товара"
+
+#: store/templates/admin/store/stockreceipt/change_form.html
+msgid "Barcode:"
+msgstr "Штрихкод:"
+
+#: store/templates/store/inventory_audit.html
+msgid "Before"
+msgstr "До"
+
+#: store/templates/store/mobile/home.html
+msgid "Bereke store"
+msgstr "Магазин «Береке»"
+
+#: store/templates/store/mobile/report.html store/templates/store/report.html
+msgid "By payment method"
+msgstr "По способу оплаты"
+
+#: store/templates/store/receive.html
+msgid "Camera"
+msgstr "Камера"
+
+#: store/templates/store/adjust_stock.html
+#: store/templates/store/product_delete.html
+#: store/templates/store/product_form.html
+msgid "Cancel"
+msgstr "Отмена"
+
+#: store/templates/store/mobile/sell.html store/templates/store/pos.html
+msgid "Card"
+msgstr "Карта"
+
+#: store/templates/store/mobile/sell.html
+msgid "Cart"
+msgstr "Корзина"
+
+#: store/templates/store/mobile/sell.html store/templates/store/pos.html
+#: store/views/pos.py
+msgid "Cart is empty"
+msgstr "Корзина пуста"
+
+#: store/templates/store/mobile/sell.html store/templates/store/pos.html
+msgid "Cash"
+msgstr "Наличные"
+
+#: store/templates/store/help.html store/templates/store/receipt.html
+#: store/templates/store/report.html
+msgid "Cashier"
+msgstr "Кассир"
+
+#: store/templates/store/user_form.html
+msgid "Cashier sells at the POS. Manager also keeps the catalog, receives deliveries and reads reports. Admin additionally manages these accounts."
+msgstr "Кассир продаёт на кассе. Менеджер также ведёт каталог, принимает поставки и смотрит отчёты. Администратор, кроме того, управляет учётными записями."
+
+#: store/templates/store/help.html
+msgid "Cashier: sell products"
+msgstr "Кассир: продажа товаров"
+
+#: store/models.py store/templates/store/search.html
+msgid "Categories"
+msgstr "Категории"
+
+#: store/forms.py store/models.py store/templates/store/mobile/product.html
+msgid "Category"
+msgstr "Категория"
+
+#: store/templates/store/inventory_audit.html
+#: store/templates/store/mobile/product.html
+msgid "Change"
+msgstr "Изменение"
+
+#: store/templates/store/help.html
+msgid "Check the barcode or tell the manager"
+msgstr "Проверьте штрихкод или сообщите менеджеру"
+
+#: store/views/receiving.py
+msgid "Check the supplier and the date."
+msgstr "Проверьте поставщика и дату."
+
+#: store/templates/store/pos.html
+msgid "Checkout"
+msgstr "Оформление продажи"
+
+#: store/views/mobile.py
+msgid "Choose a reason."
+msgstr "Выберите причину."
+
+#: store/views/mobile.py
+msgid "Choose a supplier and a valid date."
+msgstr "Выберите поставщика и корректную дату."
+
+#: store/templates/store/help.html
+msgid "Choose the payment method: <strong>Cash</strong>, <strong>Kaspi QR</strong> or <strong>Card</strong>."
+msgstr "Выберите способ оплаты: <strong>Наличные</strong>, <strong>Kaspi QR</strong> или <strong>Карта</strong>."
+
+#: store/templates/store/help.html
+msgid "Choose the supplier and scan the product barcode."
+msgstr "Выберите поставщика и отсканируйте штрихкод товара."
+
+#: store/templates/store/report.html
+msgid "Click a receipt to open it, print it or take a photo."
+msgstr "Нажмите на чек, чтобы открыть, распечатать или сфотографировать его."
+
+#: store/templates/store/receive.html
+msgid "Click to add to the delivery"
+msgstr "Нажмите, чтобы добавить в поставку"
+
+#: store/templates/store/mobile/sell.html store/templates/store/pos.html
+msgid "Complete sale"
+msgstr "Завершить продажу"
+
+#: store/templates/admin/store/stockreceipt/change_form.html
+msgid "Connect phone"
+msgstr "Подключить телефон"
+
+#: store/forms.py
+msgid "Counted stock"
+msgstr "Подсчитанный остаток"
+
+#: store/templates/store/help.html store/templates/store/mobile/report.html
+#: store/templates/store/pos.html
+msgid "Daily report"
+msgstr "Дневной отчёт"
+
+#: store/templates/store/admin_index.html store/templates/store/report.html
+msgid "Daily sales report"
+msgstr "Дневной отчёт по продажам"
+
+#: store/templates/store/adjust_stock.html store/views/inventory.py
+msgid "Damaged stock"
+msgstr "Повреждённый товар"
+
+#: store/templates/store/search.html
+msgid "Date"
+msgstr "Дата"
+
+#: store/templates/store/mobile/report.html store/templates/store/report.html
+msgid "Day"
+msgstr "День"
+
+#: store/templates/store/products.html
+msgid "Delete"
+msgstr "Удалить"
+
+#: store/templates/store/product_delete.html
+#, python-format
+msgid "Delete %(name)s?"
+msgstr "Удалить %(name)s?"
+
+#: store/templates/store/product_delete.html
+msgid "Delete product"
+msgstr "Удалить товар"
+
+#: store/templates/store/product_delete.html
+msgid "Deletion requires zero stock and an empty sales, receipt and adjustment history. Deleting a product permanently removes its catalog record."
+msgstr "Удалить можно только товар с нулевым остатком и без истории продаж, приёмок и корректировок. Удаление навсегда стирает запись из каталога."
+
+#: store/services/receiving.py
+msgid "Delivery has no items."
+msgstr "В поставке нет товаров."
+
+#: store/templates/store/mobile/staff.html store/templates/store/users.html
+msgid "Disable"
+msgstr "Отключить"
+
+#: store/templates/store/users.html
+msgid "Disabled"
+msgstr "Отключено"
+
+#: store/templates/admin/store/stockreceipt/change_form.html
+#: store/templates/store/pos.html store/templates/store/receive.html
+msgid "Disconnect phone"
+msgstr "Отключить телефон"
+
+#: store/templates/store/admin_index.html store/templates/store/report.html
+msgid "Download CSV"
+msgstr "Скачать CSV"
+
+#: store/templates/store/admin_index.html store/templates/store/help.html
+#: store/templates/store/inventory_audit.html
+msgid "Download Excel"
+msgstr "Скачать Excel"
+
+#: store/templates/store/products.html store/templates/store/search.html
+#: store/templates/store/users.html
+msgid "Edit"
+msgstr "Изменить"
+
+#: store/templates/store/product_form.html store/templates/store/user_form.html
+#, python-format
+msgid "Edit %(name)s"
+msgstr "Изменить %(name)s"
+
+#: store/templates/store/mobile/staff.html store/templates/store/users.html
+msgid "Enable"
+msgstr "Включить"
+
+#: store/services/adjustments.py
+msgid "Enter a quantity greater than zero."
+msgstr "Введите количество больше нуля."
+
+#: store/views/mobile.py
+msgid "Enter a valid quantity."
+msgstr "Введите корректное количество."
+
+#: store/templates/store/phone_scanner.html
+msgid "Enter code manually"
+msgstr "Ввести код вручную"
+
+#: store/templates/store/adjust_stock.html
+msgid "Enter how many extra units you found. For a supplier delivery, use"
+msgstr "Введите, сколько лишних единиц вы нашли. Для поставки от поставщика используйте"
+
+#: store/templates/store/adjust_stock.html
+msgid "Enter how many units you took out of stock, for example after damage or expiry."
+msgstr "Введите, сколько единиц вы списали, например из-за повреждения или истечения срока."
+
+#: store/templates/store/help.html
+msgid "Enter the quantity and press <strong>Add</strong> (or Enter)."
+msgstr "Введите количество и нажмите <strong>Добавить</strong> (или Enter)."
+
+#: store/templates/store/help.html
+msgid "Enter the quantity, purchase price and expiry date of the batch."
+msgstr "Введите количество, закупочную цену и срок годности партии."
+
+#: store/templates/store/adjust_stock.html
+msgid "Enter the total quantity you counted on the shelf and in storage."
+msgstr "Введите общее количество, насчитанное на полке и на складе."
+
+#: store/templates/store/help.html
+msgid "Error"
+msgstr "Ошибка"
+
+#: store/templates/store/receive.html
+#, python-format
+msgid "Error: %(error)s — nothing was saved."
+msgstr "Ошибка: %(error)s — ничего не сохранено."
+
+#: store/templates/store/help.html
+msgid "Everything, including the Admin panel"
+msgstr "Всё, включая админ-панель"
+
+#: store/templates/store/help.html
+msgid "Excel Sales"
+msgstr "Excel: лист Sales"
+
+#: store/templates/store/help.html
+msgid "Excel Summary"
+msgstr "Excel: лист Summary"
+
+#: store/templates/store/help.html
+msgid "Excel Top products"
+msgstr "Excel: лист Top products"
+
+#: store/templates/store/mobile/home.html
+msgid "Expire within 7 days"
+msgstr "Истекает в течение 7 дней"
+
+#: store/templates/store/adjust_stock.html store/views/inventory.py
+msgid "Expired stock"
+msgstr "Просроченный товар"
+
+#: store/templates/store/mobile/stock.html
+msgid "Expiring ≤ 7 days"
+msgstr "Истекает ≤ 7 дней"
+
+#: store/templates/store/pos.html store/templates/store/products.html
+#: store/templates/store/receive.html
+msgid "Expiry"
+msgstr "Срок годности"
+
+#: store/forms.py store/templates/store/mobile/product.html
+#: store/templates/store/mobile/receive.html
+msgid "Expiry date"
+msgstr "Срок годности"
+
+#: store/services/receiving.py
+#, python-format
+msgid "Expiry date is required (barcode %(barcode)s)."
+msgstr "Укажите срок годности (штрихкод %(barcode)s)."
+
+#: store/templates/store/receive.html
+msgid "Expiry date of this batch"
+msgstr "Срок годности этой партии"
+
+#: store/templates/store/mobile/stock.html
+msgid "Filter"
+msgstr "Применить"
+
+#: store/templates/store/mobile/stock.html
+msgid "Find by scanning"
+msgstr "Найти сканированием"
+
+#: store/templates/store/receive.html
+msgid "Find in stock"
+msgstr "Найти на складе"
+
+#: store/templates/store/help.html
+msgid "For the staff of Bereke Grocery Store."
+msgstr "Для сотрудников магазина «Береке»."
+
+#: store/templates/store/help.html store/templates/store/pos.html
+#: store/templates/store/report.html
+msgid "Help"
+msgstr "Справка"
+
+#: store/templates/store/mobile/base.html
+#: store/templates/store/mobile/home.html
+msgid "Home"
+msgstr "Главная"
+
+#: store/templates/store/phone_scanner.html
+msgid "How it works"
+msgstr "Как это работает"
+
+#: store/templates/store/help.html
+msgid "If something is wrong, the system shows a red message and <strong>nothing is saved</strong>:"
+msgstr "Если что-то не так, система покажет красное сообщение и <strong>ничего не сохранит</strong>:"
+
+#: store/templates/store/pos.html store/templates/store/receive.html
+#: store/templates/store/report.html
+msgid "In stock"
+msgstr "Остаток"
+
+#: store/templates/store/mobile/product.html
+#, python-format
+msgid "In stock · min %(min)s"
+msgstr "Остаток · мин. %(min)s"
+
+#: store/templates/store/mobile/profile.html
+msgid "Install Qoyma"
+msgstr "Установить Qoyma"
+
+#: store/templates/store/mobile/profile.html
+msgid "Install app"
+msgstr "Установить приложение"
+
+#: store/templates/store/mobile/profile.html
+msgid "Install on this phone"
+msgstr "Установить на этот телефон"
+
+#: store/templates/store/help.html
+msgid "Insufficient stock"
+msgstr "Недостаточно товара"
+
+#: store/views/pos.py
+#, python-format
+msgid "Insufficient stock for %(name)s. Available: %(qty)s"
+msgstr "Недостаточно товара «%(name)s». Остаток: %(qty)s"
+
+#: store/views/pos.py
+msgid "Invalid JSON"
+msgstr "Неверный JSON"
+
+#: store/views/phone_scanner.py
+msgid "Invalid confirmation."
+msgstr "Некорректное подтверждение."
+
+#: store/services/receiving.py
+#, python-format
+msgid "Invalid number for barcode %(barcode)s."
+msgstr "Неверное число для штрихкода %(barcode)s."
+
+#: store/views/pos.py
+#, python-format
+msgid "Invalid quantity for barcode %(barcode)s"
+msgstr "Неверное количество для штрихкода %(barcode)s"
+
+#: store/views/receiving.py
+#, python-format
+msgid "Invalid request: %(error)s"
+msgstr "Неверный запрос: %(error)s"
+
+#: store/views/pos.py
+msgid "Invalid request: a JSON object is expected"
+msgstr "Неверный запрос: ожидается JSON-объект"
+
+#: store/views/pos.py
+msgid "Invalid request: items must be a list of objects"
+msgstr "Неверный запрос: items должен быть списком объектов"
+
+#: store/views/pos.py
+msgid "Invalid request: unknown payment method"
+msgstr "Неверный запрос: неизвестный способ оплаты"
+
+#: store/views/phone_scanner.py
+msgid "Invalid scan ID."
+msgstr "Некорректный идентификатор скана."
+
+#: store/templates/store/inventory_audit.html
+#: store/templates/store/products.html
+msgid "Inventory audit"
+msgstr "Журнал движения товара"
+
+#: store/templates/store/receipt.html
+msgid "Items"
+msgstr "Товары"
+
+msgid "Kaspi QR"
+msgstr "Kaspi QR"
+
+msgid "Kaspi_QR"
+msgstr "Kaspi QR"
+
+#: store/templates/store/mobile/profile.html
+msgid "Language"
+msgstr "Язык"
+
+#: store/templates/store/users.html
+msgid "Last login"
+msgstr "Последний вход"
+
+#: store/templates/store/help.html store/templates/store/login.html
+msgid "Log in"
+msgstr "Войти"
+
+#: store/templates/store/help.html store/templates/store/mobile/base.html
+#: store/templates/store/mobile/profile.html
+msgid "Log out"
+msgstr "Выйти"
+
+#: store/templates/store/help.html store/templates/store/login.html
+msgid "Login"
+msgstr "Вход"
+
+#: store/templates/store/users.html
+msgid "Login / name"
+msgstr "Логин / имя"
+
+#: store/templates/store/mobile/home.html
+#: store/templates/store/mobile/report.html
+#: store/templates/store/mobile/stock.html
+msgid "Low stock"
+msgstr "Мало на складе"
+
+#: store/templates/store/products.html
+msgid "Low stock only"
+msgstr "Только мало на складе"
+
+#: store/templates/store/products.html
+msgid "Manage product details, suppliers and reorder levels."
+msgstr "Управляйте данными товаров, поставщиками и минимальными остатками."
+
+#: store/templates/store/help.html
+msgid "Manager"
+msgstr "Менеджер"
+
+#: store/templates/store/help.html
+msgid "Manager: daily sales report"
+msgstr "Менеджер: дневной отчёт по продажам"
+
+#: store/templates/store/help.html
+msgid "Manager: products"
+msgstr "Менеджер: товары"
+
+#: store/templates/store/help.html
+msgid "Manager: receive goods from a supplier"
+msgstr "Менеджер: приёмка товара от поставщика"
+
+#: store/templates/store/help.html
+msgid "Message"
+msgstr "Сообщение"
+
+#: store/templates/store/report.html
+msgid "Method"
+msgstr "Способ"
+
+#: store/forms.py
+msgid "Min quantity"
+msgstr "Минимальный остаток"
+
+#: store/templates/store/report.html
+msgid "Minimum"
+msgstr "Минимум"
+
+#: store/templates/store/mobile/base.html
+#: store/templates/store/mobile/sales.html
+msgid "My sales"
+msgstr "Мои продажи"
+
+#: store/templates/store/mobile/sales.html
+msgid "My sales today"
+msgstr "Мои продажи за сегодня"
+
+#: store/templates/store/mobile/sales.html
+msgid "My total today"
+msgstr "Моя сумма за сегодня"
+
+#: store/forms.py store/templates/store/search.html
+msgid "Name"
+msgstr "Название"
+
+#: store/forms.py store/models.py
+msgid "Name (Kazakh)"
+msgstr "Название (на казахском)"
+
+#: store/forms.py store/models.py
+msgid "Name (Russian)"
+msgstr "Название (на русском)"
+
+#: store/templates/store/products.html
+msgid "Name, barcode, category or supplier"
+msgstr "Название, штрихкод, категория или поставщик"
+
+#: store/templates/store/mobile/staff.html
+msgid "New"
+msgstr "Новый"
+
+#: store/templates/store/mobile/staff_form.html
+#: store/templates/store/user_form.html store/templates/store/users.html
+msgid "New account"
+msgstr "Новая учётная запись"
+
+#: store/templates/store/receive.html
+msgid "New delivery from supplier"
+msgstr "Новая поставка от поставщика"
+
+#: store/views/users.py
+#, python-format
+msgid "New password set for %(username)s."
+msgstr "Новый пароль для %(username)s установлен."
+
+#: store/templates/store/product_form.html store/templates/store/products.html
+msgid "New product"
+msgstr "Новый товар"
+
+#: store/templates/store/product_form.html
+msgid "New products start with zero stock. Use Receive stock to record deliveries. Categories and suppliers are maintained in the admin panel."
+msgstr "Новые товары создаются с нулевым остатком. Поставки оформляйте через «Приёмка товара». Категории и поставщики ведутся в админ-панели."
+
+#: store/templates/store/pos.html
+msgid "New sale"
+msgstr "Новая продажа"
+
+#: store/templates/store/inventory_audit.html
+#: store/templates/store/products.html store/templates/store/users.html
+msgid "Next"
+msgstr "Далее"
+
+#: store/views/phone_scanner.py
+msgid "No access to the POS."
+msgstr "Нет доступа к кассе."
+
+#: store/templates/store/users.html
+msgid "No accounts match. Try another search."
+msgstr "Учётные записи не найдены. Измените запрос."
+
+#: store/views/phone_scanner.py
+msgid "No connection to the computer. Open the POS or receiving tab and send again."
+msgstr "Нет связи с компьютером. Откройте вкладку кассы или прихода и повторите отправку."
+
+#: store/templates/store/mobile/offline.html
+msgid "No connection to the store server"
+msgstr "Нет связи с сервером магазина"
+
+#: store/templates/store/inventory_audit.html
+msgid "No inventory movements recorded yet."
+msgstr "Движений товара пока нет."
+
+#: store/templates/store/mobile/product.html
+msgid "No movements yet."
+msgstr "Движений пока нет."
+
+#: store/templates/store/products.html
+msgid "No products match. Try another search or create a product."
+msgstr "Товары не найдены. Измените запрос или создайте товар."
+
+#: store/templates/store/pos.html
+msgid "No products. Run:"
+msgstr "Нет товаров. Выполните:"
+
+#: store/templates/store/report.html
+msgid "No sales on this day"
+msgstr "В этот день продаж нет"
+
+#: store/templates/store/mobile/report.html
+msgid "No sales on this day."
+msgstr "В этот день продаж нет."
+
+#: store/templates/store/mobile/sales.html
+msgid "No sales yet today."
+msgstr "Сегодня продаж пока нет."
+
+#: store/templates/store/mobile/staff.html
+msgid "Nobody found."
+msgstr "Никого не найдено."
+
+#: store/templates/store/mobile/stock.html store/templates/store/search.html
+msgid "Nothing found."
+msgstr "Ничего не найдено."
+
+#: store/services/adjustments.py
+#, python-format
+msgid "Only %(qty)s are on hand. Enter that quantity or less."
+msgstr "В наличии только %(qty)s. Введите это количество или меньше."
+
+#: store/templates/store/adjust_stock.html
+msgid "Open a fresh count"
+msgstr "Начать пересчёт заново"
+
+#: store/templates/store/pos.html store/templates/store/report.html
+msgid "Open receipt"
+msgstr "Открыть чек"
+
+#: store/templates/store/mobile/profile.html
+msgid "Open the full desktop version"
+msgstr "Открыть полную версию для компьютера"
+
+#: store/templates/admin/store/stockreceipt/change_form.html
+msgid "Open the link on the phone and log in as the same user. The connection lasts 30 minutes. Keep this Mac tab open."
+msgstr "Откройте ссылку на телефоне и войдите под тем же пользователем. Связь действует 30 минут. Держите эту вкладку Mac открытой."
+
+#: store/templates/admin/store/stockreceipt/change_form.html
+#: store/templates/store/pos.html store/templates/store/receive.html
+msgid "Open the phone scanner"
+msgstr "Открыть сканер на телефоне"
+
+#: store/templates/store/help.html
+msgid "Open the system and enter your username and password."
+msgstr "Откройте систему и введите логин и пароль."
+
+#: store/templates/store/pos.html
+msgid "Orange = stock at or below minimum level."
+msgstr "Оранжевый = остаток на минимальном уровне или ниже."
+
+#: store/templates/store/phone_scanner.html
+msgid "POS scanner"
+msgstr "Сканер кассы"
+
+#: store/views/pos.py store/views/receiving.py
+msgid "POST method required"
+msgstr "Требуется метод POST"
+
+#: store/templates/store/inventory_audit.html
+#: store/templates/store/products.html store/templates/store/users.html
+#, python-format
+msgid "Page %(num)s of %(total)s"
+msgstr "Страница %(num)s из %(total)s"
+
+#: store/templates/store/login.html
+msgid "Password"
+msgstr "Пароль"
+
+#: store/templates/store/mobile/sell.html store/templates/store/receipt.html
+#: store/templates/store/report.html
+msgid "Payment"
+msgstr "Оплата"
+
+#: store/templates/store/search.html
+msgid "Phone"
+msgstr "Телефон"
+
+#: store/templates/store/pos.html store/templates/store/receive.html
+msgid "Phone disconnected."
+msgstr "Телефон отключён."
+
+#: store/templates/store/phone_scanner.html
+msgid "Phone scanner"
+msgstr "Сканер телефона"
+
+#: store/templates/store/adjust_stock.html
+msgid "Physical count"
+msgstr "Пересчёт"
+
+#: store/views/phone_scanner.py
+msgid "Please log in."
+msgstr "Войдите в систему."
+
+#: store/templates/store/phone_scanner.html
+msgid "Point the back camera at the product barcode."
+msgstr "Наведите заднюю камеру на штрихкод товара."
+
+#: store/templates/store/adjust_stock.html
+msgid "Post adjustment"
+msgstr "Провести корректировку"
+
+#: store/templates/store/help.html
+msgid "Press <strong>Complete sale</strong>. Stock decreases automatically."
+msgstr "Нажмите <strong>Завершить продажу</strong>. Остаток уменьшится автоматически."
+
+#: store/templates/store/help.html
+msgid "Press <strong>Daily report</strong>. You see for today:"
+msgstr "Нажмите <strong>Дневной отчёт</strong>. Вы увидите за сегодня:"
+
+#: store/templates/store/help.html
+#, python-format
+msgid "Press <strong>Download Excel</strong> to get a ready report file %(file)s with three sheets."
+msgstr "Нажмите <strong>Скачать Excel</strong>, чтобы получить готовый файл отчёта %(file)s с тремя листами."
+
+#: store/templates/store/help.html
+msgid "Press <strong>Log out</strong> at the top right when you finish your shift."
+msgstr "Закончив смену, нажмите <strong>Выйти</strong> в правом верхнем углу."
+
+#: store/templates/store/help.html
+msgid "Press <strong>Receive goods</strong>. Stock increases and the product row turns green."
+msgstr "Нажмите <strong>Принять товар</strong>. Остаток увеличится, а строка товара станет зелёной."
+
+#: store/templates/store/help.html
+msgid "Press <strong>Receive stock</strong> at the top."
+msgstr "Нажмите <strong>Приёмка товара</strong> вверху."
+
+#: store/templates/store/help.html
+msgid "Press <strong>Staff</strong> at the top. You see everyone who works in the store."
+msgstr "Нажмите <strong>Сотрудники</strong> вверху. Вы увидите всех, кто работает в магазине."
+
+#: store/templates/store/inventory_audit.html
+#: store/templates/store/products.html store/templates/store/users.html
+msgid "Previous"
+msgstr "Назад"
+
+#: store/templates/store/mobile/product.html store/templates/store/pos.html
+msgid "Price"
+msgstr "Цена"
+
+#: store/templates/store/products.html store/templates/store/search.html
+msgid "Price (₸)"
+msgstr "Цена (₸)"
+
+#: store/templates/store/pos.html store/templates/store/receipt.html
+msgid "Print"
+msgstr "Печать"
+
+#: store/models.py store/templates/store/mobile/receive.html
+#: store/templates/store/pos.html
+msgid "Product"
+msgstr "Товар"
+
+#: store/services/receiving.py
+#, python-format
+msgid "Product %(barcode)s is already expired (%(expiry)s)."
+msgstr "Срок годности товара %(barcode)s уже истёк (%(expiry)s)."
+
+#: store/views/catalog.py
+#, python-format
+msgid "Product %(name)s saved."
+msgstr "Товар «%(name)s» сохранён."
+
+#: store/templates/store/inventory_audit.html
+#: store/templates/store/products.html store/templates/store/search.html
+msgid "Product / barcode"
+msgstr "Товар / штрихкод"
+
+#: store/templates/store/receive.html
+msgid "Product barcode (13 digits) or name"
+msgstr "Штрихкод товара (13 цифр) или название"
+
+#: store/templates/store/catalog_base.html
+msgid "Product catalog"
+msgstr "Каталог товаров"
+
+#: store/views/catalog.py
+msgid "Product deleted."
+msgstr "Товар удалён."
+
+#: store/templates/store/mobile/sell.html
+msgid "Product name or barcode"
+msgstr "Название товара или штрихкод"
+
+#: store/templates/store/help.html store/views/mobile.py
+msgid "Product not found"
+msgstr "Товар не найден"
+
+#: store/views/phone_scanner.py
+msgid "Product not found in the catalog."
+msgstr "Товар не найден в каталоге."
+
+#: store/views/pos.py
+#, python-format
+msgid "Product with barcode %(barcode)s not found"
+msgstr "Товар со штрихкодом %(barcode)s не найден"
+
+#: store/services/receiving.py
+#, python-format
+msgid "Product with barcode %(barcode)s not found."
+msgstr "Товар со штрихкодом %(barcode)s не найден."
+
+#: store/templates/store/search.html
+msgid "Product, barcode, category, supplier, sale #, cashier"
+msgstr "Товар, штрихкод, категория, поставщик, № продажи, кассир"
+
+#: store/models.py store/templates/store/catalog_base.html
+#: store/templates/store/help.html
+msgid "Products"
+msgstr "Товары"
+
+msgid "Products are added to the linked form on the Mac."
+msgstr "Товары добавляются в связанную форму на Mac."
+
+#: store/templates/store/phone_scanner.html
+msgid "Products are added to the linked form on the computer."
+msgstr "Товары добавляются в связанную форму на компьютере."
+
+#: store/templates/store/receive.html
+msgid "Products in this delivery"
+msgstr "Товары в этой поставке"
+
+#: store/views/catalog.py
+msgid "Products with stock cannot be deleted."
+msgstr "Товары с остатком нельзя удалить."
+
+#: store/templates/store/mobile/base.html
+#: store/templates/store/mobile/home.html
+#: store/templates/store/mobile/profile.html
+msgid "Profile"
+msgstr "Профиль"
+
+#: store/templates/store/receive.html
+msgid "Purchase price"
+msgstr "Закупочная цена"
+
+#: store/services/receiving.py
+#, python-format
+msgid "Purchase price must be greater than 0 (barcode %(barcode)s)."
+msgstr "Закупочная цена должна быть больше 0 (штрихкод %(barcode)s)."
+
+#: store/templates/store/receive.html
+msgid "Purchase price per unit (₸)"
+msgstr "Закупочная цена за единицу (₸)"
+
+#: store/templates/store/mobile/receive.html store/templates/store/receive.html
+msgid "Purchase price, ₸"
+msgstr "Закупочная цена, ₸"
+
+#: store/templates/admin/store/stockreceipt/change_form.html
+msgid "QR code for connecting the phone"
+msgstr "QR-код подключения телефона"
+
+#: store/templates/store/pos.html store/templates/store/receive.html
+msgid "QR code to connect the phone"
+msgstr "QR-код для подключения телефона"
+
+#: store/admin.py
+msgid "Qoyma ERP — Bereke Grocery Store"
+msgstr "Qoyma ERP — Магазин «Береке»"
+
+#: store/templates/store/mobile/offline.html
+msgid "Qoyma keeps stock live, so it needs the store's Wi-Fi. Check the connection and try again."
+msgstr "Qoyma ведёт остатки в реальном времени, поэтому нужен Wi-Fi магазина. Проверьте подключение и попробуйте снова."
+
+#: store/admin.py
+msgid "Qoyma role"
+msgstr "Роль в Qoyma"
+
+#: store/templates/store/pos.html store/templates/store/report.html
+msgid "Qty"
+msgstr "Кол-во"
+
+#: store/templates/store/mobile/receive.html store/templates/store/receive.html
+msgid "Quantity"
+msgstr "Количество"
+
+#: store/templates/store/mobile/receive.html
+msgid "Quantity and price must be above 0. Expired goods and unknown barcodes are rejected — nothing is saved."
+msgstr "Количество и цена должны быть больше 0. Просроченный товар и неизвестные штрихкоды отклоняются — ничего не сохраняется."
+
+#: store/views/pos.py
+#, python-format
+msgid "Quantity must be greater than 0 (barcode %(barcode)s)"
+msgstr "Количество должно быть больше 0 (штрихкод %(barcode)s)"
+
+#: store/services/receiving.py
+#, python-format
+msgid "Quantity must be greater than 0 (barcode %(barcode)s)."
+msgstr "Количество должно быть больше 0 (штрихкод %(barcode)s)."
+
+#: store/templates/store/receive.html
+msgid "Quantity received"
+msgstr "Принятое количество"
+
+#: store/forms.py
+msgid "Quantity to add"
+msgstr "Сколько добавить"
+
+#: store/forms.py store/templates/store/mobile/product.html
+msgid "Quantity to remove"
+msgstr "Количество для списания"
+
+#: store/templates/store/mobile/product.html
+msgid "Reason"
+msgstr "Причина"
+
+#: store/forms.py
+msgid "Reason for the difference"
+msgstr "Причина расхождения"
+
+#: store/templates/store/pos.html store/templates/store/receipt.html
+#: store/templates/store/report.html
+msgid "Receipt"
+msgstr "Приёмка"
+
+#: store/templates/store/receipt.html
+#, python-format
+msgid "Receipt #%(id)s"
+msgstr "Чек №%(id)s"
+
+#: store/templates/store/mobile/sales.html store/templates/store/report.html
+msgid "Receipts"
+msgstr "Чеки"
+
+#: store/templates/store/mobile/home.html
+#: store/templates/store/mobile/report.html
+#, python-format
+msgid "Receipts · avg %(avg)s ₸"
+msgstr "Чеков · средний %(avg)s ₸"
+
+#: store/templates/store/mobile/base.html
+#: store/templates/store/mobile/home.html
+#: store/templates/store/mobile/receive.html
+msgid "Receive"
+msgstr "Приёмка"
+
+#: store/templates/admin/store/stockreceipt/change_form.html
+msgid "Receive by barcode"
+msgstr "Приёмка по штрихкоду"
+
+#: store/templates/store/mobile/receive.html
+msgid "Receive delivery"
+msgstr "Приёмка поставки"
+
+#: store/templates/store/help.html store/templates/store/mobile/receive.html
+#: store/templates/store/receive.html
+msgid "Receive goods"
+msgstr "Принять товар"
+
+#: store/templates/store/adjust_stock.html
+#: store/templates/store/catalog_base.html store/templates/store/help.html
+msgid "Receive stock"
+msgstr "Приёмка товара"
+
+#: store/views/receiving.py
+#, python-format
+msgid "Received %(count)s products in one delivery. Stock: %(lines)s"
+msgstr "Принято товаров в одной поставке: %(count)s. Остаток: %(lines)s"
+
+#: store/views/mobile.py
+#, python-format
+msgid "Received %(qty)s × %(name)s. Stock %(before)s → %(after)s."
+msgstr "Принято %(qty)s × %(name)s. Остаток %(before)s → %(after)s."
+
+#: store/views/receiving.py
+#, python-format
+msgid "Received %(qty)s × %(name)s. Stock: %(before)s → %(after)s"
+msgstr "Принято %(qty)s × %(name)s. Остаток: %(before)s → %(after)s"
+
+#: store/templates/store/phone_scanner.html
+msgid "Receiving scanner"
+msgstr "Сканер прихода"
+
+#: store/templates/store/mobile/product.html
+msgid "Recent stock movements"
+msgstr "Последние движения товара"
+
+#: store/templates/store/inventory_audit.html
+msgid "Recorded"
+msgstr "Записано"
+
+#: store/templates/store/adjust_stock.html
+msgid "Recorded stock when opened"
+msgstr "Остаток на момент открытия"
+
+#: store/templates/store/receive.html
+msgid "Remove"
+msgstr "Убрать"
+
+#: store/templates/store/adjust_stock.html
+msgid "Remove stock"
+msgstr "Списать товар"
+
+#: store/templates/store/help.html
+msgid "Repeat for every product. To remove a line, press <strong>✕</strong>."
+msgstr "Повторите для каждого товара. Чтобы удалить строку, нажмите <strong>✕</strong>."
+
+#: store/templates/store/mobile/base.html
+#: store/templates/store/mobile/home.html
+#: store/templates/store/mobile/report.html
+msgid "Report"
+msgstr "Отчёт"
+
+#: store/templates/store/admin_index.html
+msgid "Reports"
+msgstr "Отчёты"
+
+#: store/templates/store/products.html store/templates/store/users.html
+msgid "Reset"
+msgstr "Сбросить"
+
+#: store/forms.py store/templates/store/help.html
+#: store/templates/store/mobile/profile.html
+msgid "Role"
+msgstr "Роль"
+
+#: store/services/receiving.py
+#, python-format
+msgid "Role '%(role)s' cannot receive stock."
+msgstr "Роль «%(role)s» не может принимать товар."
+
+#: store/models.py store/templates/store/search.html
+msgid "Sale"
+msgstr "Продажа"
+
+#: store/templates/store/mobile/sales.html
+#, python-format
+msgid "Sale #%(id)s"
+msgstr "Продажа №%(id)s"
+
+#: store/models.py
+msgid "Sale item"
+msgstr "Строка продажи"
+
+#: store/models.py
+msgid "Sale items"
+msgstr "Строки продажи"
+
+#: store/forms.py
+msgid "Sale price"
+msgstr "Цена продажи"
+
+#: store/models.py store/templates/store/search.html
+msgid "Sales"
+msgstr "Продажи"
+
+#: store/templates/store/report.html
+#, python-format
+msgid "Sales on %(day)s"
+msgstr "Продажи за %(day)s"
+
+#: store/templates/store/mobile/home.html
+msgid "Sales today"
+msgstr "Продажи за сегодня"
+
+#: store/templates/store/inventory_audit.html
+msgid "Sales, receipts and stock counts recorded since inventory logging began. Times are local."
+msgstr "Продажи, приёмки и пересчёты с начала ведения журнала. Время местное."
+
+#: store/views/mobile.py
+msgid "Sales, stock and staff for the Bereke grocery store"
+msgstr "Продажи, остатки и сотрудники продуктового магазина Bereke"
+
+#: store/templates/store/mobile/staff_form.html
+msgid "Save"
+msgstr "Сохранить"
+
+#: store/templates/store/user_form.html
+msgid "Save account"
+msgstr "Сохранить запись"
+
+#: store/templates/store/product_form.html
+msgid "Save product"
+msgstr "Сохранить товар"
+
+#: store/templates/store/mobile/sell.html
+msgid "Scan"
+msgstr "Сканировать"
+
+#: store/templates/store/mobile/sell.html
+msgid "Scan a barcode or start typing a product name."
+msgstr "Отсканируйте штрихкод или начните вводить название товара."
+
+#: store/templates/admin/store/stockreceipt/change_form.html
+msgid "Scan and press Enter"
+msgstr "Сканируйте и нажмите Enter"
+
+#: store/templates/store/mobile/receive.html
+msgid "Scan barcode"
+msgstr "Сканировать штрихкод"
+
+#: store/templates/store/pos.html
+msgid "Scan barcode or type product name"
+msgstr "Сканируйте штрихкод или введите название товара"
+
+#: store/templates/store/receive.html
+msgid "Scan barcodes or add products below — each product appears here."
+msgstr "Сканируйте штрихкоды или добавьте товары ниже — каждый товар появится здесь."
+
+#: store/templates/store/receive.html
+msgid "Scan the QR code with your phone camera and log in as the same user. Scanned products go straight into this delivery."
+msgstr "Отсканируйте QR-код камерой телефона и войдите под тем же пользователем. Отсканированные товары сразу попадут в эту поставку."
+
+#: store/templates/store/pos.html
+msgid "Scan the QR code with your phone camera and log in as the same user. Scanned products go straight to the cart."
+msgstr "Отсканируйте QR-код камерой телефона и войдите под тем же пользователем. Отсканированные товары сразу попадут в корзину."
+
+#: store/templates/store/help.html
+msgid "Scan the barcode or type it (13 digits) in the barcode field."
+msgstr "Отсканируйте штрихкод или введите его (13 цифр) в поле штрихкода."
+
+#: store/templates/store/receive.html
+msgid "Scan this QR with the phone"
+msgstr "Отсканируйте этот QR телефоном"
+
+#: store/templates/store/mobile/sell.html
+msgid "Scan with camera"
+msgstr "Сканировать камерой"
+
+#: store/templates/store/pos.html store/templates/store/receive.html
+msgid "Scan with phone"
+msgstr "Сканировать телефоном"
+
+#: store/templates/admin/store/stockreceipt/change_form.html
+msgid "Scan with the phone camera: products will appear in this form on the Mac."
+msgstr "Сканируйте камерой телефона — товары появятся в этой форме на Mac."
+
+msgid "Scan with this device's camera"
+msgstr "Сканировать камерой этого устройства"
+
+#: store/templates/store/receive.html
+msgid "Scan, type a barcode or a product name"
+msgstr "Сканируйте, введите штрихкод или название товара"
+
+#: store/templates/store/phone_scanner.html
+msgid "Scanned products go straight into the cart at the POS."
+msgstr "Отсканированные товары сразу попадают в корзину на кассе."
+
+#: store/templates/admin/store/stockreceipt/change_form.html
+msgid "Scanning again adds 1 to the quantity. Enter the purchase price in the product row. Stock changes only after Save."
+msgstr "Повторное сканирование добавляет 1 к количеству. Укажите закупочную цену в строке товара. Остаток изменится только после сохранения."
+
+#: store/templates/store/mobile/staff.html
+#: store/templates/store/mobile/stock.html store/templates/store/pos.html
+msgid "Search"
+msgstr "Поиск"
+
+#: store/templates/store/catalog_base.html store/templates/store/search.html
+msgid "Search everything"
+msgstr "Искать везде"
+
+msgid "Search name or barcode"
+msgstr "Поиск по названию или штрихкоду"
+
+#: store/templates/store/mobile/staff.html store/templates/store/users.html
+msgid "Search name or login"
+msgstr "Поиск по имени или логину"
+
+#: store/templates/store/mobile/stock.html
+msgid "Search name, barcode or category"
+msgstr "Поиск по названию, штрихкоду или категории"
+
+#: store/templates/store/mobile/stock.html store/templates/store/products.html
+msgid "Search products"
+msgstr "Поиск товаров"
+
+#: store/templates/store/mobile/staff.html store/templates/store/users.html
+msgid "Search staff"
+msgstr "Поиск сотрудников"
+
+#: store/templates/store/search.html
+msgid "Searches products (name, barcode), categories, suppliers (name, phone), sales (number, cashier, payment)"
+msgstr "Ищет по товарам (название, штрихкод), категориям, поставщикам (название, телефон), продажам (номер, кассир, оплата)"
+
+#: store/templates/store/help.html store/templates/store/mobile/base.html
+#: store/templates/store/mobile/home.html
+msgid "Sell"
+msgstr "Продажа"
+
+#: store/templates/store/help.html
+msgid "Sell a smaller quantity or tell the manager"
+msgstr "Продайте меньшее количество или сообщите менеджеру"
+
+#: store/templates/store/mobile/profile.html
+msgid "Sell by barcode, camera or product name"
+msgstr "Продажа по штрихкоду, камере или названию товара"
+
+#: store/templates/store/help.html
+msgid "Sell products"
+msgstr "Продавать товары"
+
+#: store/templates/store/help.html
+msgid "Sell, receive goods, manage products, view the daily report"
+msgstr "Продавать, принимать товар, вести товары, смотреть дневной отчёт"
+
+#: store/templates/store/phone_scanner.html
+msgid "Send again"
+msgstr "Повторить отправку"
+
+#: store/templates/store/phone_scanner.html
+msgid "Send code"
+msgstr "Отправить код"
+
+#: store/templates/store/user_password.html
+#, python-format
+msgid "Set a password for %(name)s"
+msgstr "Новый пароль для %(name)s"
+
+#: store/templates/store/user_password.html store/templates/store/users.html
+msgid "Set password"
+msgstr "Задать пароль"
+
+#: store/templates/store/mobile/profile.html
+msgid "Share"
+msgstr "Поделиться"
+
+#: store/templates/store/adjust_stock.html
+msgid "Shelf recount"
+msgstr "Пересчёт полки"
+
+#: store/templates/store/mobile/report.html store/templates/store/report.html
+msgid "Show"
+msgstr "Показать"
+
+#: store/templates/store/search.html
+msgid "Show products"
+msgstr "Показать товары"
+
+#: store/templates/store/inventory_audit.html
+msgid "Source or reason"
+msgstr "Источник или причина"
+
+#: store/templates/store/catalog_base.html store/templates/store/help.html
+#: store/templates/store/mobile/base.html
+msgid "Staff"
+msgstr "Сотрудники"
+
+#: store/templates/store/users.html
+msgid "Staff accounts"
+msgstr "Учётные записи сотрудников"
+
+#: store/templates/store/mobile/profile.html
+msgid "Staff accounts and roles"
+msgstr "Учётные записи сотрудников и роли"
+
+#: store/templates/store/mobile/sales.html
+msgid "Start selling"
+msgstr "Начать продажу"
+
+#: store/templates/store/users.html
+msgid "Status"
+msgstr "Статус"
+
+#: store/templates/store/mobile/base.html
+#: store/templates/store/mobile/home.html
+#: store/templates/store/mobile/stock.html
+msgid "Stock"
+msgstr "Остаток"
+
+#: store/templates/store/products.html store/templates/store/search.html
+msgid "Stock / minimum"
+msgstr "Остаток / минимум"
+
+#: store/views/mobile.py
+msgid "Stock changed meanwhile. Check the new balance and try again."
+msgstr "Остаток за это время изменился. Проверьте новый остаток и попробуйте снова."
+
+#: store/views/inventory.py
+msgid "Stock changed since this count was opened. Reload the page and check the stock again."
+msgstr "Остаток изменился после открытия пересчёта. Обновите страницу и проверьте остаток ещё раз."
+
+#: store/templates/store/adjust_stock.html
+msgid "Stock found during count"
+msgstr "Найдено при пересчёте"
+
+#: store/templates/store/pos.html store/templates/store/receive.html
+msgid "Stock in database"
+msgstr "Остатки в базе"
+
+#: store/models.py
+msgid "Stock movement"
+msgstr "Движение товара"
+
+#: store/models.py
+msgid "Stock movements"
+msgstr "Движения товара"
+
+#: store/models.py
+msgid "Stock receipt"
+msgstr "Приёмка товара"
+
+#: store/models.py
+msgid "Stock receipt item"
+msgstr "Позиция приёмки"
+
+#: store/models.py
+msgid "Stock receipt items"
+msgstr "Позиции приёмки"
+
+#: store/models.py
+msgid "Stock receipts"
+msgstr "Приёмки товара"
+
+#: store/templates/store/mobile/profile.html
+msgid "Stock, write-offs, receiving and the daily report"
+msgstr "Остатки, списания, приёмка и дневной отчёт"
+
+#: store/apps.py
+msgid "Store"
+msgstr "Магазин"
+
+#: store/templates/store/pos.html
+msgid "Subtotal"
+msgstr "Сумма"
+
+#: store/templates/store/receive.html
+msgid "Sum, ₸"
+msgstr "Сумма, ₸"
+
+#: store/forms.py store/models.py store/templates/store/mobile/product.html
+msgid "Supplier"
+msgstr "Поставщик"
+
+#: store/models.py store/templates/store/search.html
+msgid "Suppliers"
+msgstr "Поставщики"
+
+#: store/templates/store/receipt.html
+msgid "Thank you for your purchase!"
+msgstr "Спасибо за покупку!"
+
+msgid "The camera scans continuously, you do not need to press anything: after the «done» sound, point it at the next product. Each product is added once while its barcode is in view; to add one more unit of the same product, move the camera away for a second and point it again. Price and total quantity can be changed on the Mac; stock changes after Save."
+msgstr "Камера сканирует непрерывно, нажимать ничего не нужно: после звука «готово» наводите на следующий товар. Каждый товар добавляется один раз, пока штрихкод в кадре; чтобы добавить ещё одну единицу того же товара, уберите камеру на секунду и наведите снова. Цену и общее количество можно изменить на Mac; остатки изменятся после сохранения."
+
+#: store/templates/store/phone_scanner.html
+msgid "The camera scans continuously, you do not need to press anything: after the «done» sound, point it at the next product. Each product is added once while its barcode is in view; to add one more unit of the same product, move the camera away for a second and point it again. Price and total quantity can be changed on the computer; stock changes after saving."
+msgstr "Камера сканирует непрерывно, ничего нажимать не нужно: после звука «готово» наведите её на следующий товар. Пока штрихкод в кадре, товар добавляется один раз; чтобы добавить ещё одну единицу того же товара, уберите камеру на секунду и наведите снова. Цену и общее количество можно изменить на компьютере; остаток меняется после сохранения."
+
+#: store/templates/store/phone_scanner.html
+msgid "The camera scans continuously: after the «done» sound, point it at the next product. To add one more unit of the same product, move the camera away for a second and point it again. Quantity and payment can be changed at the POS."
+msgstr "Камера сканирует непрерывно: после звука «готово» наводите на следующий товар. Чтобы добавить ещё одну штуку того же товара, уберите камеру на секунду и наведите снова. Количество и оплату можно изменить на кассе."
+
+#: store/services/adjustments.py
+msgid "The count matches the recorded balance. No adjustment is needed."
+msgstr "Пересчёт совпадает с учётным остатком. Корректировка не нужна."
+
+#: store/templates/store/user_password.html
+msgid "The person keeps their role and history. Tell them the new password and ask them to log in again."
+msgstr "Роль и история сотрудника сохранятся. Сообщите ему новый пароль и попросите войти заново."
+
+#: store/templates/store/pos.html store/templates/store/receive.html
+msgid "The phone camera needs an HTTPS address (see README: runscanner_tls / SCANNER_PUBLIC_BASE_URL). On this computer you can open the link below."
+msgstr "Камере телефона нужен HTTPS-адрес (см. README: runscanner_tls / SCANNER_PUBLIC_BASE_URL). На этом компьютере можно открыть ссылку ниже."
+
+#: store/views/catalog.py
+msgid "The product conflicts with another saved record. Please retry."
+msgstr "Товар конфликтует с другой сохранённой записью. Повторите попытку."
+
+#: store/views/phone_scanner.py
+msgid "The queue is full. Check the tab on the Mac."
+msgstr "Очередь заполнена. Проверьте вкладку на Mac."
+
+#: store/views/phone_scanner.py
+msgid "The receipt is already posted or not found."
+msgstr "Приход уже проведён или не найден."
+
+#: store/templates/store/users.html
+msgid "The role decides what a person may do. Permissions are set from the role, not by hand."
+msgstr "Роль определяет, что может делать сотрудник. Права задаются ролью, а не вручную."
+
+#: store/templates/store/help.html
+msgid "The role is all you set: <strong>Cashier</strong> sells at the POS, <strong>Manager</strong> also keeps products, receives goods and reads reports, <strong>Admin</strong> also manages these accounts. The system gives each role its rights by itself."
+msgstr "Вы задаёте только роль: <strong>Кассир</strong> продаёт на кассе, <strong>Менеджер</strong> также ведёт товары, принимает товар и смотрит отчёты, <strong>Администратор</strong> также управляет учётными записями. Права для каждой роли система назначает сама."
+
+#: store/templates/store/mobile/staff_form.html
+msgid "The role sets the permissions: Cashier sells; Manager also receives goods, controls stock and reads reports; Admin also manages staff."
+msgstr "Роль задаёт права: Кассир продаёт; Менеджер также принимает товар, контролирует остатки и смотрит отчёты; Администратор также управляет сотрудниками."
+
+#: store/views/phone_scanner.py
+msgid "The session has ended."
+msgstr "Сессия завершена."
+
+#: store/views/phone_scanner.py
+msgid "The session has ended. Connect the phone again on the Mac."
+msgstr "Сессия завершена. Подключите телефон заново на Mac."
+
+#: store/views/phone_scanner.py
+msgid "The session has ended. Connect the phone again."
+msgstr "Сессия завершена. Подключите телефон заново."
+
+#: store/templates/store/help.html
+msgid "The system refuses: quantity 0 or less, goods that are already expired, an unknown barcode."
+msgstr "Система не примет: количество 0 или меньше, уже просроченный товар, неизвестный штрихкод."
+
+#: store/views/phone_scanner.py
+msgid "This ID is already used for another scan."
+msgstr "Идентификатор уже использован для другого скана."
+
+#: store/views/catalog.py
+msgid "This product has sales or receipt history, or a recorded stock adjustment, and cannot be deleted."
+msgstr "У этого товара есть история продаж или приёмок либо корректировка остатка, поэтому его нельзя удалить."
+
+#: store/templates/store/report.html
+msgid "Time"
+msgstr "Время"
+
+#: store/templates/store/mobile/home.html
+#, python-format
+msgid "Today, %(day)s"
+msgstr "Сегодня, %(day)s"
+
+#: store/templates/store/mobile/report.html
+msgid "Top 5 products"
+msgstr "Топ-5 товаров"
+
+#: store/templates/store/mobile/home.html store/templates/store/report.html
+msgid "Top products today"
+msgstr "Топ товаров за сегодня"
+
+#: store/templates/store/mobile/sell.html store/templates/store/pos.html
+#: store/templates/store/receipt.html
+msgid "Total"
+msgstr "Итого"
+
+#: store/templates/store/mobile/report.html store/templates/store/report.html
+msgid "Total sales"
+msgstr "Сумма продаж"
+
+#: store/templates/store/mobile/offline.html
+msgid "Try again"
+msgstr "Повторить"
+
+#: store/templates/store/phone_scanner.html
+msgid "Turn off camera"
+msgstr "Выключить камеру"
+
+#: store/templates/store/phone_scanner.html
+msgid "Turn on camera"
+msgstr "Включить камеру"
+
+#: store/templates/store/inventory_audit.html
+msgid "Type"
+msgstr "Тип"
+
+#: store/views/inventory.py
+msgid "Unknown adjustment type."
+msgstr "Неизвестный тип корректировки."
+
+#: store/views/pos.py
+#, python-format
+msgid "Unknown payment method: %(method)s"
+msgstr "Неизвестный способ оплаты: %(method)s"
+
+#: store/models.py store/templates/store/inventory_audit.html
+msgid "User"
+msgstr "Пользователь"
+
+#: store/templates/store/help.html
+msgid "User Guide"
+msgstr "Руководство пользователя"
+
+#: store/templates/store/help.html
+msgid "User guide for the store staff"
+msgstr "Руководство для сотрудников магазина"
+
+#: store/templates/store/phone_scanner.html
+#, python-format
+msgid "User: <strong>%(name)s</strong>."
+msgstr "Пользователь: <strong>%(name)s</strong>."
+
+#: store/templates/store/login.html store/templates/store/mobile/profile.html
+#: store/templates/store/search.html
+msgid "Username"
+msgstr "Имя пользователя"
+
+#: store/models.py
+msgid "Users"
+msgstr "Пользователи"
+
+#: store/templates/store/pos.html store/templates/store/receive.html
+msgid "Valid for 30 minutes. Keep this tab open."
+msgstr "Действует 30 минут. Не закрывайте эту вкладку."
+
+#: store/templates/store/mobile/product.html
+msgid "What"
+msgstr "Что"
+
+#: store/templates/store/adjust_stock.html
+msgid "What happened?"
+msgstr "Что произошло?"
+
+#: store/templates/store/help.html
+msgid "What to do"
+msgstr "Что делать"
+
+#: store/templates/store/help.html store/templates/store/mobile/profile.html
+msgid "What you can do"
+msgstr "Что вы можете делать"
+
+#: store/templates/store/mobile/product.html
+msgid "When"
+msgstr "Когда"
+
+#: store/templates/store/mobile/product.html
+msgid "Write off"
+msgstr "Списать"
+
+#: store/views/mobile.py
+#, python-format
+msgid "Written off %(qty)s (%(reason)s). Stock %(before)s → %(after)s."
+msgstr "Списано %(qty)s (%(reason)s). Остаток %(before)s → %(after)s."
+
+#: store/templates/store/login.html
+msgid "Wrong username or password."
+msgstr "Неверный логин или пароль."
+
+#: store/views/phone_scanner.py
+msgid "You are not allowed to change the receipt."
+msgstr "Нет права изменять приход."
+
+#: store/views/phone_scanner.py
+msgid "You are not allowed to create receipts."
+msgstr "Нет права на создание прихода."
+
+#: store/views/mobile.py
+msgid "You cannot change your own role."
+msgstr "Нельзя изменить собственную роль."
+
+#: store/views/users.py
+msgid "You cannot change your own role. Ask another administrator."
+msgstr "Нельзя изменить собственную роль. Обратитесь к другому администратору."
+
+#: store/views/mobile.py store/views/users.py
+msgid "You cannot disable your own account."
+msgstr "Нельзя отключить собственную учётную запись."
+
+#: store/templates/store/help.html
+msgid "amounts by payment method;"
+msgstr "суммы по способам оплаты;"
+
+#: store/templates/store/search.html
+msgid "and staff accounts"
+msgstr "и учётным записям сотрудников"
+
+#: store/templates/store/mobile/staff.html store/templates/store/search.html
+msgid "disabled"
+msgstr "отключён"
+
+#: store/templates/store/mobile/stock.html
+#, python-format
+msgid "exp %(date)s"
+msgstr "до %(date)s"
+
+#: store/templates/store/mobile/stock.html
+msgid "low"
+msgstr "мало"
+
+#: store/templates/store/mobile/profile.html
+msgid "menu"
+msgstr "меню"
+
+#: store/templates/store/users.html
+msgid "never"
+msgstr "никогда"
+
+#: store/templates/store/receive.html
+msgid "no expired goods"
+msgstr "без просроченных товаров"
+
+#: store/templates/store/mobile/offline.html
+msgid "offline"
+msgstr "нет сети"
+
+#: store/templates/store/mobile/stock.html
+msgid "ok"
+msgstr "ок"
+
+#: store/templates/store/receive.html
+msgid "one delivery = one receipt, all products saved together or nothing"
+msgstr "одна поставка = одна приёмка, все товары сохраняются вместе или ни один"
+
+#: store/templates/store/receive.html
+msgid "only Manager/Admin"
+msgstr "только Менеджер/Администратор"
+
+#: store/templates/store/help.html
+msgid "products at or below the minimum stock — order them."
+msgstr "товары с остатком на минимуме или ниже — закажите их."
+
+#: store/templates/store/receive.html
+msgid "quantity"
+msgstr "количество"
+
+#: store/templates/store/login.html
+msgid "staff login"
+msgstr "вход для сотрудников"
+
+#: store/templates/store/receive.html
+msgid "stock increases"
+msgstr "остаток увеличивается"
+
+#: store/templates/store/help.html
+msgid "top 5 products;"
+msgstr "топ-5 товаров;"
+
+#: store/templates/store/help.html
+msgid "total sales, number of receipts and average receipt;"
+msgstr "общую сумму продаж, количество чеков и средний чек;"
+
+msgctxt "sales slip"
+msgid "Receipt"
+msgstr "Чек"
+
+msgid "Phone connected. Scan products with the phone."
+msgstr "Телефон подключён. Сканируйте товары телефоном."
+
+msgid "Show QR"
+msgstr "Показать QR"
+
+msgid "Sales report for a period"
+msgstr "Отчёт о продажах за период"
+
+msgid "Report for a period"
+msgstr "Отчёт за период"
+
+msgid "Report type"
+msgstr "Тип отчёта"
+
+msgid "One day"
+msgstr "За день"
+
+msgid "Period"
+msgstr "За период"
+
+msgid "From"
+msgstr "С"
+
+msgid "To"
+msgstr "По"
+
+msgid "Best day"
+msgstr "Лучший день"
+
+msgid "Days with sales"
+msgstr "Дней с продажами"
+
+msgid "No sales in this period"
+msgstr "За этот период продаж нет"
+
+msgid "Sales by day"
+msgstr "Продажи по дням"
+
+msgid "Click a day to open its daily report and receipts."
+msgstr "Нажмите на день, чтобы открыть отчёт и чеки за этот день."
+
+msgid "This month"
+msgstr "Этот месяц"
+
+msgid "Last month"
+msgstr "Прошлый месяц"
+
+msgid "Last 7 days"
+msgstr "Последние 7 дней"
+
+msgid "Last 30 days"
+msgstr "Последние 30 дней"
+
+#, python-format
+msgid "Sales from %(first)s to %(last)s"
+msgstr "Продажи с %(first)s по %(last)s"
+
+#, python-format
+msgid "on %(n)s day with sales"
+msgid_plural "on %(n)s days with sales"
+msgstr[0] "в %(n)s день с продажами"
+msgstr[1] "в %(n)s дня с продажами"
+msgstr[2] "в %(n)s дней с продажами"
+
+msgid "Sales floor stock"
+msgstr "Остатки в торговом зале"
+
+msgid "Sales floor"
+msgstr "Торговый зал"
+
+msgid "Backroom"
+msgstr "Склад"
+
+msgid "Restock"
+msgstr "Пополнить"
+
+msgid "Restock from backroom"
+msgstr "Пополнение со склада"
+
+msgid "Stock locations"
+msgstr "Места хранения"
+
+msgid "Stock alerts"
+msgstr "Уведомления о запасах"
+
+#, python-format
+msgid "Insufficient stock on the sales floor for %(name)s. Ask a manager to restock."
+msgstr "В торговом зале не хватает товара «%(name)s». Попросите менеджера пополнить запас."
+
+msgid "Sales floor stock is at or below the product minimum. Move the earliest expiring available batch first."
+msgstr "Остаток в торговом зале достиг минимума или ниже него. Сначала перенесите доступную партию с ближайшим сроком годности."
+
+msgid "Next backroom expiry"
+msgstr "Ближайший срок на складе"
+
+msgid "Transfer"
+msgstr "Перемещение"
+
+msgid "Choose batch"
+msgstr "Выбрать партию"
+
+msgid "No backroom transfers needed."
+msgstr "Пополнение со склада не требуется."
+
+msgid "Total available stock across both locations is at or below the product minimum."
+msgstr "Суммарный доступный остаток в зале и на складе равен минимальному запасу или ниже него."
+
+msgid "Available batches only"
+msgstr "Только доступные партии"
+
+msgid "Only sales floor stock can be sold. Available quantities exclude expired, undated and reserved units."
+msgstr "Касса списывает товары только из торгового зала. Доступный остаток исключает просроченные товары, партии без срока годности и резерв."
+
+msgid "Move to sales floor"
+msgstr "Переместить в зал"
+
+msgid "Move to backroom"
+msgstr "Переместить на склад"
+
+#, python-format
+msgid "Moved %(quantity)s units of %(product)s to %(location)s."
+msgstr "Перемещено %(quantity)s ед. товара «%(product)s» в «%(location)s»."
+
+msgid "Check the sales floor quantity and ask a manager to restock."
+msgstr "Проверьте остаток в зале и попросите менеджера пополнить запас."
+
+msgid "Receipts go to the backroom. Open Alerts, choose a batch under Restock from backroom, and move the quantity you put on the sales floor. Checkout uses the earliest expiry on the floor first."
+msgstr "Поставки поступают на склад. В уведомлениях выберите партию для пополнения и укажите количество, перенесённое в зал. Касса сначала списывает товар в зале с ближайшим сроком годности."
+
+msgid "This forecast assumes staff transfer backroom stock to the sales floor in time."
+msgstr "Прогноз предполагает, что сотрудники вовремя пополняют зал со склада."
+
+msgid "Batch balances"
+msgstr "Остатки по партиям"
+
+msgid "Batch"
+msgstr "Партия"
+
+msgid "Available"
+msgstr "Доступно"
+
+msgid "On hand"
+msgstr "В наличии"
+
+msgid "Reserved"
+msgstr "В резерве"
+
+msgid "Batch expiry"
+msgstr "Сроки годности партий"
+
+msgid "Location"
+msgstr "Место хранения"
+
+msgid "All locations"
+msgstr "Все места хранения"
+
+msgid "Pieces (pcs)"
+msgstr "Штуки (шт.)"
+
+msgid "Kilograms (kg)"
+msgstr "Килограммы (кг)"
+
+msgid "Litres (L)"
+msgstr "Литры (л)"
+
+msgid "Unit of measure"
+msgstr "Единица измерения"
+
+#, python-format
+msgid "%(name)s is sold by the piece. Enter a whole quantity."
+msgstr "Товар «%(name)s» продаётся поштучно. Введите целое число."
+
+msgid "Create a new product to change the unit after stock or transactions exist."
+msgstr "У товара есть остатки или история операций. Для другой единицы измерения создайте новый товар."
+
+msgid "System"
+msgstr "Система"
+
+msgid "1 day"
+msgstr "1 день"
+
+msgid "7 days"
+msgstr "7 дней"
+
+msgid "30 days"
+msgstr "30 дней"
+
+msgid "Automatic"
+msgstr "Автоматически"
+
+msgid "Cashier or customer"
+msgstr "Кассир или покупатель"
+
+msgid "Compare in-store payment totals with the till. Use current low stock and supplier lead times to prioritize replenishment."
+msgstr "Сверьте оплаты в магазине с кассой. При заказе учитывайте текущие остатки и сроки поставки."
+
+msgid "Current low stock"
+msgstr "Товары с низким остатком"
+
+msgid "Customer"
+msgstr "Покупатель"
+
+msgid "Customers"
+msgstr "Покупатели"
+
+msgid "Daily revenue"
+msgstr "Выручка по дням"
+
+msgid "Demand forecast"
+msgstr "Прогноз спроса"
+
+msgid "Discount"
+msgstr "Скидка"
+
+msgid "End date"
+msgstr "Конечная дата"
+
+msgid "Enter barcode manually"
+msgstr "Ввести штрихкод вручную"
+
+msgid "Export"
+msgstr "Экспорт"
+
+msgid "Forecast during lead time"
+msgstr "Прогноз за срок поставки"
+
+msgid "Lead time (days)"
+msgstr "Срок поставки (дней)"
+
+msgid "Low-stock products now"
+msgstr "Товары с низким остатком сейчас"
+
+msgid "Low-stock reorder suggestions"
+msgstr "Рекомендации по пополнению запасов"
+
+msgid "Minimum-stock fallback"
+msgstr "По минимальному остатку"
+
+msgid "No suppliers"
+msgstr "Нет поставщиков"
+
+msgid "Open receipt scanner"
+msgstr "Открыть сканер приёмки"
+
+msgid "Open the link on your phone and sign in with the same account. The session lasts 30 minutes. Keep this receipt tab open while scanning."
+msgstr "Откройте ссылку на телефоне и войдите под той же учётной записью. Сеанс длится 30 минут. Не закрывайте вкладку приёмки во время сканирования."
+
+msgid "Orders"
+msgstr "Заказы"
+
+msgid "Product, barcode, category, supplier, sale #, cashier, customer"
+msgstr "Товар, штрихкод, категория, поставщик, № продажи, кассир, покупатель"
+
+msgid "Receipt scanner"
+msgstr "Сканер приёмки"
+
+msgid "Replenishment"
+msgstr "Пополнение запасов"
+
+msgid "Report navigation"
+msgstr "Навигация по отчётам"
+
+msgid "Revenue, ₸"
+msgstr "Выручка, ₸"
+
+msgid "Review suggested reorder quantities"
+msgstr "Посмотреть рекомендации по закупке"
+
+msgid "Sales dashboard"
+msgstr "Обзор продаж"
+
+msgid "Scan with your phone's camera to add products to this receipt."
+msgstr "Сканируйте камерой телефона, чтобы добавить товары в приёмку."
+
+msgid "Searches products (name, barcode), categories, suppliers (name, phone), sales (number, cashier, customer, payment)"
+msgstr "Поиск по товарам (название, штрихкод), категориям, поставщикам (название, телефон), продажам (номер, кассир, покупатель, оплата)"
+
+msgid "Select the barcode field before scanning. Set your USB or Bluetooth scanner to keyboard mode with an Enter suffix. Each repeat scan adds one unit. Enter the purchase price and save the receipt."
+msgstr "Выберите поле штрихкода. Настройте USB- или Bluetooth-сканер на режим клавиатуры с нажатием Enter в конце. Каждый повтор добавляет одну единицу. Введите закупочную цену и сохраните приёмку."
+
+msgid "Shop as a customer"
+msgstr "Войти как покупатель"
+
+msgid "Show pairing link"
+msgstr "Показать ссылку подключения"
+
+msgid "Start the camera or enter a barcode manually."
+msgstr "Включите камеру или введите штрихкод вручную."
+
+msgid "Stock and replenishment"
+msgstr "Остатки и пополнение"
+
+msgid "Suggested quantities keep the minimum stock as a reserve and cover forecast sales during delivery. With limited history, the target is one unit above the minimum. Review incoming stock before placing a supplier order."
+msgstr "Рекомендации учитывают минимальный запас и прогноз продаж за срок поставки. Если истории мало, цель на единицу выше минимума. Перед заказом проверьте ожидаемые поставки."
+
+msgid "Suggested units"
+msgstr "Заказать, ед."
+
+msgid "Suppliers and delivery times"
+msgstr "Поставщики и сроки поставки"
+
+msgid "To scan a delivery with a phone, select <strong>Scan with phone</strong> on the Receive stock page. For the Django admin receipt form, choose <strong>Open receipt scanner</strong>. A USB or Bluetooth scanner in keyboard mode can enter barcodes on either form. Repeated scans increase the quantity. Enter the purchase prices and save the delivery to update stock."
+msgstr "Для сканирования телефоном выберите <strong>Сканировать телефоном</strong> на странице приёмки. В панели Django выберите <strong>Открыть сканер приёмки</strong>. На обеих формах работает USB- или Bluetooth-сканер в режиме клавиатуры. Повтор увеличивает количество. Введите закупочные цены и сохраните приёмку для обновления остатков."
+
+msgid "Top products in period"
+msgstr "Популярные товары за период"
+
+msgid "Units sold"
+msgstr "Продано единиц"
+
+msgid "View daily totals"
+msgstr "Итоги по дням"
+
+msgid "Wait for confirmation before scanning the next item. To add another unit of the same item, move its barcode out of view for about two seconds and scan it again."
+msgstr "Дождитесь подтверждения. Чтобы добавить ещё одну единицу, уберите штрихкод из кадра примерно на две секунды и отсканируйте снова."
+
+msgid "Cart total exceeds the supported amount"
+msgstr "Сумма корзины превышает допустимый предел"
+
+msgid "Checkout data must be an object"
+msgstr "Данные продажи должны быть объектом"
+
+msgid "Choose an outcome for the test payment."
+msgstr "Выберите результат тестовой оплаты."
+
+msgid "Delivered"
+msgstr "Доставлен"
+
+msgid "Each cart item must be an object"
+msgstr "Каждая позиция должна быть объектом"
+
+msgid "Items must be a list"
+msgstr "Требуется список позиций"
+
+msgid "New products start at zero. Receive stock after saving."
+msgstr "Начальный остаток равен нулю. После сохранения оформите приёмку."
+
+msgid "Order total must be at least 0.01."
+msgstr "Сумма заказа должна быть не менее 0,01."
+
+msgid "Packed"
+msgstr "Собран"
+
+msgid "Paid"
+msgstr "Оплачен"
+
+msgid "Placed"
+msgstr "Оформлен"
+
+msgid "Regulars"
+msgstr "Постоянные"
+
+msgid "Standard"
+msgstr "Обычные"
+
+msgid "Test payment declined. You can try again."
+msgstr "Тестовая оплата отклонена. Попробуйте ещё раз."
+
+msgid "The catalog changed while placing this order. Review your cart and try again."
+msgstr "Каталог изменился. Проверьте корзину и повторите заказ."
+
+msgid "The scan queue is full. Check the open tab."
+msgstr "Очередь сканирования заполнена. Проверьте открытую вкладку."
+
+msgid "This order must complete the previous step first."
+msgstr "Сначала завершите предыдущий этап заказа."
+
+msgid "Unknown order status."
+msgstr "Неизвестный статус заказа."
+
+msgid "Unknown payment method"
+msgstr "Неизвестный способ оплаты"
+
+msgid "Test card"
+msgstr "Тестовая карта"
+
+msgid "Skip to content"
+msgstr "К содержанию"
+
+msgid "Main navigation"
+msgstr "Главное меню"
+
+msgid "Shop"
+msgstr "Магазин"
+
+msgid "My orders"
+msgstr "Мои заказы"
+
+msgid "Customer login"
+msgstr "Вход для покупателей"
+
+msgid "Fulfillment"
+msgstr "Обработка заказов"
+
+msgid "Dashboard"
+msgstr "Обзор"
+
+msgid "Your cart"
+msgstr "Ваша корзина"
+
+msgid "Continue shopping"
+msgstr "Продолжить покупки"
+
+msgid "Cart items"
+msgstr "Товары в корзине"
+
+msgid "per unit"
+msgstr "за единицу"
+
+msgid "Product unavailable"
+msgstr "Товар недоступен"
+
+msgid "Update"
+msgstr "Обновить"
+
+msgid "Order summary"
+msgstr "Ваш заказ"
+
+msgid "Regulars promotion"
+msgstr "Скидка постоянного покупателя"
+
+msgid "Place order"
+msgstr "Оформить заказ"
+
+msgid "Sign in to see your total and place your order."
+msgstr "Войдите, чтобы увидеть итоговую сумму и оформить заказ."
+
+msgid "Your cart is empty."
+msgstr "Корзина пуста."
+
+msgid "Browse groceries"
+msgstr "Перейти к товарам"
+
+msgid "Shop groceries"
+msgstr "Каталог продуктов"
+
+msgid "Add items to your cart and track your order from payment through delivery."
+msgstr "Добавьте товары в корзину и отслеживайте заказ от оплаты до доставки."
+
+msgid "Find a product"
+msgstr "Найти товар"
+
+msgid "All categories"
+msgstr "Все категории"
+
+msgid "available"
+msgstr "в наличии"
+
+msgid "Add to cart"
+msgstr "В корзину"
+
+msgid "Out of stock"
+msgstr "Нет в наличии"
+
+msgid "No products match your search."
+msgstr "По вашему запросу товары не найдены."
+
+msgid "See all products"
+msgstr "Все товары"
+
+msgid "Find a customer"
+msgstr "Найти покупателя"
+
+msgid "Name or username"
+msgstr "Имя или логин"
+
+msgid "Group"
+msgstr "Группа"
+
+msgid "All groups"
+msgstr "Все группы"
+
+msgid "No customers match this filter."
+msgstr "По заданным условиям покупателей нет."
+
+msgid "Customer history"
+msgstr "История покупателя"
+
+msgid "Customer group"
+msgstr "Группа покупателя"
+
+msgid "Save group"
+msgstr "Сохранить группу"
+
+msgid "Group changes apply to future online orders."
+msgstr "Изменения группы применяются к будущим онлайн-заказам."
+
+msgid "Order history"
+msgstr "История заказов"
+
+msgid "Order #"
+msgstr "Заказ №"
+
+msgid "This customer has no orders yet."
+msgstr "У этого покупателя пока нет заказов."
+
+msgid "Order fulfillment"
+msgstr "Обработка заказов"
+
+msgid "There are no orders in this view."
+msgstr "Заказов с таким статусом нет."
+
+msgid "New to Bereke Market?"
+msgstr "Впервые в Bereke Market?"
+
+msgid "Create a customer account"
+msgstr "Зарегистрироваться"
+
+msgid "Staff login"
+msgstr "Вход для сотрудников"
+
+msgid "Sale receipt #"
+msgstr "Чек №"
+
+msgid "Order status"
+msgstr "Статус заказа"
+
+msgid "Pending"
+msgstr "Ожидается"
+
+msgid "Test payment"
+msgstr "Тестовая оплата"
+
+msgid "Choose a test result. No card details or money are collected."
+msgstr "Выберите результат тестовой оплаты. Данные карты не нужны, деньги не списываются."
+
+msgid "Approve test payment"
+msgstr "Подтвердить тестовую оплату"
+
+msgid "Simulate decline"
+msgstr "Имитировать отказ"
+
+msgid "Test payments are disabled in this environment."
+msgstr "Тестовая оплата отключена."
+
+msgid "You have no orders yet."
+msgstr "У вас пока нет заказов."
+
+msgid "Pagination"
+msgstr "Страницы"
+
+msgid "Page"
+msgstr "Страница"
+
+msgid "Create customer account"
+msgstr "Регистрация покупателя"
+
+msgid "Create account"
+msgstr "Создать аккаунт"
+
+msgid "Already registered?"
+msgstr "Уже зарегистрированы?"
+
+msgid "Sales report"
+msgstr "Отчёт о продажах"
+
+msgid "Forecast navigation"
+msgstr "Навигация по прогнозу"
+
+msgid "Show forecast"
+msgstr "Показать прогноз"
+
+msgid "Forecast by product"
+msgstr "Прогноз по товару"
+
+msgid "Add products to start collecting sales history."
+msgstr "Добавьте товары для сбора истории продаж."
+
+msgid "Forecast units for the full day"
+msgstr "Прогноз продаж за весь день"
+
+msgid "Units in stock now"
+msgstr "Текущий остаток"
+
+msgid "Weekday model MAE"
+msgstr "Средняя ошибка модели по дням недели (MAE)"
+
+msgid "Baseline MAE"
+msgstr "Средняя ошибка базовой модели (MAE)"
+
+msgid "Model and evaluation"
+msgstr "Модель и оценка точности"
+
+msgid "View holdout predictions"
+msgstr "Показать прогнозы за проверочный период"
+
+msgid "Actual"
+msgstr "Факт"
+
+msgid "Model"
+msgstr "Модель"
+
+msgid "Baseline"
+msgstr "Базовый прогноз"
+
+msgid "Manager review"
+msgstr "Перед закупкой"
+
+msgid "Check current stock, incoming deliveries, and planned promotions before choosing a purchase quantity. Stockouts or closures can lower recorded sales and understate demand."
+msgstr "Перед закупкой проверьте остатки, ожидаемые поставки и акции. Отсутствие товара и закрытие магазина снижают продажи и могут занизить прогноз спроса."
+
+msgid "Mark as packed"
+msgstr "Отметить как упакованный"
+
+msgid "Mark as delivered"
+msgstr "Отметить как доставленный"
+
+msgid "Ready for fulfillment"
+msgstr "К обработке"
+
+msgid "All orders"
+msgstr "Все заказы"
+
+msgid "This username is unavailable."
+msgstr "Это имя пользователя уже занято."
+
+msgid "Remove unavailable items to continue."
+msgstr "Уберите недоступные товары из корзины."
+
+msgid "Enter a quantity greater than zero with up to two decimal places."
+msgstr "Введите положительное количество с точностью до двух знаков после запятой."
+
+#, python-format
+msgid "Only %(qty)s of %(name)s are currently in stock."
+msgstr "В наличии только %(qty)s ед. товара «%(name)s»."
+
+msgid "Add available products to your cart before placing an order."
+msgstr "Для оформления заказа добавьте в корзину товары в наличии."
+
+msgid "Test payment approved. Your order is ready for the store to pack."
+msgstr "Тестовая оплата прошла. Заказ передан на сборку."
+
+msgid "Order status updated."
+msgstr "Статус заказа обновлён."
+
+msgid "Customer group saved."
+msgstr "Группа покупателя сохранена."
+
+#, python-format
+msgid "Quantity of %(name)s"
+msgstr "Количество товара «%(name)s»"
+
+#, python-format
+msgid "Regulars receive a %(rate)s%% discount automatically on new online orders."
+msgstr "Постоянные покупатели автоматически получают скидку %(rate)s%% на новые онлайн-заказы."
+
+#, python-format
+msgid "Forecasting needs at least %(days)s completed days from the product’s first recorded sale in the recent history."
+msgstr "Для прогноза нужно не менее %(days)s полных дней с первой продажи товара в рассматриваемом периоде."
+
+#, python-format
+msgid "Recorded units sold from %(first)s through %(last)s. Days with no sale after the first observation count as zero."
+msgstr "Продажи в единицах с %(first)s по %(last)s. Дни без продаж после первого наблюдения учитываются как нулевые."
+
+#, python-format
+msgid "The model learns average units for each weekday. It fits on %(days)s days for evaluation. The baseline uses the average of the last seven training days."
+msgstr "Модель находит средние продажи для каждого дня недели. Для оценки используются %(days)s дней обучения. Базовая модель берёт среднее за последние семь дней обучения."
+
+#, python-format
+msgid "Both predict the next %(days)s days starting %(start)s. Mean absolute error (MAE) is measured in units per day. The forecast for today refits on all completed days."
+msgstr "Обе модели прогнозируют следующие %(days)s дней с %(start)s. Средняя абсолютная ошибка (MAE) измеряется в единицах в день. Сегодняшний прогноз учитывает все полные дни."
+
+msgid "pcs"
+msgstr "шт."
+
+msgid "kg"
+msgstr "кг"
+
+msgid "L"
+msgstr "л"
+
+msgid "POS"
+msgstr "Касса"
+
+msgid "Qoyma POS"
+msgstr "Касса Qoyma"
+
+msgid "Pickups"
+msgstr "Самовывоз"
+
+msgid "Store pickups"
+msgstr "Заказы на самовывоз"
+
+msgid "Click & Collect"
+msgstr "Самовывоз"
+
+msgid "Click & Collect at Bereke Market. Order here and pick up at the store counter when your order is ready."
+msgstr "Закажите продукты в Bereke Market и заберите их на стойке выдачи, когда заказ будет готов."
+
+msgid "Click & Collect · Pickup at Bereke Market"
+msgstr "Самовывоз из Bereke Market"
+
+msgid "Customer shop · Click & Collect"
+msgstr "Магазин · Самовывоз"
+
+msgid "Bereke Grocery Store"
+msgstr "Магазин «Береке»"
+
+#, python-format
+msgid "%(amount)s %(unit_name)s available"
+msgstr "В наличии %(amount)s %(unit_name)s"
+
+msgid "Pickup at the Bereke Market counter. Check My orders before you come."
+msgstr "Заберите заказ на стойке выдачи Bereke Market. Перед визитом проверьте раздел «Мои заказы»."
+
+msgid "Customer:"
+msgstr "Покупатель"
+
+msgid "Archived order · Read only"
+msgstr "Архивный заказ · Только просмотр"
+
+msgid "Check the name and order number on the customer’s phone before handing over the bags."
+msgstr "Перед выдачей сверьте имя покупателя и номер заказа на его телефоне."
+
+msgid "Show this order at the Bereke Market pickup counter to collect your items."
+msgstr "Покажите этот заказ на стойке выдачи Bereke Market и заберите покупки."
+
+msgid "Pack the reserved items below and bring them to the pickup counter before marking the order ready."
+msgstr "Соберите зарезервированные товары по списку и отнесите их на стойку выдачи. Затем отметьте заказ как готовый."
+
+msgid "We’re preparing your order. Refresh this page before you come to the pickup counter."
+msgstr "Мы собираем ваш заказ. Перед поездкой в магазин обновите эту страницу."
+
+msgid "Collected at the Bereke Market counter."
+msgstr "Заказ выдан в Bereke Market."
+
+msgid "Ready for pickup"
+msgstr "Готов к выдаче"
+
+msgid "Confirm collection"
+msgstr "Подтвердить выдачу"
+
+msgid "Collected"
+msgstr "Выдан"
+
+msgid "To pack or hand over"
+msgstr "К сборке или выдаче"
+
+msgid "All pickups"
+msgstr "Все заказы на самовывоз"
+
+#, python-format
+msgid "Available stock for %(name)s: %(amount)s %(unit)s."
+msgstr "В наличии «%(name)s» — %(amount)s %(unit)s."
+
+msgid "Unknown cart action."
+msgstr "Неизвестное действие с корзиной."
+
+msgid "Test payments are disabled."
+msgstr "Тестовые платежи отключены."
+
+msgid "Select a test payment result."
+msgstr "Выберите результат тестовой оплаты."
+
+#, python-format
+msgid "Regulars receive a %(rate)s%% discount automatically on new pickup orders."
+msgstr "Постоянные покупатели автоматически получают скидку %(rate)s%% на новые заказы с самовывозом."
+
+msgid "Group changes apply to future pickup orders."
+msgstr "Новая группа действует только для будущих заказов с самовывозом."
+
+#, python-format
+msgid "Page %(number)s of %(total)s"
+msgstr "Страница %(number)s из %(total)s"
+
+#, python-format
+msgid "%(count)s batch balance needs more sales history. The model requires %(days)s completed days of history."
+msgid_plural "%(count)s batch balances need more sales history. The model requires %(days)s completed days of history."
+msgstr[0] "Недостаточно данных по партиям (%(count)s). Для прогноза требуется %(days)s полных дней истории продаж."
+msgstr[1] "Недостаточно данных по партиям (%(count)s). Для прогноза требуется %(days)s полных дней истории продаж."
+msgstr[2] "Недостаточно данных по партиям (%(count)s). Для прогноза требуется %(days)s полных дней истории продаж."
+
+msgid "Alert categories"
+msgstr "Категории уведомлений"
+
+msgid "All products are above their minimum stock."
+msgstr "Остатки всех товаров выше минимума."
+
+msgid "Available stock"
+msgstr "Доступный остаток"
+
+msgid "Batch expiry forecast"
+msgstr "Прогноз остатков к концу срока годности"
+
+msgid "Choose a different destination location."
+msgstr "Выберите другое место назначения."
+
+msgid "Choose a stock balance for this product."
+msgstr "Выберите остаток этого товара по партии."
+
+msgid "Choose a valid stock location."
+msgstr "Выберите место хранения из списка."
+
+msgid "Clear filters"
+msgstr "Сбросить фильтры"
+
+msgid "Count this batch"
+msgstr "Пересчитать партию"
+
+msgid "Destination"
+msgstr "Куда"
+
+msgid "Due soon"
+msgstr "Срок скоро истекает"
+
+msgid "Enter a valid transfer quantity and location."
+msgstr "Укажите верное количество и место назначения."
+
+msgid "Enter the physical quantity you counted for this batch at this location."
+msgstr "Введите фактическое количество товара этой партии в выбранном месте."
+
+msgid "Enter the total unreserved stock you counted. Open Stock locations to count a specific batch."
+msgstr "Введите общий остаток без резерва. Чтобы пересчитать отдельную партию, откройте «Места хранения»."
+
+msgid "Expired"
+msgstr "Срок истёк"
+
+msgid "Expired. Refresh this pick list before packing."
+msgstr "Срок истёк. Обновите список перед сборкой."
+
+msgid "Expires"
+msgstr "Годен до"
+
+msgid "Expires today"
+msgstr "Срок истекает сегодня"
+
+msgid "Expiry unknown"
+msgstr "Срок неизвестен"
+
+msgid "Expiry unknown. Refresh this pick list before packing."
+msgstr "Срок неизвестен. Обновите список перед сборкой."
+
+msgid "Fully reserved"
+msgstr "Всё в резерве"
+
+#, python-format
+msgid "Insufficient stock for %(name)s in unexpired, unreserved batches."
+msgstr "Недостаточно товара «%(name)s» в годных партиях без резерва."
+
+msgid "Management"
+msgstr "Управление"
+
+msgid "Moved by"
+msgstr "Переместил"
+
+msgid "No available batches expire in this window."
+msgstr "В этот период срок годности доступных партий не истекает."
+
+msgid "No expired or soon-to-expire stock on hand."
+msgstr "Нет товаров с истёкшим или близким к окончанию сроком годности."
+
+msgid "No matching transfers yet."
+msgstr "Подходящих перемещений пока нет."
+
+msgid "No stock balances match these filters."
+msgstr "По этим фильтрам остатков нет."
+
+#, python-format
+msgid "Only %(quantity)s unreserved units can be moved."
+msgstr "Доступно для перемещения без учёта резерва — %(quantity)s."
+
+msgid "Opening balance"
+msgstr "Начальный остаток"
+
+msgid "Projected units left at expiry"
+msgstr "Прогноз остатка к концу срока"
+
+msgid "Recent transfers"
+msgstr "Последние перемещения"
+
+msgid "Refresh pick list"
+msgstr "Обновить список сборки"
+
+msgid "Related tools"
+msgstr "Другие инструменты"
+
+msgid "Reorder suggestions"
+msgstr "Рекомендации по закупке"
+
+msgid "Reserved stock to pick"
+msgstr "Резерв для сборки"
+
+msgid "Some reservations changed. Review the updated pick list, then confirm the order is ready."
+msgstr "Резерв изменился. Проверьте новый список сборки и подтвердите готовность заказа."
+
+msgid "Source"
+msgstr "Откуда"
+
+msgid "Stock has already been allocated for this order line."
+msgstr "Товар по этой позиции уже зарезервирован."
+
+msgid "Stock pages"
+msgstr "Страницы остатков"
+
+msgid "Store navigation"
+msgstr "Меню магазина"
+
+msgid "The count cannot remove units reserved for paid orders."
+msgstr "Нельзя списать товары в резерве по оплаченным заказам."
+
+msgid "The count would remove units reserved for paid orders."
+msgstr "Указанный остаток меньше резерва по оплаченным заказам."
+
+msgid "The forecast expects the batches it assessed to sell by expiry."
+msgstr "По прогнозу, оценённые партии будут проданы до конца срока годности."
+
+msgid "The order has no items to pack."
+msgstr "В заказе нет товаров для сборки."
+
+msgid "The paid order does not have a complete stock allocation."
+msgstr "Для оплаченного заказа зарезервированы не все товары."
+
+msgid "The reserved units no longer match this order."
+msgstr "Резерв больше не соответствует заказу."
+
+msgid "This order has no active stock reservations."
+msgstr "У этого заказа нет действующего резерва."
+
+#, python-format
+msgid "Quantity for batch %(batch)s at %(location)s"
+msgstr "Количество для партии №%(batch)s, место хранения — %(location)s"
+
+#, python-format
+msgid "Stock on hand in batches that have expired or are due by %(date)s."
+msgstr "Фактический остаток партий, срок годности которых истёк или истекает до %(date)s включительно."
+
+#, python-format
+msgid "Estimated stock left at expiry for batches expiring through %(end)s. The forecast uses weekday sales, accounts for sales recorded today, and projects earlier-expiring stock being sold first."
+msgstr "Прогноз остатка для партий со сроком годности до %(end)s включительно. Учтены продажи по дням недели и за сегодня. Первыми продаются партии с ближайшим сроком годности."
+
+#, python-format
+msgid "%(local_name)s on %(today)s"
+msgstr "%(local_name)s на %(today)s"
+
+#, python-format
+msgid "Forecasting needs at least %(minimum_days)s completed days from the product’s first recorded sale in the recent history."
+msgstr "Для прогноза требуется не менее %(minimum_days)s полных дней с первой продажи товара за рассматриваемый период."
+
+#, python-format
+msgid "Recorded units sold from %(history_start)s through %(history_end)s. Days with no sale after the first observation count as zero."
+msgstr "Учтены продажи с %(history_start)s по %(history_end)s. Дни без продаж после первой продажи учитываются как нулевые."
+
+#, python-format
+msgid "The model learns average units for each weekday. It fits on %(training_days)s days for evaluation. The baseline uses the average of the last seven training days."
+msgstr "Модель рассчитывает средние продажи для каждого дня недели по данным за %(training_days)s дн. Базовый прогноз использует среднее за последние семь дней обучения."
+
+#, python-format
+msgid "Both predict the next %(holdout_days)s days starting %(holdout_start)s. Mean absolute error (MAE) is measured in units per day. The forecast for today refits on all completed days."
+msgstr "Обе модели проверяются на следующих %(holdout_days)s днях с %(holdout_start)s. Средняя абсолютная ошибка (MAE) измеряется в единицах товара за день. Прогноз на сегодня учитывает все полные дни."
+
+msgid "Description"
+msgstr "Описание"
+
+msgid "Email"
+msgstr "Электронная почта"
+
+msgid "Received at"
+msgstr "Дата приёмки"
+
+msgid "Received by"
+msgstr "Принял"
+
+msgid "Total amount"
+msgstr "Итоговая сумма"
+
+msgid "Posted"
+msgstr "Проведено"
+
+msgid "Created at"
+msgstr "Дата создания"
+
+msgid "Payment method"
+msgstr "Способ оплаты"
+
+msgid "Unit price"
+msgstr "Цена за единицу"
+
+#, python-format
+msgid "Sale item #%(id)s"
+msgstr "Позиция чека №%(id)s"
+
+#, python-format
+msgid "Stock receipt item #%(id)s"
+msgstr "Позиция приёмки №%(id)s"
+
+msgid "Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only."
+msgstr "Обязательное поле. До 150 символов. Допустимы буквы, цифры и знаки @/./+/-/_."
+
+msgid "Your password can’t be too similar to your other personal information."
+msgstr "Пароль не должен быть похож на ваши личные данные."
+
+msgid "Your password can’t be a commonly used password."
+msgstr "Не используйте распространённые пароли."
+
+msgid "Your password can’t be entirely numeric."
+msgstr "Пароль не должен состоять только из цифр."
+
+msgid "Enter the same password as before, for verification."
+msgstr "Введите пароль ещё раз для проверки."
+
+msgid "The two password fields didn’t match."
+msgstr "Пароли не совпадают."
+
+msgid "A user with that username already exists."
+msgstr "Это имя пользователя уже занято."
+
+msgid "This password is entirely numeric."
+msgstr "Пароль состоит только из цифр."
+
+msgid "This password is too common."
+msgstr "Слишком распространённый пароль."
+
+#, python-format
+msgid "The password is too similar to the %(verbose_name)s."
+msgstr "Пароль слишком похож на поле «%(verbose_name)s»."
+
+#, python-format
+msgid "Please enter a correct %(username)s and password. Note that both fields may be case-sensitive."
+msgstr "Проверьте поле «%(username)s» и пароль. Учитывайте регистр букв."
+
+msgid "Enter a valid username. This value may contain only letters, numbers, and @/./+/-/_ characters."
+msgstr "Введите имя пользователя. Допустимы только буквы, цифры и знаки @/./+/-/_."
+
+msgid "No password set."
+msgstr "Пароль не задан."
+
+msgid "Enable password-based authentication for this user by setting a password."
+msgstr "Задайте пароль для входа этого пользователя."
+
+msgid "email address"
+msgstr "электронная почта"
+
+msgid "The groups this user belongs to. A user will get all permissions granted to each of their groups."
+msgstr "Пользователь получает права всех групп, в которые входит."
+
+msgid "Specific permissions for this user."
+msgstr "Индивидуальные права пользователя."
+
+msgid "After you’ve created a user, you’ll be able to edit more user options."
+msgstr "После создания пользователя можно будет изменить дополнительные настройки."
+
+msgid "Password-based authentication"
+msgstr "Вход по паролю"
+
+msgid "Enabled"
+msgstr "Включено"
+
+msgid "Whether the user will be able to authenticate using a password or not. If disabled, they may still be able to authenticate using other backends, such as Single Sign-On or LDAP."
+msgstr "Можно ли войти по паролю. Если отключить, могут остаться другие способы входа, например SSO или LDAP."
+
+msgid "Please enter your old password, for security’s sake, and then enter your new password twice so we can verify you typed it in correctly."
+msgstr "Введите текущий пароль, затем дважды введите новый."
+
+msgid "Skip to main content"
+msgstr "К основному содержанию"
+
+msgid "View site"
+msgstr "Открыть сайт"
+
+msgid "Show counts"
+msgstr "Показать количество"
+
+msgid "Hide counts"
+msgstr "Скрыть количество"
+
+msgid "Toggle theme (current theme: auto)"
+msgstr "Сменить тему (сейчас системная)"
+
+msgid "Toggle theme (current theme: light)"
+msgstr "Сменить тему (сейчас светлая)"
+
+msgid "Toggle theme (current theme: dark)"
+msgstr "Сменить тему (сейчас тёмная)"
+
+msgid "Authentication and Authorization"
+msgstr "Вход и права доступа"
+
+msgid "Model name"
+msgstr "Название модели"
+
+msgid "Add link"
+msgstr "Ссылка для добавления"
+
+msgid "Change or view list link"
+msgstr "Ссылка на список"
+
+msgid "Recent actions"
+msgstr "Последние действия"
+
+msgid "My actions"
+msgstr "Мои действия"
+
+msgid "Administration"
+msgstr "Администрирование"
+
+#, python-format
+msgid "%(app)s administration"
+msgstr "Управление приложением «%(app)s»"
+
+msgid "Start typing to filter…"
+msgstr "Начните вводить для фильтрации…"
+
+msgid "This object doesn’t have a change history. It probably wasn’t added via this admin site."
+msgstr "История изменений отсутствует. Возможно, запись создана вне панели управления."
+
+#, python-format
+msgid "View %s"
+msgstr "Просмотр — %s"
+
+msgid "Close"
+msgstr "Закрыть"
+
+msgid "Content Types"
+msgstr "Типы содержимого"
+
+msgid "Log entry"
+msgstr "Запись журнала"
+
+msgid "Session"
+msgstr "Сеанс"
+
+msgid "Permission"
+msgstr "Право доступа"
+
+msgid "Order line"
+msgstr "Позиция заказа"
+
+msgid "Order"
+msgstr "Заказ"
+
+msgid "Customer profile"
+msgstr "Профиль покупателя"
+
+msgid "Stock balance"
+msgstr "Остаток товара"
+
+msgid "Stock location"
+msgstr "Место хранения"
+
+msgid "Stock lot"
+msgstr "Партия товара"
+
+msgid "Stock move"
+msgstr "Движение товара"
+
+msgid "Stock reservation"
+msgstr "Резерв товара"
+
+msgid "Receipt scan event"
+msgstr "Сканирование при приёмке"
+
+msgid "Receipt scan session"
+msgstr "Сеанс сканирования"
+
+msgid "View"
+msgstr "Просмотр"
+
+#, python-format
+msgid "Your password must contain at least %(min_length)d character."
+msgid_plural "Your password must contain at least %(min_length)d characters."
+msgstr[0] "Пароль должен содержать не менее %(min_length)d символов."
+msgstr[1] "Пароль должен содержать не менее %(min_length)d символов."
+msgstr[2] "Пароль должен содержать не менее %(min_length)d символов."
+
+#, python-format
+msgid "This password is too short. It must contain at least %d character."
+msgid_plural "This password is too short. It must contain at least %d characters."
+msgstr[0] "Слишком короткий пароль. Минимум символов — %d."
+msgstr[1] "Слишком короткий пароль. Минимум символов — %d."
+msgstr[2] "Слишком короткий пароль. Минимум символов — %d."
+
+msgid "Sell products and prepare pickup orders"
+msgstr "Продавать товары и собирать заказы на самовывоз"
+
+msgid "Manage sales, pickups, customer groups, inventory and reports"
+msgstr "Управлять продажами, самовывозом, группами покупателей, запасами и отчётами"
+
+msgid "Open Pickups and select a paid order. Check the batch, location and quantity for each item. After packing, select Ready for pickup. Check the order number at the counter before you confirm collection."
+msgstr "В разделе «Самовывоз» выберите оплаченный заказ. Сверьте партию, место хранения и количество каждой позиции. После сборки нажмите «Готов к выдаче». На стойке сверьте номер заказа и подтвердите выдачу."
+
+msgid "Content type"
+msgstr "Тип содержимого"
+
+msgid "Online sale"
+msgstr "Онлайн-продажа"
+
+msgid "Name or barcode"
+msgstr "Товар или штрихкод"
+
+msgid "Name or login"
+msgstr "Имя или логин"
+
+msgid "Register sales use sales floor stock. Pickups can reserve items in either location. Available quantities exclude expired, undated and reserved units."
+msgstr "Касса продаёт товары только из торгового зала. Для самовывоза доступны оба места хранения. В доступный остаток не входят товары в резерве, без срока годности или с истёкшим сроком."
+
+msgid "Hold down “Control”, or “Command” on a Mac, to select more than one."
+msgstr "Для выбора нескольких значений удерживайте Ctrl или Command на Mac."
+
+msgid "username"
+msgstr "имя пользователя"
+
+msgid "password"
+msgstr "пароль"
+
+msgid "New password"
+msgstr "Новый пароль"
+
+msgid "New password confirmation"
+msgstr "Повторите новый пароль"
+
+msgid "Old password"
+msgstr "Текущий пароль"
+
+msgid "Password confirmation"
+msgstr "Повторите пароль"
+
+msgid "Change password"
+msgstr "Сменить пароль"
+
+msgid "Password change"
+msgstr "Смена пароля"
+
+msgctxt "order"
+msgid "Subtotal"
+msgstr "Сумма без скидки"
+
+#, python-format
+msgid "Stock receipt #%(id)s"
+msgstr "Приёмка №%(id)s"
+
+msgid "Qoyma administration"
+msgstr "Управление Qoyma"
+
+#, python-format
+msgid "Moved %(quantity)s %(unit)s of %(product)s to %(location)s."
+msgstr "Перемещено %(quantity)s %(unit)s товара «%(product)s». Место назначения — %(location)s."
+
+#, python-format
+msgid "Select %s to change"
+msgstr "Выберите запись для изменения — %s"
+
+#, python-format
+msgid "Select %s to view"
+msgstr "Выберите запись для просмотра — %s"
+
+#, python-format
+msgid "Add %s"
+msgstr "Добавить запись — %s"
+
+#, python-format
+msgid "Change %s"
+msgstr "Изменить запись — %s"
+

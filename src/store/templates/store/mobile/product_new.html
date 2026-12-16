@@ -1,0 +1,56 @@
+{% extends 'store/mobile/base.html' %}
+{% load i18n static %}
+{% block title %}{% trans "New product" %}{% endblock %}
+{% block back %}<a class="back" href="{% url 'app_stock' %}" aria-label="{% trans "Back" %}">‹</a>{% endblock %}
+{% block heading %}{% trans "New product" %}{% endblock %}
+{% block content %}
+<script src="{% static 'store/js/quantity.js' %}"></script>
+<div class="cam" id="cam" hidden><video id="video" autoplay playsinline muted></video><span class="aim"></span><span class="hint" id="cam-hint"></span></div>
+<button class="btn small primary" id="scan" type="button">📷 {% trans "Scan barcode" %}</button>
+<p class="muted" id="status" role="status" aria-live="polite" style="margin:6px 0 10px"></p>
+<form method="post" class="card" id="product-form">{% csrf_token %}
+  {{ form.non_field_errors }}
+  {% for field in form %}
+    <div class="field">{{ field.label_tag }}{{ field }}{{ field.errors }}</div>
+  {% endfor %}
+  <p class="muted">{% trans "New products start with zero stock. Use Receive stock to record deliveries. Categories and suppliers are maintained in the admin panel." %}</p>
+  <button class="btn primary" type="submit">{% trans "Save product" %}</button>
+</form>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'store/vendor/zxing-browser.min.js' %}"></script>
+<script src="{% static 'store/app/camera.js' %}"></script>
+<script>
+  // Scan -> fill the barcode field. A code that is already in the catalog is not created twice:
+  // the page links to the existing card instead.
+  const scan = document.getElementById('scan'), cam = document.getElementById('cam');
+  const barcode = document.getElementById('id_barcode'), status = document.getElementById('status');
+  barcode.setAttribute('inputmode', 'numeric');
+  const say = t => { status.textContent = t; document.getElementById('cam-hint').textContent = t; };
+  function closeCamera() { QoymaCamera.stop(); cam.hidden = true; scan.hidden = false; }
+  async function onCode(code) {
+    closeCamera();
+    barcode.value = code;
+    const res = await fetch('{% url "app_find" %}?code=' + encodeURIComponent(code));
+    status.textContent = '';
+    if (res.ok) {
+      const found = await res.json();
+      const link = document.createElement('a');
+      link.href = found.url;
+      link.textContent = interpolate(gettext('%(code)s is already in the catalog: %(name)s. Open it'), {code: code, name: found.name}, true);
+      status.append(link);
+    } else {
+      say(interpolate(gettext('Barcode %(code)s scanned. Now enter the name and price.'), {code: code}, true));
+      document.getElementById('id_name').focus();
+    }
+  }
+  async function openCamera() {
+    if (QoymaCamera.isOn()) { closeCamera(); return; }
+    cam.hidden = false; scan.hidden = true;
+    if (!await QoymaCamera.start(document.getElementById('video'), onCode, say)) { cam.hidden = true; scan.hidden = false; }
+  }
+  scan.addEventListener('click', openCamera);
+  // Opened from "Add new product" with an empty barcode: start the camera right away.
+  if (!barcode.value && !document.querySelector('.errorlist')) openCamera();
+</script>
+{% endblock %}

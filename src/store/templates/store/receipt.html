@@ -1,0 +1,81 @@
+{% load i18n %}{% get_current_language as LANGUAGE_CODE %}<!doctype html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qoyma — {% blocktrans trimmed with id=sale.pk %}Receipt #{{ id }}{% endblocktrans %}</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: {% if embed %}0{% else %}100vh{% endif %}; background: {% if embed %}transparent{% else %}#0f1b2d{% endif %};
+    font: 15px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: #1b2430;
+    display: flex; flex-direction: column; align-items: center; padding: {% if embed %}0{% else %}28px 16px{% endif %}; }
+  .bar { width: 100%; max-width: 380px; display: flex; gap: 8px; margin-bottom: 14px;
+    font-family: -apple-system, system-ui, sans-serif; }
+  .bar a, .bar button { flex: 1; text-align: center; padding: 10px; border-radius: 10px; border: 0; cursor: pointer;
+    font: 600 14px -apple-system, system-ui, sans-serif; text-decoration: none; background: #1c3050; color: #e8eef7; }
+  .bar button { background: #2bbf6e; color: #06210f; }
+  .paper { position: relative; width: 100%; max-width: 380px; background: #fbfaf6; padding: 22px 20px 26px;
+    border-radius: 6px 6px 0 0; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  .paper::after { content: ""; position: absolute; left: 0; right: 0; bottom: -10px; height: 10px;
+    background: linear-gradient(-45deg, transparent 7px, #fbfaf6 0) 0 0 / 14px 10px repeat-x,
+                linear-gradient(45deg, transparent 7px, #fbfaf6 0) 0 0 / 14px 10px repeat-x; }
+  .head { text-align: center; border-bottom: 1px dashed #9aa4b2; padding-bottom: 12px; margin-bottom: 6px; }
+  .head b { display: block; font-size: 17px; }
+  .head .sub { color: #5b6676; font-size: 12px; }
+  .head .no { display: block; font-size: 16px; font-weight: 700; margin-top: 8px; }
+  table { width: 100%; border-collapse: collapse; }
+  td { padding: 7px 0; vertical-align: top; border-bottom: 1px dotted #c9cfd8; }
+  td small { color: #5b6676; font-size: 12px; }
+  td.num { text-align: right; white-space: nowrap; padding-left: 12px; font-weight: 700; }
+  .total { display: flex; justify-content: space-between; font-size: 20px; font-weight: 800;
+    border-top: 2px solid #1b2430; margin-top: 10px; padding-top: 10px; }
+  .row { display: flex; justify-content: space-between; color: #3c4756; font-size: 13px; margin-top: 5px; }
+  .thanks { text-align: center; margin: 16px 0 0; font-weight: 700; }
+  .code { text-align: center; margin-top: 10px; font-size: 11px; color: #8a93a0; letter-spacing: .12em; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .bar { display: none; }
+    .paper { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+{% if not embed %}
+<div class="bar">
+  {% if request.GET.from == 'app' %}
+    {% if request.user.role == 'Cashier' %}
+      {% url 'app_sales' as back_url %}
+    {% else %}
+      {% url 'app_report' as report_url %}
+    {% endif %}
+  {% elif request.user.role == 'Cashier' %}
+    {% url 'pos_page' as back_url %}
+  {% else %}
+    {% url 'report_page' as report_url %}
+  {% endif %}
+  <a href="{% if report_url %}{{ report_url }}?day={{ sale.created_at|date:'Y-m-d' }}{% else %}{{ back_url }}{% endif %}">← {% trans "Back" %}</a>
+  <button type="button" onclick="window.print()">🖨 {% trans "Print" %}</button>
+</div>
+{% endif %}
+<article class="paper" aria-label="{% trans "Receipt" context "sales slip" %}">
+  <div class="head">
+    <b>{% trans "Bereke Grocery Store" %}</b>
+    <span class="sub">{% trans "Almaty" %} · Qoyma ERP</span>
+    <span class="no">{% blocktrans trimmed with id=sale.pk %}Receipt #{{ id }}{% endblocktrans %}</span>
+    <span class="sub">{{ sale.created_at|date:"d.m.Y · H:i" }}</span>
+  </div>
+  <table><tbody>
+  {% for it in items %}
+    <tr><td>{{ it.product.local_name }}<br><small>{{ it.quantity|floatformat:-2 }} {% trans it.product.unit %} × {{ it.unit_price|floatformat:-2 }} ₸{% if it.discount %}<br>{% trans "Discount" %} {{ it.discount|floatformat:-2 }} ₸{% endif %}</small></td>
+        <td class="num">{{ it.subtotal|floatformat:-2 }} ₸</td></tr>
+  {% endfor %}
+  </tbody></table>
+  <div class="total"><span>{% trans "Total" %}</span><span>{{ sale.total_amount|floatformat:-2 }} ₸</span></div>
+  <div class="row"><span>{% trans "Payment" %}</span><span>{% trans sale.get_payment_method_display %}</span></div>
+  <div class="row"><span>{% if sale.cashier_id %}{% trans "Cashier" %}{% else %}{% trans "Customer" %}{% endif %}</span><span>{{ sale.actor_label }}</span></div>
+  <div class="row"><span>{% trans "Items" %}</span><span>{{ items|length }}</span></div>
+  <p class="thanks">{% trans "Thank you for your purchase!" %}</p>
+  <div class="code">#{{ sale.pk|stringformat:"06d" }}</div>
+</article>
+</body>
+</html>

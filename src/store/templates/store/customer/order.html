@@ -1,0 +1,97 @@
+{% extends 'store/customer/base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Order #" %}{{ order.pk }}{% endblock %}
+{% block content %}
+<p class="breadcrumb">
+  {% if staff_order %}<a href="{% url 'commerce:fulfillment' %}">{% trans "Pickups" %}</a>
+  {% else %}<a href="{% url 'commerce:orders' %}">{% trans "My orders" %}</a>{% endif %}
+</p>
+<div class="title-row"><h1>{% trans "Order #" %}{{ order.pk }}</h1><span class="status {{ order.status }}">{{ order.get_status_display }}</span></div>
+{% if staff_order %}<p>{% trans "Customer" %} · {{ order.customer.get_full_name|default:order.customer.username }}</p>{% endif %}
+{% if not order.is_pickup %}
+  <p>{% trans "Archived order · Read only" %}</p>
+{% elif order.status == 'packed' %}
+  <p class="notice">{% if staff_order %}{% trans "Check the name and order number on the customer’s phone before handing over the bags." %}{% else %}{% trans "Show this order at the Bereke Market pickup counter to collect your items." %}{% endif %}</p>
+{% elif order.status == 'paid' %}
+  <p>{% if staff_order %}{% trans "Pack the reserved items below and bring them to the pickup counter before marking the order ready." %}{% else %}{% trans "We’re preparing your order. Refresh this page before you come to the pickup counter." %}{% endif %}</p>
+{% elif order.status == 'collected' %}
+  <p>{% trans "Collected at the Bereke Market counter." %}</p>
+{% else %}
+  <p>{% trans "Click & Collect · Pickup at Bereke Market" %}</p>
+{% endif %}
+<div class="two-column">
+  <section class="panel" aria-labelledby="items-heading">
+    <h2 id="items-heading">{% trans "Items" %}</h2>
+    <ul class="order-items">
+      {% for line in order.lines.all %}
+        <li><div><strong>{{ line.display_name }}</strong><span>{{ line.quantity|floatformat:-2 }} {% trans line.product.unit %} × {{ line.unit_price|floatformat:2 }} ₸</span></div><strong>{{ line.subtotal|floatformat:2 }} ₸</strong></li>
+      {% endfor %}
+    </ul>
+    <dl class="totals">
+      <div><dt>{% trans "Subtotal" context "order" %}</dt><dd>{{ order.subtotal|floatformat:2 }} ₸</dd></div>
+      {% if order.discount %}<div class="savings"><dt>{% trans "Regulars promotion" %}</dt><dd>−{{ order.discount|floatformat:2 }} ₸</dd></div>{% endif %}
+      <div class="total"><dt>{% trans "Total" %}</dt><dd>{{ order.total_amount|floatformat:2 }} ₸</dd></div>
+    </dl>
+    {% if staff_order and order.sale_id %}
+      {% if request.user.role == 'Cashier' %}<p>{% trans "Sale receipt #" %}{{ order.sale_id }}</p>
+      {% else %}<p><a href="{% url 'receipt_page' order.sale_id %}">{% trans "Sale receipt #" %}{{ order.sale_id }}</a></p>{% endif %}
+    {% endif %}
+  </section>
+  <aside class="panel">
+    <h2>{% trans "Order status" %}</h2>
+    <ol class="timeline">
+      {% for label, timestamp in statuses %}
+        <li{% if timestamp %} class="complete"{% endif %}>
+          <strong>{% trans label %}</strong>
+          {% if timestamp %}<span>{{ timestamp|date:'d.m.Y H:i' }}</span>{% else %}<span>{% trans "Pending" %}</span>{% endif %}
+        </li>
+      {% endfor %}
+    </ol>
+    {% if staff_order and order.is_pickup and order.status == 'paid' %}
+      <section aria-labelledby="picks-heading">
+        <h3 id="picks-heading">{% trans "Reserved stock to pick" %}</h3>
+        <ul class="order-items">
+          {% for pick in stock_picks %}
+            <li>
+              <div>
+                <strong>{{ pick.order_line.display_name }}</strong>
+                <span>{% trans pick.balance.location.name %} · {% trans "Batch" %} #{{ pick.balance.lot_id }}</span>
+                {% if pick.balance.lot.expiry_date %}
+                  <span>{% trans "Expires" %} {{ pick.balance.lot.expiry_date|date:"Y-m-d" }}</span>
+                  {% if pick.balance.lot.expiry_date < today %}<span>{% trans "Expired. Refresh this pick list before packing." %}</span>{% endif %}
+                {% else %}
+                  <span>{% trans "Expiry unknown. Refresh this pick list before packing." %}</span>
+                {% endif %}
+              </div>
+              <strong>{{ pick.quantity|floatformat:"-2" }} {% trans pick.order_line.product.unit %}</strong>
+            </li>
+          {% empty %}
+            <li>{% trans "This order has no active stock reservations." %}</li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+    {% if staff_order and next_action %}
+      <form method="post" action="{% url 'commerce:fulfill' order.pk %}">
+        {% csrf_token %}
+        {% if pick_reference %}<input type="hidden" name="pick_reference" value="{{ pick_reference }}">{% endif %}
+        <button class="button full-width" type="submit" name="status" value="{{ next_action.0 }}">{% trans next_action.1 %}</button>
+      </form>
+    {% elif not staff_order and order.is_pickup and order.status == 'placed' %}
+      <section class="payment-box" aria-labelledby="payment-heading">
+        <h3 id="payment-heading">{% trans "Test payment" %}</h3>
+        {% if test_payments %}
+          <p>{% trans "Choose a test result. No card details or money are collected." %}</p>
+          <form method="post" action="{% url 'commerce:payment' order.pk %}" class="payment-actions">
+            {% csrf_token %}
+            <button class="button" type="submit" name="result" value="approve">{% trans "Approve test payment" %}</button>
+            <button class="button subtle" type="submit" name="result" value="decline">{% trans "Simulate decline" %}</button>
+          </form>
+        {% else %}
+          <p>{% trans "Test payments are disabled in this environment." %}</p>
+        {% endif %}
+      </section>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

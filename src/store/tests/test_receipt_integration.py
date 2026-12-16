@@ -33,18 +33,30 @@ class ReceiptMigrationIntegrationTests(TransactionTestCase):
         executor = MigrationExecutor(connection)
         latest = executor.loader.graph.leaf_nodes()
         try:
-            executor.migrate([('store', '0005_merge_20261124_1857')])
-            milk = make_product(barcode='4870000000011', name='Milk 2.5% 1L', quantity=18)
-            actor = User.objects.create(username='counter')
-            movement = StockMovement.record(milk, 20, actor, reason='Shelf count')
+            old = [('store', '0005_merge_20261124_1857')]
+            executor.migrate(old)
+            # Use the models as they were at 0005: today's models have newer columns.
+            apps = executor.loader.project_state(old).apps
+            category = apps.get_model('store', 'Category').objects.create(name='Dairy')
+
+            def old_product(barcode, name, quantity=Decimal('20.00')):
+                return apps.get_model('store', 'Product').objects.create(
+                    barcode=barcode, name=name, category=category, sale_price=Decimal('550.00'),
+                    quantity=Decimal(quantity), expiry_date=timezone.localdate() + timedelta(days=10))
+
+            milk = old_product('4870000000011', 'Milk 2.5% 1L', 18)
+            actor = apps.get_model('store', 'User').objects.create(username='counter')
+            movement = apps.get_model('store', 'StockMovement').objects.create(
+                product=milk, actor=actor, username=actor.username, product_name=milk.name,
+                barcode=milk.barcode, before=20, after=milk.quantity, reason='Shelf count')
             # Both codes already exist for kefir. The migration must preserve
             # the two rows and their respective quantities for reconciliation.
-            legacy = make_product(barcode='4870000000028', name='Kefir 1L', quantity=3)
-            current = make_product(barcode='4870000000029', name='Kefir 1L', quantity=4)
-            custom = make_product(barcode='4870000000035', name='Custom item')
+            legacy = old_product('4870000000028', 'Kefir 1L', 3)
+            current = old_product('4870000000029', 'Kefir 1L', 4)
+            custom = old_product('4870000000035', 'Custom item')
             MigrationExecutor(connection).migrate(latest)
-            milk.refresh_from_db()
-            movement.refresh_from_db()
+            milk = Product.objects.get(pk=milk.pk)
+            movement = StockMovement.objects.get(pk=movement.pk)
             self.assertEqual((milk.barcode, milk.quantity), ('4870000000012', 18))
             self.assertEqual((movement.product_id, movement.barcode), (milk.pk, '4870000000011'))
             for product in (legacy, current, custom):
@@ -82,7 +94,9 @@ class ReceiptMigrationIntegrationTests(TransactionTestCase):
             migrated = StockReceipt.objects.get(pk=receipt.pk)
             self.assertTrue(migrated.posted)
             self.assertFalse(migrated.post())
-            self.assertEqual(Product.objects.get(pk=product.pk).quantity, Decimal('25'))
+            # Schema is at 0003 here, so read the column directly (today's model has newer ones).
+            qty = apps.get_model('store', 'Product').objects.get(pk=product.pk).quantity
+            self.assertEqual(qty, Decimal('25'))
         finally:
             executor = MigrationExecutor(connection)
             executor.migrate(executor.loader.graph.leaf_nodes())

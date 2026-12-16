@@ -1,0 +1,19 @@
+{% extends 'store/customer/base.html' %}
+{% load i18n %}
+{% block title %}{% trans "My orders" %}{% endblock %}
+{% block content %}
+<h1>{% trans "My orders" %}</h1>
+{% if page %}
+  <ul class="entries">
+    {% for order in page %}
+      <li><a class="entry" href="{% url 'commerce:order' order.pk %}">
+        <div><strong>{% trans "Order #" %}{{ order.pk }}</strong><span>{{ order.created_at|date:'d.m.Y H:i' }}</span></div>
+        <div><span class="status {{ order.status }}">{{ order.get_status_display }}</span><strong>{{ order.total_amount|floatformat:2 }} ₸</strong></div>
+      </a></li>
+    {% endfor %}
+  </ul>
+  {% include 'store/customer/pagination.html' %}
+{% else %}
+  <div class="panel"><p>{% trans "You have no orders yet." %}</p><a class="button" href="{% url 'commerce:catalog' %}">{% trans "Browse groceries" %}</a></div>
+{% endif %}
+{% endblock %}

@@ -3,6 +3,7 @@ import csv
 from collections import Counter, defaultdict
 from datetime import date, datetime, time, timedelta
 from decimal import Decimal
+from random import Random
 
 from django.conf import settings
 from django.core.management import call_command
@@ -13,11 +14,13 @@ from django.utils import timezone
 
 from store.models import Product, Sale, StockMovement, StockReceipt, StockReceiptItem, User
 from store.services.checkout import post_sale
+from store.services.stock import SALES_FLOOR, with_available_stock
+from store.stock_models import StockLot, StockMove
 
 WEEKS = 10
 DAYS = WEEKS * 7
-DEMO_CASHIER = 'fbis-demo-cashier'
-DEMO_RECEIVER = 'fbis-demo-receiver'
+DEMO_CASHIER = 'dana.ibrayeva'
+DEMO_RECEIVER = 'timur.baimurat'
 
 
 def load_schedule(path):
@@ -46,9 +49,9 @@ def replenish_shortages(baskets, actor, day, shelf_life):
             required[item['barcode']] += item['qty']
 
     by_supplier = defaultdict(list)
-    for product in Product.objects.filter(barcode__in=required).order_by('barcode'):
+    for product in with_available_stock(Product.objects.filter(barcode__in=required), today=day, sales_floor_only=True).order_by('barcode'):
         demand = required[product.barcode]
-        if product.quantity >= demand:
+        if product.available_quantity >= demand:
             continue
         by_supplier[product.supplier_id].append(StockReceiptItem(
             product=product,
@@ -57,15 +60,25 @@ def replenish_shortages(baskets, actor, day, shelf_life):
             expiry_date=day + timedelta(days=shelf_life[product.barcode]),
         ))
 
-    received_at = timezone.make_aware(datetime.combine(day, time(8)))
     for supplier_id, lines in by_supplier.items():
+        minute = (day.toordinal() * 7 + supplier_id * 11) % 49
+        received_at = timezone.make_aware(datetime.combine(day, time(8, minute)))
         receipt = StockReceipt.objects.create(supplier_id=supplier_id, received_by=actor)
         for line in lines:
             line.stock_receipt = receipt
         StockReceiptItem.objects.bulk_create(lines)
-        receipt.post()
+        # Historical demo receipts were stocked directly on the shelf before trading.
+        receipt.post(location_code=SALES_FLOOR)
         StockReceipt.objects.filter(pk=receipt.pk).update(received_at=received_at)
         StockMovement.objects.filter(receipt_item__stock_receipt=receipt).update(recorded_at=received_at)
+        lots = StockLot.objects.filter(receipt_line__stock_receipt=receipt)
+        lots.update(created_at=received_at)
+        StockMove.objects.filter(lot__in=lots, kind=StockMove.Kind.RECEIPT).update(created_at=received_at)
+
+
+def checkout_times(day, basket_count):
+    minutes = sorted(Random(day.toordinal()).sample(range(9 * 60, 20 * 60 + 30), basket_count))
+    return [timezone.make_aware(datetime.combine(day, time(*divmod(value, 60)))) for value in minutes]
 
 
 class Command(BaseCommand):
@@ -124,25 +137,31 @@ class Command(BaseCommand):
             raise CommandError('The product catalog or opening stock differs from the demo. Use a fresh database.')
 
         shelf_life = {code: int(row['days_to_expiry']) for code, row in catalog.items()}
-        if any(
-            shelf_life.get(item['barcode'], 0) <= DAYS
-            for baskets in schedule.values() for _, items in baskets for item in items
-        ):
+        historical_barcodes = {item['barcode'] for baskets in schedule.values() for _, items in baskets for item in items}
+        if any(shelf_life.get(barcode, 0) <= DAYS for barcode in historical_barcodes):
             raise CommandError('The historical fixture must reference shelf-stable demo products.')
 
-        cashier = User.objects.create_user(DEMO_CASHIER, role='Cashier', is_active=False)
-        receiver = User.objects.create_user(DEMO_RECEIVER, role='Manager', is_active=False)
+        cashier = User.objects.create_user(
+            DEMO_CASHIER, role='Cashier', first_name='Dana', last_name='Ibrayeva', is_active=False,
+        )
+        receiver = User.objects.create_user(
+            DEMO_RECEIVER, role='Manager', first_name='Timur', last_name='Baimurat', is_active=False,
+        )
         first = end - timedelta(days=DAYS - 1)
+        opening_date = timezone.make_aware(datetime.combine(first, time(8)))
+        opening_lots = StockLot.objects.filter(is_opening=True, product__barcode__in=historical_barcodes)
+        opening_lots.update(created_at=opening_date)
+        StockMove.objects.filter(lot__in=opening_lots, kind=StockMove.Kind.OPENING).update(created_at=opening_date)
         for offset in range(DAYS):
             day = first + timedelta(days=offset)
             # Each seven-day block keeps the fixture's weekday pattern even when the anchor moves.
             baskets = schedule[offset // 7, day.weekday()]
             replenish_shortages(baskets, receiver, day, shelf_life)
-            for index, (payment, items) in enumerate(baskets):
-                sale = post_sale(cashier, items, payment)
-                sold_at = timezone.make_aware(datetime.combine(day, time(10 + 3 * index)))
+            for sold_at, (payment, items) in zip(checkout_times(day, len(baskets)), baskets, strict=True):
+                sale = post_sale(cashier, items, payment, today=day)
                 Sale.objects.filter(pk=sale.pk).update(created_at=sold_at)
                 StockMovement.objects.filter(sale_item__sale=sale).update(recorded_at=sold_at)
+                StockMove.objects.filter(sale_item__sale=sale, kind=StockMove.Kind.SALE).update(created_at=sold_at)
 
         self.stdout.write(self.style.SUCCESS(
             f'FBIS demo loaded {expected_sales} synthetic sales from {first} through {end}.'

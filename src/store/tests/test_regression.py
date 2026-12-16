@@ -33,6 +33,7 @@ class ReportExcelRegressionTests(TestCase):
             min_quantity=Decimal('5.00'), expiry_date=self.future,
         )
         self.bread = make_product(
+            unit='kg',
             barcode='4870000000035', name='Rye Bread', category=self.category,
             sale_price=Decimal('200.00'), quantity=Decimal('3.00'),
             min_quantity=Decimal('5.00'), expiry_date=self.future,
@@ -143,14 +144,18 @@ class ReportExcelRegressionTests(TestCase):
         self.assertEqual(sales_ws['F2'].number_format, '#,##0.00 "₸"')
         self.assertEqual(sales_ws['G2'].number_format, '#,##0.00 "₸"')
         self.assertEqual(sales_ws['D5'].value, 'Total')
-        self.assertEqual(sales_ws['E5'].value, '=SUM(E2:E4)')
+        self.assertEqual(summary['unit_totals'], {'kg': Decimal('4.00'), 'pcs': Decimal('2.00')})
+        self.assertIsNone(summary['units'])
+        self.assertEqual(sales_ws['E5'].value, '=SUMIF(I2:I4,I5,E2:E4)')
+        self.assertEqual(sales_ws['E6'].value, '=SUMIF(I2:I4,I6,E2:E4)')
+        self.assertEqual((sales_ws['I5'].value, sales_ws['I6'].value), ('kg', 'pcs'))
         self.assertEqual(sales_ws['G5'].value, '=SUM(G2:G4)')
-        self.assertEqual(sales_ws.auto_filter.ref, 'A1:H4')
+        self.assertEqual(sales_ws.auto_filter.ref, 'A1:I4')
         self.assertEqual(sales_ws.freeze_panes, 'A2')
 
         top_ws = wb['Top products']
-        self.assertEqual(top_ws['A2'].value, 'Rye Bread')
-        self.assertEqual(top_ws['B2'].value, 4.0)
+        self.assertEqual(top_ws['A2'].value, 'Milk 2.5% 1L')
+        self.assertEqual(top_ws['B2'].value, 2.0)
         self.assertEqual(top_ws['B2'].number_format, 'General')
         self.assertEqual(top_ws['C2'].number_format, '#,##0.00 "₸"')
 
@@ -184,7 +189,7 @@ class ReportExcelRegressionTests(TestCase):
         self.assertEqual(top_ws.max_row, 6)  # header + 5 products
         self.assertEqual(
             [top_ws[f'A{r}'].value for r in range(2, 7)],
-            ['Rye Bread', 'Extra Item 0', 'Extra Item 1', 'Extra Item 2', 'Extra Item 3'],
+            ['Rye Bread', 'Milk 2.5% 1L', 'Extra Item 0', 'Extra Item 1', 'Extra Item 2'],
         )
         top_chart = top_ws._charts[0]
         self.assertIsInstance(top_chart, BarChart)
@@ -205,6 +210,7 @@ class ReportAndPosTemplateNov18Tests(TestCase):
             sale_price=Decimal('550.00'), quantity=Decimal('20.00'), expiry_date=future,
         )
         self.cheese = make_product(
+            unit='kg',
             barcode='4870000000097', name='Cheese 200g', category=dairy,
             sale_price=Decimal('400.00'), quantity=Decimal('20.00'), expiry_date=future,
         )
@@ -229,19 +235,21 @@ class ReportAndPosTemplateNov18Tests(TestCase):
         self.assertContains(res, 'Download Excel')
         self.assertContains(res, 'href="/report/csv/"')
         self.assertContains(res, timezone.localdate().strftime('%d.%m.%Y'))
-        self.assertContains(res, '<header class="analytics-header">')
-        stylesheet = 'store/css/report.css'
+        self.assertContains(res, '<header class="workspace-header">')
+        self.assertContains(res, 'aria-label="Store navigation"')
+        self.assertContains(res, '<a href="/report/" class="workspace-link" aria-current="page">')
+        self.assertContains(res, f'<link rel="stylesheet" href="{static("store/css/report.css")}">', html=True)
+        stylesheet = 'store/css/workspace.css'
         self.assertContains(res, f'<link rel="stylesheet" href="{static(stylesheet)}">', html=True)
         styles = Path(finders.find(stylesheet)).read_text(encoding='utf-8')
-        # The responsive header and its navigation may wrap on a narrow screen.
-        self.assertRegex(styles, r'\.analytics-header\b[^{}]*\{[^{}]*\bflex-wrap:\s*wrap\b')
+        self.assertRegex(styles, r'\.workspace-nav\b[^{}]*\{[^{}]*\bflex-wrap:\s*wrap\b')
         self.assertContains(res, '1600.00 ₸')
         # Unified table cell formatting: integer qty renders as "2", decimal as "1.25".
         self.assertContains(
-            res, '<tr><td>Milk 2.5%</td><td>2</td><td>1100.00</td></tr>', html=True,
+            res, '<tr><td>Milk 2.5%</td><td>2 pcs</td><td>1100.00</td></tr>', html=True,
         )
         self.assertContains(
-            res, '<tr><td>Cheese 200g</td><td>1.25</td><td>500.00</td></tr>', html=True,
+            res, '<tr><td>Cheese 200g</td><td>1.25 kg</td><td>500.00</td></tr>', html=True,
         )
 
     def test_pos_header_shows_weekday_and_date_and_role_links(self):

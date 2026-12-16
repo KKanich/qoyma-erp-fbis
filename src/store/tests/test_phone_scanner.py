@@ -28,7 +28,7 @@ class PhoneScannerTests(TestCase):
         return self.post('scanner_submit', {'request_id': str(request_id or uuid.uuid4()),
             'barcode': barcode or self.product.barcode}, self.phone)
 
-    def test_phone_to_mac_acknowledgement_does_not_change_inventory(self):
+    def test_phone_to_receipt_acknowledgement_does_not_change_inventory(self):
         response = self.scan()
         self.assertEqual(response.status_code, 200)
         event = response.json()
@@ -50,6 +50,11 @@ class PhoneScannerTests(TestCase):
         self.scan()
         self.assertEqual(ReceiptScanEvent.objects.count(), 2)
 
+    def test_poll_reports_phone_connected_after_phone_opens_link(self):
+        self.assertFalse(self.post('scanner_poll').json()['phone_connected'])
+        self.assertEqual(self.phone.get(reverse('scanner_phone', args=[self.sid])).status_code, 200)
+        self.assertTrue(self.post('scanner_poll').json()['phone_connected'])
+
     def test_other_user_and_cashier_cannot_access_pairing(self):
         other = User.objects.create_superuser('other', password='test-only')
         self.phone.force_login(other)
@@ -64,7 +69,7 @@ class PhoneScannerTests(TestCase):
         self.assertEqual(self.phone.get(reverse('scanner_phone', args=[self.sid])).status_code, 302)
 
     def test_expired_closed_and_disconnected_sessions_reject_scans(self):
-        ReceiptScanSession.objects.filter(pk=self.sid).update(heartbeat_at=timezone.now()-timedelta(seconds=30))
+        ReceiptScanSession.objects.filter(pk=self.sid).update(heartbeat_at=timezone.now()-timedelta(minutes=3))
         self.assertEqual(self.scan().status_code, 409)
         self.post('scanner_poll')
         self.assertEqual(self.scan().status_code, 200)
@@ -80,6 +85,21 @@ class PhoneScannerTests(TestCase):
         self.assertEqual(self.post('scanner_submit', {'barcode': self.product.barcode, 'request_id': 'bad'}).status_code, 400)
         self.assertEqual(self.client.post(reverse('scanner_submit', args=[self.sid]), '[1]', content_type='application/json').status_code, 400)
         self.assertFalse(ReceiptScanEvent.objects.exists())
+
+    def test_open_receipt_can_look_up_products_added_since_it_was_loaded(self):
+        url = reverse('scanner_product')
+        barcode = '0012345678901'
+        self.assertEqual(self.client.get(url, {'barcode': barcode}).status_code, 404)
+        product = make_product(barcode=barcode, name='New catalog item')
+        self.assertEqual(self.client.get(url, {'barcode': barcode}).json(), {
+            'id': product.id, 'name': product.name, 'unit': 'pcs',
+        })
+        self.assertEqual(self.client.get(url, {'barcode': 'invalid'}).status_code, 400)
+        self.assertEqual(Client().get(url, {'barcode': barcode}).status_code, 401)
+
+    def test_browser_timer_throttling_does_not_disconnect_phone(self):
+        ReceiptScanSession.objects.filter(pk=self.sid).update(heartbeat_at=timezone.now()-timedelta(seconds=70))
+        self.assertEqual(self.scan().status_code, 200)
 
     def test_ack_is_idempotent_and_sessions_are_isolated(self):
         event = self.scan().json()
@@ -113,3 +133,42 @@ class PhoneScannerTests(TestCase):
         receipt = StockReceipt.objects.create(supplier=supplier, received_by=self.owner, posted=True)
         response = self.client.post(reverse('scanner_create'), json.dumps({'receipt_id': receipt.pk}), content_type='application/json')
         self.assertEqual(response.status_code, 400)
+
+
+class PosPhoneScannerTests(TestCase):
+    def setUp(self):
+        self.cashier = User.objects.create_user('pos-cashier', password='test-only', role='Cashier')
+        self.product = make_product()
+        self.client.force_login(self.cashier)
+        self.phone = Client()
+        self.phone.force_login(self.cashier)
+
+    def create(self, purpose, **data):
+        return self.client.post(reverse('scanner_create'), {'purpose': purpose, **data},
+                                content_type='application/json')
+
+    def test_cashier_can_receive_phone_events_in_a_pos_session(self):
+        response = self.create('pos')
+        self.assertEqual(response.status_code, 201)
+        sid = response.json()['id']
+        self.assertEqual(ReceiptScanSession.objects.get(pk=sid).purpose, 'pos')
+        self.assertContains(self.phone.get(reverse('scanner_phone', args=[sid])), 'POS scanner')
+        scan = self.phone.post(reverse('scanner_submit', args=[sid]), {
+            'request_id': str(uuid.uuid4()), 'barcode': self.product.barcode,
+        }, content_type='application/json')
+        self.assertEqual(scan.status_code, 200)
+        events = self.client.post(reverse('scanner_poll', args=[sid]), {},
+                                  content_type='application/json').json()
+        self.assertEqual(events['events'][0]['barcode'], self.product.barcode)
+        self.product.refresh_from_db()
+        self.assertEqual(self.product.quantity, 20)
+
+    def test_cashier_cannot_pair_or_look_up_products_for_receiving(self):
+        self.assertEqual(self.create('receipt').status_code, 403)
+        self.assertEqual(self.client.get(reverse('scanner_product'), {'barcode': self.product.barcode}).status_code, 403)
+
+    def test_pos_session_ignores_receipt_id(self):
+        receipt = StockReceipt.objects.create(supplier=Supplier.objects.create(name='Supplier'), received_by=self.cashier)
+        response = self.create('pos', receipt_id=receipt.pk)
+        self.assertEqual(response.status_code, 201)
+        self.assertIsNone(ReceiptScanSession.objects.get(pk=response.json()['id']).receipt)

@@ -5,84 +5,182 @@
     const start = document.getElementById('camera-start');
     const stop = document.getElementById('camera-stop');
     const retry = document.getElementById('scan-retry');
+    const manualForm = document.getElementById('manual-entry');
     const manual = document.getElementById('manual-send');
-    const csrf = document.querySelector('[name=csrfmiddlewaretoken]').value;
+    const manualCode = document.getElementById('manual-code');
+    const csrf = root.querySelector('[name=csrfmiddlewaretoken]').value;
     const video = document.getElementById('camera-preview');
-    // Own the stream and the decode loop: ZXing's built-in loop silently stops the stream
-    // (black preview on iPhone) after any unexpected per-frame error.
-    let stream = null, scanTimer = null, reader = null, canvas = null, context = null;
-    const stats = document.getElementById('scan-stats');
-    let frames = 0;
-    // EAN-13 only + TRY_HARDER (more rows, also tries the frame rotated 90°).
-    // Numeric keys = ZXing DecodeHintType: 2 = POSSIBLE_FORMATS, 3 = TRY_HARDER.
+    const viewfinder = video.closest('.viewfinder');
+    const cameraStatus = document.getElementById('scan-stats');
+    const cameraPicker = document.getElementById('camera-picker');
+    const cameraDevice = document.getElementById('camera-device');
+    const media = navigator.mediaDevices;
+    const frameTimeout = 8000;
+    const repeatGap = 1500;
+    const expectedDecodeErrors = ['NotFoundException', 'ChecksumException', 'FormatException'];
+    let camera = null, reader = null, canvas = null, context = null;
+    let pending = null, busy = false, sessionEnded = false;
+    let lastCode = null, lastSeenAt = 0;
+
     function createReader() {
+        // ZXing's UMD bundle does not export DecodeHintType: 2 = POSSIBLE_FORMATS, 3 = TRY_HARDER.
         const hints = new Map([[2, [ZXingBrowser.BarcodeFormat.EAN_13]], [3, true]]);
         return new ZXingBrowser.BrowserMultiFormatOneDReader(hints);
     }
-    let starting = false, armed = true, pending = null, timer = null, busy = false;
-    const id = () => (crypto.randomUUID ? crypto.randomUUID()
-        : '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, c =>
-            (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16)));
-    function stopCamera() {
-        clearTimeout(scanTimer); scanTimer = null;
-        stream?.getTracks().forEach(track => track.stop()); stream = null;
+
+    function stopCamera(status = '') {
+        const current = camera;
+        camera = null;
+        clearTimeout(current?.timer);
+        current?.stream?.getTracks().forEach(track => track.stop());
         video.srcObject = null;
-        if (stats) stats.textContent = '';
-        stop.hidden = true; start.disabled = false;
+        viewfinder.hidden = true;
+        stop.hidden = true;
+        start.disabled = sessionEnded;
+        cameraDevice.disabled = sessionEnded;
+        cameraStatus.textContent = status;
     }
-    function waitForFrames(timeout = 8000) {
+
+    function waitForFrames(current) {
         return new Promise((resolve, reject) => {
-            const began = Date.now();
+            const deadline = performance.now() + frameTimeout;
             (function check() {
-                if (!stream) return reject(Object.assign(new Error('stopped'), {name: 'AbortError'}));
-                if (video.videoWidth > 0 && video.readyState >= 2) return resolve();
-                if (Date.now() - began > timeout) return reject(Object.assign(new Error('no frames'), {name: 'NoFramesError'}));
+                if (camera !== current) return resolve();
+                if (video.videoWidth > 0 && video.readyState >= 2 && !video.paused) return resolve();
+                if (performance.now() > deadline) return reject({name: 'NoFramesError'});
                 setTimeout(check, 100);
             })();
         });
     }
-    function scanFrame() {
-        if (!stream) return;
-        frames += 1;
-        if (stats && frames % 4 === 0 && !stats.dataset.soundHint) stats.textContent = `Камера сканирует… кадров: ${frames}`;
-        try {
-            const scale = Math.min(1, 1600 / Math.max(video.videoWidth, video.videoHeight));
-            const width = Math.round(video.videoWidth * scale), height = Math.round(video.videoHeight * scale);
-            if (width > 0 && height > 0 && !document.hidden) {
-                // Every other frame is rotated 90°, so a barcode held vertically is read too
-                // (ZXing's own TRY_HARDER rotation does not work in this build).
-                const rotate = frames % 2 === 1;
-                const cw = rotate ? height : width, ch = rotate ? width : height;
-                if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
-                context.setTransform(1, 0, 0, 1, 0, 0);
-                if (rotate) { context.translate(cw / 2, ch / 2); context.rotate(-Math.PI / 2); context.translate(-width / 2, -height / 2); }
-                context.drawImage(video, 0, 0, width, height);
-                const result = reader.decodeFromCanvas(canvas);
-                if (result) captured(result.getText());
-            }
-        } catch (error) { /* no barcode in this frame (or a transient frame error): keep scanning */ }
-        scanTimer = setTimeout(scanFrame, 250);
+
+    function decodeFrame(current) {
+        const scale = Math.min(1, 1600 / Math.max(video.videoWidth, video.videoHeight));
+        const width = Math.round(video.videoWidth * scale);
+        const height = Math.round(video.videoHeight * scale);
+        // Try both orientations. The bundled reader's automatic rotation does not handle canvas input.
+        const rotate = current.rotate;
+        current.rotate = !rotate;
+        const canvasWidth = rotate ? height : width;
+        const canvasHeight = rotate ? width : height;
+        if (canvas.width !== canvasWidth) canvas.width = canvasWidth;
+        if (canvas.height !== canvasHeight) canvas.height = canvasHeight;
+        if (rotate) context.setTransform(0, -1, 1, 0, 0, width);
+        else context.setTransform(1, 0, 0, 1, 0, 0);
+        context.drawImage(video, 0, 0, width, height);
+        const result = reader.decodeFromCanvas(canvas);
+        if (result) captured(result.getText());
     }
+
+    function scanFrame(current) {
+        if (camera !== current) return;
+        try {
+            if (!video.paused && video.readyState >= 2 && video.videoWidth && video.currentTime !== current.lastTime) {
+                current.lastTime = video.currentTime;
+                current.lastFrameAt = performance.now();
+                decodeFrame(current);
+            } else if (performance.now() - current.lastFrameAt > frameTimeout) {
+                stopCamera(cameraError({name: 'NoFramesError'}));
+                return;
+            }
+        } catch (error) {
+            if (!expectedDecodeErrors.includes(error.getKind?.()) && error.name !== 'InvalidStateError') {
+                stopCamera(gettext('The scanner couldn’t read the camera feed. Restart the camera or enter the barcode manually.'));
+                return;
+            }
+        }
+        current.timer = setTimeout(() => scanFrame(current), 250);
+    }
+
     function cameraError(error) {
         const reasons = {
-            NotAllowedError: 'Доступ к камере запрещён. iPhone: Настройки → Safari → Камера → «Разрешить», затем обновите страницу.',
-            NotFoundError: 'Камера не найдена.',
-            NotReadableError: 'Камера занята другим приложением. Закройте его и попробуйте снова.',
-            OverconstrainedError: 'Камера не поддерживает нужный режим.',
-            NoFramesError: 'Камера включилась, но не передаёт изображение. Нажмите «Включить камеру» ещё раз или откройте страницу в Safari.',
+            NotAllowedError: gettext('Camera access was denied. Allow it in your browser’s site settings and try again.'),
+            NotFoundError: gettext('No camera was found. Connect a camera or enter the barcode manually.'),
+            NotReadableError: gettext('The camera may be in use. Close other apps using it and try again.'),
+            NoFramesError: gettext('The camera stopped sending video. Restart it or choose another camera.'),
         };
-        return reasons[error?.name] || `Камера недоступна (${error?.name || 'ошибка'}: ${error?.message || ''}).`;
+        return reasons[error.name] || gettext('The camera could not start. Try again or enter the barcode manually.');
     }
-    async function json(url, options = {}) {
-        const response = await fetch(url, {credentials: 'same-origin', ...options});
-        const data = await response.json().catch(() => ({}));
-        if (!response.ok) throw Object.assign(new Error(data.error || 'Соединение прервано. Войдите под тем же пользователем, что на Mac.'), {status: response.status});
-        return data;
+
+    async function updateCameras(current, deviceId) {
+        if (!media.enumerateDevices) return;
+        try {
+            const devices = await media.enumerateDevices();
+            if (camera !== current) return;
+            const inputs = devices.filter(device => device.kind === 'videoinput' && device.deviceId);
+            const options = inputs.map((device, index) => new Option(device.label ||
+                interpolate(gettext('Camera %(number)s'), {number: index + 1}, true), device.deviceId));
+            cameraDevice.replaceChildren(new Option(gettext('Automatic'), ''), ...options);
+            cameraDevice.value = inputs.some(device => device.deviceId === deviceId) ? deviceId : '';
+            cameraPicker.hidden = inputs.length < 2;
+        } catch {
+            // Scanning still works when the browser does not expose a camera list.
+        }
     }
-    // --- Sounds -----------------------------------------------------------------------------
-    // <audio> elements with generated WAV beeps: unlike Web Audio, media elements on iPhone
-    // still play when the ring/silent switch is set to silent. iOS lets an element play
-    // later only after it was started once inside a user tap, hence unlockSound().
+
+    async function startCamera(deviceId) {
+        if (sessionEnded || camera || document.hidden) return;
+        if (!window.isSecureContext) {
+            cameraStatus.textContent = gettext('Open the scanner over HTTPS to use the camera, or enter the barcode manually.');
+            return;
+        }
+        if (!media?.getUserMedia) {
+            cameraStatus.textContent = gettext('Camera access is unavailable in this browser. Enter the barcode manually.');
+            return;
+        }
+        if (!window.ZXingBrowser) {
+            cameraStatus.textContent = gettext('The scanner couldn’t load. Refresh the page or enter the barcode manually.');
+            return;
+        }
+        const current = {stream: null, timer: null, rotate: false, lastTime: null, lastFrameAt: 0};
+        camera = current;
+        start.disabled = true;
+        stop.hidden = false;
+        cameraStatus.textContent = gettext('Starting the camera…');
+        try {
+            reader ||= createReader();
+            canvas ||= document.createElement('canvas');
+            context ||= canvas.getContext('2d', {willReadFrequently: true});
+            if (!context) throw new Error('Canvas unavailable');
+            const videoOptions = {width: {ideal: 1920}, height: {ideal: 1080}};
+            if (deviceId) videoOptions.deviceId = {exact: deviceId};
+            else videoOptions.facingMode = {ideal: 'environment'};
+            const stream = await media.getUserMedia({audio: false, video: videoOptions}).catch(error => {
+                if (camera !== current || !['NotFoundError', 'OverconstrainedError'].includes(error.name)) throw error;
+                return media.getUserMedia({audio: false, video: true});
+            });
+            if (camera !== current) {
+                stream.getTracks().forEach(track => track.stop());
+                return;
+            }
+            current.stream = stream;
+            const track = stream.getVideoTracks()[0];
+            track.addEventListener('ended', () => {
+                if (camera === current) stopCamera(gettext('The camera disconnected. Restart it or enter the barcode manually.'));
+            });
+            enableAutofocus(track);
+            viewfinder.hidden = false;
+            video.srcObject = stream;
+            await Promise.all([video.play(), waitForFrames(current)]);
+            if (camera !== current) return;
+            cameraStatus.textContent = gettext('Line up the barcode with the red line.');
+            current.lastFrameAt = performance.now();
+            updateCameras(current, track.getSettings?.()?.deviceId);
+            scanFrame(current);
+        } catch (error) {
+            if (camera === current) stopCamera(cameraError(error));
+        }
+    }
+
+    async function enableAutofocus(track) {
+        try {
+            if (track.getCapabilities?.()?.focusMode?.includes('continuous')) {
+                await track.applyConstraints({...track.getConstraints?.(), advanced: [{focusMode: 'continuous'}]});
+            }
+        } catch {
+            // Autofocus controls are optional.
+        }
+    }
+    // Use separate sounds for accepted and rejected scans. Some browsers require a tap to play them.
     function wav(tones) {
         const rate = 22050, samples = [];
         for (const [freq, ms] of tones) {
@@ -114,121 +212,139 @@
             audio.play().then(() => { audio.pause(); audio.currentTime = 0; audio.muted = false; })
                 .catch(() => { audio.muted = false; soundUnlocked = false; });
         }
-        if (stats?.dataset.soundHint) { delete stats.dataset.soundHint; stats.textContent = ''; }
     }
-    function feedback(kind) {
-        try { const audio = sounds[kind]; audio.currentTime = 0; audio.play().catch(() => {}); } catch (ignored) { /* no sound */ }
-        navigator.vibrate?.(kind === 'ok' ? 80 : [120, 80, 120]); // Android; iPhone browsers ignore it
-        message.classList.remove('ok', 'error'); void message.offsetWidth; message.classList.add(kind);
-    }
-    // --- Continuous scanning ------------------------------------------------------------------
-    // The camera stays on. After Mac answers, the scanner re-arms by itself. The same code is
-    // counted again only after it has been out of view for REPEAT_GAP_MS, so a barcode held in
-    // front of the camera adds one unit, not one per frame. A different code is accepted at once.
-    const REPEAT_GAP_MS = 1500;
-    let lastCode = null, lastSeenAt = 0;
-    function rearm() {
-        armed = true; manual.disabled = false;
-    }
-    function completed(event) {
-        pending = null;
-        const applied = event.status === 'applied';
-        message.textContent = applied ? `✓ Добавлено на Mac. ${event.message}` : `✗ Не добавлено: ${event.message}`;
-        feedback(applied ? 'ok' : 'error');
-        retry.hidden = true;
-        rearm();
-    }
-    async function awaitMac(url, attempts = 0) {
+
+    function report(text, kind) {
+        message.textContent = text;
+        message.classList.remove('ok', 'error');
+        if (!kind) return;
+        message.classList.add(kind);
         try {
-            const event = await json(url);
-            if (event.status !== 'pending') { completed(event); return; }
-            if (attempts >= 30) throw new Error('Нет подтверждения Mac. Откройте вкладку прихода и повторите отправку.');
-            timer = setTimeout(() => awaitMac(url, attempts + 1), 1000);
-        } catch (error) { failure(error); }
+            const audio = sounds[kind];
+            audio.currentTime = 0;
+            audio.play().catch(() => {});
+            navigator.vibrate?.(kind === 'ok' ? 80 : [120, 80, 120]);
+        } catch { /* Feedback is optional. */ }
     }
-    function failure(error) {
-        message.textContent = error.message;
-        feedback('error');
-        if ([400, 404].includes(error.status)) { pending = null; rearm(); }
-        else if ([401, 403, 410].includes(error.status)) {
-            pending = null; stopCamera(); manual.disabled = true; start.disabled = true;
-        } else { retry.hidden = false; }
+
+    const connectionError = gettext('The connection was interrupted. Check your connection and try again.');
+
+    async function json(url, options) {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 10000);
+        try {
+            const response = await fetch(url, {credentials: 'same-origin', signal: controller.signal, ...options});
+            const data = await response.json().catch(() => null);
+            const validEvent = ['applied', 'rejected'].includes(data?.status)
+                || (data?.status === 'pending' && typeof data.status_url === 'string');
+            if (!response.ok || !validEvent) {
+                throw Object.assign(new Error(data?.error || connectionError), {
+                    status: response.status, serverError: Boolean(data?.error),
+                });
+            }
+            return data;
+        } catch (error) {
+            if (['AbortError', 'TypeError'].includes(error.name)) throw new Error(connectionError);
+            throw error;
+        } finally {
+            clearTimeout(timeout);
+        }
     }
+
     async function send() {
         if (!pending || busy) return;
-        busy = true; retry.hidden = true;
+        busy = true;
+        retry.hidden = true;
+        report(interpolate(gettext('Recognized %(barcode)s. Sending…'), {barcode: pending.barcode}, true));
+        let submitting = true;
         try {
-            const event = await json(root.dataset.submitUrl, {method: 'POST',
+            let event = await json(root.dataset.submitUrl, {method: 'POST',
                 headers: {'Content-Type': 'application/json', 'X-CSRFToken': csrf}, body: JSON.stringify(pending)});
-            if (event.status !== 'pending') completed(event);
-            else { message.textContent = 'Код отправлен. Ожидаем добавления на Mac…'; awaitMac(event.status_url); }
-        } catch (error) { failure(error); }
-        finally { busy = false; }
+            submitting = false;
+            if (event.status === 'pending') report(gettext('Code sent. Waiting for confirmation…'));
+            const deadline = performance.now() + 120000;
+            let delay = 1000;
+            while (event.status === 'pending') {
+                if (performance.now() >= deadline) {
+                    throw new Error(gettext('No confirmation. Open the POS or receiving tab and send again.'));
+                }
+                await new Promise(resolve => setTimeout(resolve, delay));
+                event = await json(event.status_url);
+                delay = Math.min(delay * 2, 5000);
+            }
+            const applied = event.status === 'applied';
+            if (applied && manualCode.value.trim() === pending.barcode) manualCode.value = '';
+            const statusText = applied
+                ? (root.dataset.purpose === 'pos' ? gettext('✓ Added. %(message)s') : gettext('Added to receipt. %(message)s'))
+                : gettext('✗ Not added: %(message)s');
+            report(interpolate(statusText, {message: event.message}, true), applied ? 'ok' : 'error');
+            pending = null;
+        } catch (error) {
+            if (error.status === 400 || (submitting && error.status === 404 && error.serverError)) {
+                pending = null;
+                report(error.message, 'error');
+            } else if ([401, 403, 404, 410].includes(error.status)) {
+                pending = null;
+                sessionEnded = true;
+                stopCamera();
+                report(gettext('Connection lost. Log in as the same user as on the computer.'), 'error');
+            } else {
+                report(error.message, 'error');
+                retry.hidden = false;
+            }
+        } finally {
+            busy = false;
+            manual.disabled = sessionEnded || Boolean(pending);
+        }
     }
-    function captured(barcode, {fromCamera = true} = {}) {
-        const now = Date.now();
-        if (fromCamera && barcode === lastCode && now - lastSeenAt < REPEAT_GAP_MS) {
-            lastSeenAt = now; // still in view: keep the same code blocked
+
+    function requestId() {
+        if (crypto.randomUUID) return crypto.randomUUID();
+        const bytes = crypto.getRandomValues(new Uint8Array(16));
+        bytes[6] = (bytes[6] & 0x0f) | 0x40;
+        bytes[8] = (bytes[8] & 0x3f) | 0x80;
+        const hex = Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
+        return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+    }
+
+    function captured(barcode, fromCamera = true) {
+        const now = performance.now();
+        if (fromCamera && barcode === lastCode && now - lastSeenAt < repeatGap) {
+            lastSeenAt = now;
             return;
         }
-        if (!armed || pending || busy) return;
-        if (!/^\d{13}$/.test(barcode)) { message.textContent = 'Поддерживаются штрихкоды EAN-13 (13 цифр).'; feedback('error'); return; }
-        lastCode = barcode; lastSeenAt = now;
-        armed = false; manual.disabled = true;
-        pending = {barcode, request_id: id()};
-        message.textContent = `Распознан ${barcode}. Отправляем…`;
+        if (sessionEnded || pending || busy) return;
+        if (!/^\d{13}$/.test(barcode)) {
+            report(gettext('Only EAN-13 barcodes (13 digits) are supported.'), 'error');
+            return;
+        }
+        lastCode = barcode;
+        lastSeenAt = now;
+        manual.disabled = true;
+        pending = {barcode, request_id: requestId()};
         send();
     }
-    async function startCamera() {
-        if (starting || stream) return;
-        if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
-            message.textContent = 'Камера требует HTTPS. Откройте защищённую ссылку с Mac.'; return;
-        }
-        if (!window.ZXingBrowser) { message.textContent = 'Не загрузилась библиотека камеры. Обновите страницу.'; return; }
-        starting = true; start.disabled = true;
-        message.textContent = 'Включаем камеру…';
-        try {
-            reader = reader || createReader();
-            canvas = canvas || document.createElement('canvas');
-            context = context || canvas.getContext('2d', {willReadFrequently: true}) || canvas.getContext('2d');
-            stream = await navigator.mediaDevices.getUserMedia({audio: false, video: {
-                facingMode: {ideal: 'environment'}, width: {ideal: 1920}, height: {ideal: 1080}}});
-            const track = stream.getVideoTracks()[0];
-            try { // Continuous autofocus where the browser exposes it (ignored elsewhere).
-                const caps = track.getCapabilities?.() || {};
-                if (caps.focusMode?.includes('continuous')) await track.applyConstraints({advanced: [{focusMode: 'continuous'}]});
-            } catch (ignored) { /* optional */ }
-            video.muted = true; video.playsInline = true;
-            video.setAttribute('playsinline', ''); video.setAttribute('autoplay', '');
-            video.srcObject = stream;
-            await video.play();
-            await waitForFrames();
-            stop.hidden = false;
-            message.textContent = 'Сканер работает: наводите на штрихкоды по очереди (15–25 см, поперёк красной линии).';
-            frames = 0;
-            if (document.hidden) stopCamera(); else scanFrame();
-        } catch (error) {
-            const wasStopped = error?.name === 'AbortError' && !stream;
-            stopCamera();
-            if (!wasStopped) message.textContent = cameraError(error);
-        } finally { starting = false; }
-    }
-    start.addEventListener('click', () => { unlockSound(); startCamera(); });
-    stop.addEventListener('click', stopCamera);
-    retry.addEventListener('click', send); // Same request_id: retry cannot duplicate the scan.
-    manual.addEventListener('click', () => {
+
+    start.addEventListener('click', () => {
         unlockSound();
-        captured(document.getElementById('manual-code').value.trim(), {fromCamera: false});
+        startCamera(cameraDevice.value);
     });
-    // Any tap enables sound (iOS requirement), e.g. after the camera auto-started.
-    document.addEventListener('pointerdown', unlockSound, {passive: true});
-    document.addEventListener('visibilitychange', () => { if (document.hidden) stopCamera(); });
-    // Start the camera without a tap when the permission was already granted before.
-    navigator.permissions?.query({name: 'camera'}).then(status => {
-        if (status.state === 'granted' && !document.hidden) {
-            if (stats && !soundUnlocked) { stats.dataset.soundHint = '1'; stats.textContent = '🔇 Коснитесь экрана, чтобы включить звук'; }
-            startCamera();
-        }
-    }).catch(() => { /* Permissions API not available: use the button */ });
-    window.addEventListener('pagehide', () => { stopCamera(); clearTimeout(timer); });
+    stop.addEventListener('click', () => stopCamera(gettext('Camera stopped.')));
+    cameraDevice.addEventListener('change', () => {
+        if (!camera) return;
+        stopCamera();
+        startCamera(cameraDevice.value);
+    });
+    retry.addEventListener('click', send);
+    manualForm.addEventListener('submit', event => {
+        event.preventDefault();
+        unlockSound();
+        captured(manualCode.value.trim(), false);
+    });
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden && camera) stopCamera(gettext('Camera stopped. Start it again to continue.'));
+    });
+    window.addEventListener('pagehide', () => { if (camera) stopCamera(); });
+    start.disabled = false;
+    manual.disabled = false;
 })();

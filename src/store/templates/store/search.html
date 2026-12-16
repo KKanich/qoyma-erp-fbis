@@ -1,0 +1,61 @@
+{% extends 'store/catalog_base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Search" %}{% endblock %}
+{% block extra_head %}<style>
+  .results h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .04em; color: #8fa3bf; margin: 22px 0 6px; }
+  .results h2 .count { background: #22324d; color: #cfe0f5; border-radius: 10px; padding: 1px 8px; font-size: 12px; margin-left: 6px; }
+  .search-big { display: flex; gap: 8px; max-width: 720px; }
+  .search-big input { flex: 1; font-size: 17px; padding: 10px 12px; }
+  .types { margin: 8px 0 0; }
+  mark { background: #5b4a12; color: #ffe9a6; border-radius: 3px; padding: 0 2px; }
+</style>{% endblock %}
+{% block content %}
+<section>
+  <h1>{% trans "Search" %}</h1>
+  <form method="get" class="search-big" role="search">
+    <input name="q" value="{{ query }}" autofocus aria-label="{% trans "Search everything" %}"
+           placeholder="{% trans "Product, barcode, category, supplier, sale #, cashier" %}">
+    <button type="submit">{% trans "Search" %}</button>
+  </form>
+  <p class="muted types">{% trans "Searches products (name, barcode), categories, suppliers (name, phone), sales (number, cashier, payment)" %}{% if request.user.role == 'Admin' %} {% trans "and staff accounts" %}{% endif %}.</p>
+
+  {% if query %}
+  <p class="muted" role="status">{% blocktrans trimmed with n=total q=query %}{{ n }} results for «{{ q }}»{% endblocktrans %}</p>
+  <div class="results">
+    {% with r=results.products %}<h2>{% trans "Products" %}<span class="count">{{ r|length }}</span></h2>
+    {% if r %}<div class="scroll"><table>
+      <thead><tr><th>{% trans "Product / barcode" %}</th><th>{% trans "Category" %}</th><th>{% trans "Supplier" %}</th><th>{% trans "Price (₸)" %}</th><th>{% trans "Stock / minimum" %}</th><th>{% trans "Actions" %}</th></tr></thead>
+      <tbody>{% for p in r %}<tr>
+        <td>{{ p.local_name }} ({% trans p.unit %})<br><span class="muted">{{ p.barcode }}</span></td><td>{{ p.category.local_name }}</td><td>{{ p.supplier.name|default:'—' }}</td>
+        <td>{{ p.sale_price }}</td><td class="{% if p.available_quantity <= p.min_quantity %}low{% endif %}">{{ p.available_quantity|floatformat:2 }} / {{ p.min_quantity }}</td>
+        <td class="actions"><a href="{% url 'product_edit' p.pk %}">{% trans "Edit" %}</a> · <a href="{% url 'adjust_stock' p.pk %}">{% trans "Adjust stock" %}</a></td>
+      </tr>{% endfor %}</tbody></table></div>
+    {% else %}<p class="muted">{% trans "Nothing found." %}</p>{% endif %}{% endwith %}
+
+    {% with r=results.categories %}<h2>{% trans "Categories" %}<span class="count">{{ r|length }}</span></h2>
+    {% if r %}<table><thead><tr><th>{% trans "Category" %}</th><th>{% trans "Products" %}</th><th></th></tr></thead>
+      <tbody>{% for c in r %}<tr><td>{{ c.local_name }}</td><td>{{ c.products }}</td>
+        <td><a href="{% url 'product_list' %}?q={{ c.name|urlencode }}">{% trans "Show products" %}</a></td></tr>{% endfor %}</tbody></table>
+    {% else %}<p class="muted">{% trans "Nothing found." %}</p>{% endif %}{% endwith %}
+
+    {% with r=results.suppliers %}<h2>{% trans "Suppliers" %}<span class="count">{{ r|length }}</span></h2>
+    {% if r %}<table><thead><tr><th>{% trans "Supplier" %}</th><th>{% trans "Phone" %}</th><th>{% trans "Products" %}</th><th></th></tr></thead>
+      <tbody>{% for s in r %}<tr><td>{{ s.name }}</td><td>{{ s.phone }}</td><td>{{ s.products }}</td>
+        <td><a href="{% url 'product_list' %}?q={{ s.name|urlencode }}">{% trans "Show products" %}</a></td></tr>{% endfor %}</tbody></table>
+    {% else %}<p class="muted">{% trans "Nothing found." %}</p>{% endif %}{% endwith %}
+
+    {% with r=results.sales %}<h2>{% trans "Sales" %}<span class="count">{{ r|length }}</span></h2>
+    {% if r %}<table><thead><tr><th>{% trans "Sale" %}</th><th>{% trans "Date" %}</th><th>{% trans "User" %}</th><th>{% trans "Payment" %}</th><th>{% trans "Total" %}</th></tr></thead>
+      <tbody>{% for s in r %}<tr><td>#{{ s.pk }}</td><td>{{ s.created_at|date:'Y-m-d H:i' }}</td><td>{{ s.actor_label }}</td>
+        <td>{% trans s.get_payment_method_display %}</td><td>{{ s.total_amount }} ₸</td></tr>{% endfor %}</tbody></table>
+    {% else %}<p class="muted">{% trans "Nothing found." %}</p>{% endif %}{% endwith %}
+
+    {% if request.user.role == 'Admin' %}{% with r=results.staff %}<h2>{% trans "Staff" %}<span class="count">{{ r|length }}</span></h2>
+    {% if r %}<table><thead><tr><th>{% trans "Username" %}</th><th>{% trans "Name" %}</th><th>{% trans "Role" %}</th><th></th></tr></thead>
+      <tbody>{% for u in r %}<tr><td>{{ u.username }}</td><td>{{ u.get_full_name|default:'—' }}</td><td>{% trans u.role %}{% if not u.is_active %} · {% trans "disabled" %}{% endif %}</td>
+        <td><a href="{% url 'user_edit' u.pk %}">{% trans "Edit" %}</a></td></tr>{% endfor %}</tbody></table>
+    {% else %}<p class="muted">{% trans "Nothing found." %}</p>{% endif %}{% endwith %}{% endif %}
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

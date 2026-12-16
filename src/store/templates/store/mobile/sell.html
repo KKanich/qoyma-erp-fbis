@@ -1,0 +1,209 @@
+{% extends 'store/mobile/base.html' %}
+{% load i18n %}
+{% load static %}
+{% block title %}{% trans "Sell" %}{% endblock %}
+{% block heading %}{% trans "Sell" %} · {% trans "Sales floor" %}{% endblock %}
+{% block content %}
+<div class="cam" id="cam" hidden><video id="video" autoplay playsinline muted></video><span class="aim"></span><span class="hint" id="cam-hint"></span></div>
+<div class="row" style="margin-bottom:10px">
+  <div class="picker grow">
+    <input id="find" placeholder="{% trans "Barcode or name" %}" autocomplete="off" aria-label="{% trans "Product name or barcode" %}"
+           role="combobox" aria-expanded="false" aria-controls="pick">
+    <ul id="pick" role="listbox" hidden></ul>
+  </div>
+  <button class="btn small primary" id="scan" type="button" aria-label="{% trans "Scan with camera" %}">📷 {% trans "Scan" %}</button>
+</div>
+<p class="muted" id="status" role="status" aria-live="polite" style="margin:0 0 10px">{% trans "Scan a barcode or start typing a product name." %}</p>
+
+<section class="card">
+  <h2>{% trans "Cart" %}</h2>
+  <ul class="list cart" id="cart"><li class="muted">{% trans "Cart is empty" %}</li></ul>
+  <div class="total"><span class="muted">{% trans "Total" %}</span><b><span id="total">0</span> ₸</b></div>
+  <div class="pay" role="radiogroup" aria-label="{% trans "Payment" %}">
+    <label><input type="radio" name="pay" value="Cash" checked><span>💵 {% trans "Cash" %}</span></label>
+    <label><input type="radio" name="pay" value="Card"><span>💳 {% trans "Card" %}</span></label>
+    <label><input type="radio" name="pay" value="Kaspi_QR"><span>📱 Kaspi QR</span></label>
+  </div>
+  <button class="btn primary" id="checkout" type="button">{% trans "Complete sale" %}</button>
+</section>
+<div id="result"></div>
+{{ products_json|json_script:"products-data" }}
+{% csrf_token %}
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'store/js/money.js' %}"></script>
+<script src="{% static 'store/vendor/zxing-browser.min.js' %}"></script>
+<script src="{% static 'store/app/camera.js' %}"></script>
+<script>
+(() => {
+  const products = JSON.parse(document.getElementById('products-data').textContent);
+  const cart = new Map();
+  let salePending = false;
+  const $ = id => document.getElementById(id);
+  const csrf = document.querySelector('[name=csrfmiddlewaretoken]').value;
+  const fmt = n => n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  const inStock = p => interpolate(gettext('in stock %(qty)s'), {qty: parseFloat(p.stock) + ' ' + gettext(p.unit)}, true);
+  const status = (t, ok) => { $('status').textContent = t; $('status').style.color = ok === false ? 'var(--red)' : ok ? 'var(--green)' : ''; };
+
+  function render() {
+    const ul = $('cart'); ul.innerHTML = '';
+    let total = 0;
+    if (!cart.size) ul.innerHTML = '<li class="muted"></li>', ul.firstChild.textContent = gettext('Cart is empty');
+    for (const [code, qty] of cart) {
+      const p = products[code]; const sub = lineCents(qty, p.price) / 100; total += sub;
+      const li = document.createElement('li');
+      li.innerHTML = `<div class="grow"><div class="name"></div><div class="sub"></div></div>
+        <div class="qty"><button type="button" aria-label="${gettext('Less')}">−</button><b></b><button type="button" aria-label="${gettext('More')}">+</button></div>
+        <div class="num" style="min-width:70px"></div>`;
+      li.querySelector('.name').textContent = p.name;
+      li.querySelector('.sub').textContent = `${fmt(parseFloat(p.price))} ₸ · ${inStock(p)}`;
+      const amount = li.querySelector('.qty b');
+      if (p.unit === 'pcs') {
+        amount.textContent = fmt(qty);
+      } else {
+        const input = document.createElement('input');
+        input.type = 'number';
+        input.inputMode = 'decimal';
+        input.required = true;
+        input.step = input.min = '0.01';
+        input.max = '99999999.99';
+        input.style.cssText = 'width:5rem;padding:6px;text-align:center';
+        input.value = qty;
+        input.setAttribute('aria-label', p.name + ' (' + gettext(p.unit) + ')');
+        input.oninput = () => {
+          if (!input.validity.valid || salePending) return;
+          cart.set(code, input.valueAsNumber);
+          li.querySelector('.num').textContent = fmt(lineCents(input.valueAsNumber, p.price) / 100) + ' ₸';
+          const cents = [...cart].reduce((sum, [key, value]) => sum + lineCents(value, products[key].price), 0);
+          $('total').textContent = fmt(cents / 100);
+        };
+        amount.replaceWith(input);
+      }
+      li.querySelector('.num').textContent = fmt(sub) + ' ₸';
+      const [minus, plus] = li.querySelectorAll('.qty button');
+      minus.onclick = () => {
+        if (salePending) return;
+        if (cart.get(code) <= 1) cart.delete(code);
+        else cart.set(code, Math.round((cart.get(code) - 1) * 100) / 100);
+        render();
+      };
+      plus.onclick = () => add(code);
+      ul.appendChild(li);
+    }
+    $('total').textContent = fmt(total);
+  }
+
+  function add(code) {
+    if (salePending) return;
+    const p = Object.hasOwn(products, code) ? products[code] : null;
+    if (!p) { status(interpolate(gettext('Barcode %(code)s is not in the catalog'), {code: code}, true), false); return; }
+    cart.set(code, Math.round(((cart.get(code) || 0) + 1) * 100) / 100);
+    status('✓ ' + interpolate(gettext('%(name)s — %(count)s in cart'), {name: p.name, count: cart.get(code)}, true), true);
+    render();
+  }
+
+  // name / barcode picker
+  const find = $('find'), pick = $('pick');
+  function matches(q) {
+    q = q.trim().toLowerCase(); if (!q) return [];
+    return Object.entries(products).filter(([c, p]) => p.name.toLowerCase().includes(q) || c.startsWith(q)).slice(0, 8);
+  }
+  function closePick() { pick.hidden = true; pick.innerHTML = ''; find.setAttribute('aria-expanded', 'false'); }
+  find.addEventListener('input', () => {
+    const v = find.value.trim();
+    if (Object.hasOwn(products, v)) { add(v); find.value = ''; closePick(); return; }
+    const m = matches(v); pick.innerHTML = '';
+    if (!m.length) { closePick(); return; }
+    m.forEach(([code, p]) => {
+      const li = document.createElement('li'); li.setAttribute('role', 'option');
+      li.innerHTML = '<b></b><span></span>';
+      li.querySelector('b').textContent = p.name;
+      li.querySelector('span').textContent = `${code} · ${fmt(parseFloat(p.price))} ₸ · ${inStock(p)}`;
+      li.addEventListener('click', () => { add(code); find.value = ''; closePick(); });
+      pick.appendChild(li);
+    });
+    pick.hidden = false; find.setAttribute('aria-expanded', 'true');
+  });
+  find.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { const m = matches(find.value); if (m.length) { add(m[0][0]); find.value = ''; closePick(); } }
+    if (e.key === 'Escape') closePick();
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('.picker')) closePick(); });
+
+  // camera
+  $('scan').addEventListener('click', async () => {
+    if (QoymaCamera.isOn()) { QoymaCamera.stop(); $('cam').hidden = true; $('scan').textContent = '📷 ' + gettext('Scan'); return; }
+    $('cam').hidden = false;
+    const ok = await QoymaCamera.start($('video'), add, t => { $('cam-hint').textContent = t; status(t); });
+    if (ok) $('scan').textContent = '✕ ' + gettext('Stop'); else $('cam').hidden = true;
+  });
+
+  // checkout uses the same atomic /api/checkout/ as the desktop POS
+  $('checkout').addEventListener('click', async () => {
+    if (salePending) return;
+    for (const input of $('cart').querySelectorAll('input')) if (!input.reportValidity()) return;
+    if (!cart.size) { status(gettext('Cart is empty'), false); return; }
+    salePending = true;
+    for (const input of $('cart').querySelectorAll('input')) input.disabled = true;
+    $('checkout').disabled = true;
+    try {
+      const res = await fetch('{% url "pos_checkout" %}', { method: 'POST', credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrf },
+        body: JSON.stringify({ items: [...cart].map(([barcode, qty]) => ({ barcode, qty })),
+          payment_method: document.querySelector('[name=pay]:checked').value }) });
+      const data = await res.json();
+      if (res.ok) {
+        for (const [code, qty] of cart) products[code].stock = String(parseFloat(products[code].stock) - qty);
+        cart.clear(); render();
+        $('result').innerHTML = '<div class="flash success"></div>';
+        $('result').firstChild.textContent = '✓ ' + interpolate(gettext('Sale #%(id)s completed'), {id: data.sale_id}, true) + ` · ${fmt(parseFloat(data.total))} ₸`;
+        if (data.receipt) showReceipt(data.receipt);
+        status(gettext('Ready for the next customer.'), true);
+      } else {
+        $('result').innerHTML = '';
+        status(interpolate(gettext('%(error)s — nothing was saved'), {error: data.error}, true), false);
+      }
+    } catch (e) {
+      status(gettext('No connection to the server. Try again.'), false);
+    } finally {
+      salePending = false;
+      for (const input of $('cart').querySelectorAll('input')) input.disabled = false;
+      $('checkout').disabled = false;
+    }
+  });
+  // paper receipt right under the sale
+  function showReceipt(r) {
+    const el = document.createElement('div');
+    el.className = 'receipt'; el.setAttribute('role', 'region'); el.setAttribute('aria-label', gettext('Receipt'));
+    el.innerHTML = `<div class="r-head"><b>{% trans "Bereke Grocery Store" %}</b><span class="r-title"></span><span class="r-meta"></span></div>
+      <table><tbody></tbody></table>
+      <div class="r-total"><span></span><b></b></div>
+      <div class="r-row"><span></span><span></span></div>
+      <div class="r-row"><span></span><span></span></div>
+      <p class="r-thanks"></p>
+      <button type="button" class="r-close" aria-label="${gettext('Close')}">✕</button>`;
+    el.querySelector('.r-title').textContent = interpolate(gettext('Receipt #%(id)s'), {id: r.number}, true);
+    el.querySelector('.r-meta').textContent = `${r.date} · ${r.time}`;
+    const tb = el.querySelector('tbody');
+    r.items.forEach(it => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = '<td><div></div><small></small></td><td class="num"></td>';
+      tr.querySelector('div').textContent = it.name;
+      tr.querySelector('small').textContent = `${fmt(parseFloat(it.qty))} ${gettext(it.unit)} × ${fmt(parseFloat(it.price))} ₸`;
+      tr.querySelector('.num').textContent = fmt(parseFloat(it.subtotal)) + ' ₸';
+      tb.appendChild(tr);
+    });
+    const tot = el.querySelector('.r-total');
+    tot.children[0].textContent = gettext('Total'); tot.children[1].textContent = fmt(parseFloat(r.total)) + ' ₸';
+    const rows = el.querySelectorAll('.r-row');
+    rows[0].children[0].textContent = gettext('Payment'); rows[0].children[1].textContent = r.payment;
+    rows[1].children[0].textContent = gettext('Cashier'); rows[1].children[1].textContent = r.cashier;
+    el.querySelector('.r-thanks').textContent = gettext('Thank you for your purchase!');
+    el.querySelector('.r-close').onclick = () => { el.remove(); };
+    $('result').appendChild(el);
+    requestAnimationFrame(() => el.scrollIntoView({ behavior: 'smooth', block: 'center' }));
+  }
+  render();
+})();
+</script>
+{% endblock %}
