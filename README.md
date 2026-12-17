@@ -48,7 +48,7 @@ $env:QOYMA_DB_PATH = 'click-collect-demo.sqlite3'
 .\.venv\Scripts\python.exe manage.py evaluate_demand
 ```
 
-## Tests and presentation
+## Tests
 
 ```powershell
 $env:SECRET_KEY = & .\.venv\Scripts\python.exe -c "import secrets; print(secrets.token_urlsafe(50))"
@@ -57,7 +57,3 @@ $env:SECRET_KEY = & .\.venv\Scripts\python.exe -c "import secrets; print(secrets
 .\.venv\Scripts\python.exe -m playwright install chromium
 .\.venv\Scripts\python.exe manage.py test qa
 ```
-
-- [Three-slide presentation](final_exam/Qoyma_Final_Exam.pptx)
-- [Ten-minute defense guide](final_exam/DEFENSE.md)
-- [Team contribution sheet](final_exam/TEAM_CONTRIBUTIONS.pdf)
