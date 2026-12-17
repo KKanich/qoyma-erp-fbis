@@ -6,7 +6,7 @@ from django.urls import reverse
 from django.utils import timezone
 
 from store.models import Sale, SaleItem, User
-from store.reporting.forecast import demand_forecast
+from store.reporting.forecast import daily_predictions, demand_forecast, forecast_lead_time
 
 from .factories import make_product
 
@@ -33,14 +33,46 @@ class DemandForecastTest(TestCase):
             day = self.today - timedelta(days=days_ago)
             units = day.weekday() + 1 + (10 if days_ago <= 14 else 0)
             self.record_sale(day, units)
+        original = demand_forecast(self.product, self.today)
         self.record_sale(self.today, 1000)
 
         result = demand_forecast(self.product, self.today)
         self.assertEqual(result['training_days'], 28)
         self.assertEqual(result['holdout_days'], 14)
-        self.assertEqual(result['model_mae'], Decimal(10))
+        self.assertEqual(result['training_rows'], 14)
+        self.assertEqual(result['weekday_mae'], Decimal(10))
         self.assertEqual(result['history_end'], self.today - timedelta(days=1))
-        self.assertAlmostEqual(result['prediction'], Decimal(self.today.weekday() + 1) + Decimal(20) / 6)
+        self.assertEqual(result['evaluation'], original['evaluation'])
+        self.assertEqual(result['prediction'], original['prediction'])
+        self.assertTrue(all(1 <= row['model'] <= 7 for row in result['evaluation']))
+        # Perturb the first hidden label. A fixed-origin evaluation must not use
+        # that actual value as a lag or in a scaler for any later forecast.
+        self.record_sale(self.today - timedelta(days=14), 500)
+        changed = demand_forecast(self.product, self.today)
+        for key in ('model', 'weekday', 'baseline'):
+            self.assertEqual([row[key] for row in result['evaluation']],
+                             [row[key] for row in changed['evaluation']])
+        self.assertGreater(changed['model_mae'], result['model_mae'])
+
+    def test_report_reorder_and_live_predictions_use_the_same_dates(self):
+        for ago in range(64, 0, -1):
+            self.record_sale(self.today - timedelta(days=ago), 2 + ago % 5)
+        result = demand_forecast(self.product, self.today)
+        pk = self.product.pk
+        predictions = daily_predictions([pk], self.today)[pk]
+        self.assertEqual([row['units'] for row in result['week']], list(predictions[:7]))
+        self.assertEqual(result['week_total'], sum(predictions[:7]))
+        self.assertEqual(forecast_lead_time({pk: 3}, self.today)[pk], sum(predictions[:3]))
+        self.assertEqual(forecast_lead_time({pk: 23}, self.today)[pk],
+                         sum(predictions) + sum(predictions[-7:]) + sum(predictions[7:9]))
+        self.client.force_login(self.manager)
+        for code, expected in [('en', 'How Extra Trees learns'), ('ru', 'Как обучается Extra Trees'),
+                               ('kk', 'Extra Trees қалай үйренеді')]:
+            self.client.cookies['django_language'] = code
+            page = self.client.get(reverse('forecast_page'), {'product': pk})
+            self.assertContains(page, expected)
+            self.assertContains(page, 'Extra Trees MAE')
+            self.assertEqual(len(page.context['forecast']['evaluation']), 14)
 
     def test_forecast_requires_management_role_and_reports_sparse_history(self):
         url = reverse('forecast_page')

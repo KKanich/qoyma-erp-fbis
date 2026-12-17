@@ -3106,3 +3106,48 @@ msgstr "Добавить запись — %s"
 msgid "Change %s"
 msgstr "Изменить запись — %s"
 
+msgid "Next 7 days including today"
+msgstr "7 дней с сегодняшнего дня"
+
+msgid "Expected sales by day"
+msgstr "Ожидаемые продажи по дням"
+
+msgid "Forecasts can include fractions. Packaged products still move in whole pieces."
+msgstr "Прогноз может быть дробным. Упакованные товары продают и перемещают только целыми единицами."
+
+msgid "Forecast error"
+msgstr "Ошибка прогноза"
+
+#, python-format
+msgid "Mean absolute error (MAE) measures the average daily error in units over %(days)s unseen days. Lower is better."
+msgstr "Средняя абсолютная ошибка (MAE) показывает, на сколько единиц в день ошибался прогноз за %(days)s дней вне обучения. Чем меньше, тем лучше."
+
+msgid "Weekday average"
+msgstr "Среднее по дню недели"
+
+msgid "How Extra Trees learns"
+msgstr "Как обучается Extra Trees"
+
+#, python-format
+msgid "The model averages %(count)s decision trees. Each tree learns from the weekday, sales on each of the last seven days, their average and the change from the previous week."
+msgstr "Модель усредняет прогнозы %(count)s деревьев решений. Каждое дерево учитывает день недели, продажи за каждый из последних семи дней, их среднее и изменение среднего по сравнению с предыдущей неделей."
+
+msgid "Yesterday"
+msgstr "Вчера"
+
+msgid "Last 7 completed days"
+msgstr "Последние 7 полных дней"
+
+msgid "Previous 7 days"
+msgstr "Предыдущие 7 дней"
+
+#, python-format
+msgid "For testing, %(days)s days of history yield %(rows)s training examples after two weeks of context. We compare the model with weekday averages and a fixed seven-day average."
+msgstr "Для проверки используем историю за %(days)s дней. Первые две недели нужны для расчёта признаков, после чего остаётся %(rows)s примеров для обучения. Сравниваем прогноз со средними по дням недели и фиксированным средним за семь дней."
+
+msgid "The live model trains again through yesterday. Later forecasts use earlier predictions. Stockouts can hide demand, so check deliveries and promotions before ordering."
+msgstr "Текущий прогноз учитывает все данные по вчерашний день. Для следующих дней модель использует собственные прогнозы. Нехватка товара может скрывать спрос. Перед заказом проверьте поставки и акции."
+
+#, python-format
+msgid "Estimated stock left at expiry for batches expiring through %(end)s. Extra Trees predicts daily sales. We subtract today’s sales and allocate demand to the earliest expiry first."
+msgstr "Оценка остатков для партий со сроком годности до %(end)s включительно. Extra Trees прогнозирует продажи по дням. Вычитаем продажи за сегодня и сначала учитываем партии с ближайшим сроком годности."

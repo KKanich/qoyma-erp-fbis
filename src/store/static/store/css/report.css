@@ -42,3 +42,32 @@
   .analytics-filters select { max-width: 260px; }
   .trend-chart { gap: 2px; }
 }
+
+/* Demand forecast */
+.demand-page { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+.demand-page p { color: #bfcee1; line-height: 1.45; margin: 12px 0; }
+.demand-page h2 { color: #b4c9df; }
+.demand-page select { max-width: 100%; }
+.demand-page .analytics-filters > div { min-width: 0; max-width: 100%; }
+.demand-page .analytics-filters select { box-sizing: border-box; }
+.demand-page .cards .card:first-child .value, .forecast-scores div:first-child { color: #7ee4cd; }
+.outlook { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 6px; padding: 0; margin: 24px 0; }
+.outlook li { display: grid; grid-template-rows: auto 114px auto; gap: 6px; align-items: end; text-align: center; font-size: 14px; font-variant-numeric: tabular-nums; }
+.outlook li span { overflow-wrap: anywhere; }
+.outlook-bar { background: #699ed8; border-radius: 4px 4px 0 0; width: 72%; max-width: 46px; justify-self: center; }
+.outlook li:first-child .outlook-bar { background: #64d4bb; }
+.outlook time { border-top: 1px solid #3c5573; padding-top: 6px; color: #b4c9df; }
+.forecast-inputs { display: flex; flex-wrap: wrap; gap: 14px 48px; }
+.forecast-inputs dt { color: #b4c9df; font-size: 14px; }
+.forecast-inputs dd { margin: 4px 0; font-size: 19px; font-weight: 600; }
+.forecast-scores { margin: 0; }
+.forecast-scores div { display: flex; gap: 10px; align-items: center; justify-content: space-between; border-bottom: 1px solid #314963; padding: 8px 0; }
+.forecast-scores dd { margin: 0; font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.demand-page summary { color: #7fc8ff; cursor: pointer; }
+.forecast-scroll { overflow-x: auto; margin-top: 10px; }
+.forecast-scroll th:not(:first-child), .forecast-scroll td:not(:first-child) { text-align: right; }
+@media (max-width: 800px) {
+  .demand-page { grid-template-columns: minmax(0,1fr); }
+  .outlook { gap: 2px; }
+  .outlook li { font-size: clamp(10px, 3.1vw, 14px); }
+}

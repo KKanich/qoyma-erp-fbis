@@ -35,6 +35,19 @@ Register sales use the earliest unexpired, unreserved sales-floor batches. **Ale
 
 Test payment is simulated. The [stock guide](docs/stock-locations.md) explains the reservation and expiry rules.
 
+## Machine learning
+
+Open **Daily report → Demand forecast**. A product-specific Extra Trees regressor learns from completed sales and predicts daily demand for ordering and batch expiry. Expand the 14-day test table to compare it with two benchmarks. The [model guide](docs/demand-forecast.md) explains the 16 inputs, training, accuracy and limitations.
+
+For a command-line comparison after starting the demo, use a second PowerShell window in the unpacked folder, pointing to the same demo database.
+
+```powershell
+$env:SECRET_KEY = & .\.venv\Scripts\python.exe -c "import secrets; print(secrets.token_urlsafe(50))"
+$env:QOYMA_DB_PATH = 'click-collect-demo.sqlite3'
+.\.venv\Scripts\python.exe manage.py evaluate_demand --validation
+.\.venv\Scripts\python.exe manage.py evaluate_demand
+```
+
 ## Tests and presentation
 
 ```powershell

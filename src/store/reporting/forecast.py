@@ -1,7 +1,6 @@
-"""Fit a weekday demand model to completed local-date sales."""
+"""Forecast from completed local trading days. Inventory is always read live."""
 from datetime import timedelta
 from decimal import Decimal
-from statistics import mean
 
 from django.db.models import Min, Sum
 from django.db.models.functions import TruncDate
@@ -10,8 +9,10 @@ from django.utils import timezone
 from store.models import SaleItem
 from store.services.stock import quantity_available
 
+from .demand_model import HORIZON, TREES, WINDOW, absolute_error, comparisons, predict_sales
+
 LOOKBACK_DAYS = 84
-HOLDOUT_DAYS = 14
+HOLDOUT_DAYS = HORIZON
 MIN_HISTORY_DAYS = 42
 
 
@@ -32,85 +33,81 @@ def default_forecast_product_id(today):
     )
 
 
-def _fit_weekdays(observations):
-    """Fit one mean per weekday, equivalent to regression on weekday indicators."""
-    buckets = [[] for _ in range(7)]
-    for day, units in observations:
-        buckets[day.weekday()].append(units)
-    return [mean(values) for values in buckets]
-
-
 def _observations(totals, today):
     first = min(totals, default=today)
     days = (today - first).days
     if days < MIN_HISTORY_DAYS:
-        return []
+        return ()
     dates = (first + timedelta(days=offset) for offset in range(days))
-    return [(day, totals.get(day, Decimal('0.00'))) for day in dates]
+    return tuple((day, totals.get(day, Decimal('0.00'))) for day in dates)
 
 
-def weekday_predictions(product_ids, today):
-    """Return Monday-to-Sunday unit predictions from completed sales, one fit per product."""
-    product_ids = tuple(product_ids)
-    if not product_ids:
-        return {}
+def histories(product_ids, today):
+    """Fetch all requested sales series with one grouped query."""
     totals = {}
     rows = (
-        _completed_sale_items(today).filter(product_id__in=product_ids)
+        _completed_sale_items(today).filter(product_id__in=tuple(product_ids))
         .values('product_id', day=TruncDate('sale__created_at'))
         .annotate(units=Sum('quantity'))
     )
     for row in rows:
         totals.setdefault(row['product_id'], {})[row['day']] = row['units']
+    return {
+        pk: series for pk, daily in totals.items()
+        if (series := _observations(daily, today))
+    }
 
-    predictions = {}
-    for product_id in product_ids:
-        observations = _observations(totals.get(product_id, {}), today)
-        if observations:
-            predictions[product_id] = _fit_weekdays(observations)
-    return predictions
+
+def daily_predictions(product_ids, today):
+    """Index zero is today, including when today is not Monday."""
+    return {pk: predict_sales(series) for pk, series in histories(product_ids, today).items()}
 
 
 def forecast_lead_time(lead_times, today):
-    """Forecast demand from today through the supplier's lead time in one grouped query."""
+    """Sum the lead-time forecast. Extend long horizons by repeating week two."""
     forecasts = {}
-    for product_id, weekdays in weekday_predictions(lead_times, today).items():
-        weeks, remaining = divmod(lead_times[product_id], 7)
-        forecasts[product_id] = weeks * sum(weekdays) + sum(
-            weekdays[(today.weekday() + offset) % 7] for offset in range(remaining)
-        )
+    for product_id, predictions in daily_predictions(lead_times, today).items():
+        days = lead_times[product_id]
+        weeks, extra = divmod(max(0, days - HORIZON), 7)
+        last_week = predictions[-7:]
+        forecasts[product_id] = (sum(predictions[:days]) + weeks * sum(last_week)
+                                 + sum(last_week[:extra]))
     return forecasts
 
 
 def demand_forecast(product, today=None):
-    """Predict today's units and score a fixed model on the prior 14 held-out days."""
+    """Score a fixed 14-day forecast, then refit through yesterday for live use."""
     today = today or timezone.localdate()
-    totals = dict(
-        _completed_sale_items(today).filter(product=product)
-        .values(day=TruncDate('sale__created_at'))
-        .annotate(units=Sum('quantity')).values_list('day', 'units')
-    )
-    observations = _observations(totals, today)
+    observations = histories([product.pk], today).get(product.pk)
     if not observations:
         return None
 
     training, holdout = observations[:-HOLDOUT_DAYS], observations[-HOLDOUT_DAYS:]
-    model = _fit_weekdays(training)
-    baseline = mean(units for _, units in training[-7:])
+    methods = comparisons(training)
+    actuals = [value for _, value in holdout]
+    scores = {name + '_mae': absolute_error(actuals, values) for name, values in methods.items()}
     evaluation = [
-        {'day': day, 'actual': units, 'model': model[day.weekday()], 'baseline': baseline}
-        for day, units in holdout
+        {'day': day, 'actual': value, **{name: values[i] for name, values in methods.items()}}
+        for i, (day, value) in enumerate(holdout)
     ]
-    refitted_model = _fit_weekdays(observations)
+    outlook = predict_sales(observations)
+    peak = max(outlook[:7]) or Decimal('1')
     return {
-        'prediction': refitted_model[today.weekday()],
+        **scores,
+        'prediction': outlook[0],
+        'week': [{'day': today + timedelta(days=i), 'units': units,
+                  'height': round(100 * units / peak)} for i, units in enumerate(outlook[:7])],
+        'week_total': sum(outlook[:7]),
+        'trees': TREES,
         'current_stock': quantity_available(product, today=today),
         'history_start': observations[0][0],
         'history_end': observations[-1][0],
         'training_days': len(training),
+        'training_rows': len(training) - WINDOW,
         'holdout_start': holdout[0][0],
         'holdout_days': len(holdout),
-        'model_mae': mean(abs(row['actual'] - row['model']) for row in evaluation),
-        'baseline_mae': mean(abs(row['actual'] - row['baseline']) for row in evaluation),
         'evaluation': evaluation,
+        'yesterday': observations[-1][1],
+        'last_week': sum(units for _, units in observations[-7:]),
+        'prior_week': sum(units for _, units in observations[-14:-7]),
     }

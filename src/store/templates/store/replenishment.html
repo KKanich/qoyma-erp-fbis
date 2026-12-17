@@ -17,7 +17,7 @@
       <tr><td><a href="{% url 'forecast_page' %}?product={{ row.product.pk }}">{{ row.product.local_name }}</a></td>
         <td>{{ row.product.supplier.name|default:"—" }}</td><td class="low">{{ row.product.available_quantity|floatformat:"-2" }}</td>
         <td>{{ row.product.min_quantity|floatformat:"-2" }}</td>
-        <td>{% if row.demand != None %}{% if row.product.unit == "pcs" %}{{ row.demand|floatformat:0 }}{% else %}{{ row.demand|floatformat:2 }}{% endif %} {% trans row.product.unit %}{% else %}{% trans "Minimum-stock fallback" %}{% endif %}</td>
+        <td>{% if row.demand != None %}{{ row.demand|floatformat:"-2" }} {% trans row.product.unit %}{% else %}{% trans "Minimum-stock fallback" %}{% endif %}</td>
         <td><strong>{{ row.suggested }} {% trans row.product.unit %}</strong></td></tr>
     {% empty %}<tr><td colspan="6">{% trans "All products are above minimum" %}</td></tr>{% endfor %}</tbody>
   </table></div>
@@ -26,7 +26,7 @@
   <h2 id="batch-expiry">{% trans "Batch expiry forecast" %}</h2>
   <p class="muted">{% trans "This forecast assumes staff transfer backroom stock to the sales floor in time." %}</p>
   <p class="muted">
-    {% blocktrans with end=expiry_risk.cutoff|date:"Y-m-d" %}Estimated stock left at expiry for batches expiring through {{ end }}. The forecast uses weekday sales, accounts for sales recorded today, and projects earlier-expiring stock being sold first.{% endblocktrans %}
+    {% blocktrans with end=expiry_risk.cutoff|date:"Y-m-d" %}Estimated stock left at expiry for batches expiring through {{ end }}. Extra Trees predicts daily sales. We subtract today’s sales and allocate demand to the earliest expiry first.{% endblocktrans %}
   </p>
   {% if expiry_risk.rows %}
     <div class="scroll"><table>

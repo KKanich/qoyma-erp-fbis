@@ -11,7 +11,7 @@
 </head>
 <body>
 {% include "store/_workspace_header.html" with heading="Demand forecast" section="reports" %}
-<main class="analytics-layout">
+<main class="analytics-layout demand-page">
   <section class="analytics-summary">
     {% if products %}
     <form method="get" class="analytics-filters">
@@ -32,37 +32,64 @@
     {% endif %}
     {% if forecast %}
     <div class="cards">
-      <div class="card"><div class="label">{% trans "Forecast units for the full day" %}</div><div class="value">{% if product.unit == "pcs" %}{{ forecast.prediction|floatformat:0 }}{% else %}{{ forecast.prediction|floatformat:2 }}{% endif %} {% trans product.unit %}</div></div>
+      <div class="card"><div class="label">{% trans "Forecast units for the full day" %}</div><div class="value">{{ forecast.prediction|floatformat:"-2" }} {% trans product.unit %}</div></div>
+      <div class="card"><div class="label">{% trans "Next 7 days including today" %}</div><div class="value">{{ forecast.week_total|floatformat:"-2" }} {% trans product.unit %}</div></div>
       <div class="card"><div class="label">{% trans "Units in stock now" %}</div><div class="value">{{ forecast.current_stock|floatformat:"-2" }} {% trans product.unit %}</div></div>
-      <div class="card"><div class="label">{% trans "Weekday model MAE" %}</div><div class="value">{{ forecast.model_mae|floatformat:2 }}</div></div>
-      <div class="card"><div class="label">{% trans "Baseline MAE" %}</div><div class="value">{{ forecast.baseline_mae|floatformat:2 }}</div></div>
     </div>
     {% elif product %}
     <p>{% blocktrans with minimum_days=minimum_days %}Forecasting needs at least {{ minimum_days }} completed days from the product’s first recorded sale in the recent history.{% endblocktrans %}</p>
     {% endif %}
   </section>
   {% if forecast %}
-  <section>
-    <h2>{% trans "Model and evaluation" %}</h2>
-    <p>{% blocktrans with history_start=forecast.history_start|date:"d M" history_end=forecast.history_end|date:"d M Y" %}Recorded units sold from {{ history_start }} through {{ history_end }}. Days with no sale after the first observation count as zero.{% endblocktrans %}</p>
-    <p>{% blocktrans with training_days=forecast.training_days %}The model learns average units for each weekday. It fits on {{ training_days }} days for evaluation. The baseline uses the average of the last seven training days.{% endblocktrans %}</p>
-    <p>{% blocktrans with holdout_days=forecast.holdout_days holdout_start=forecast.holdout_start|date:"d M Y" %}Both predict the next {{ holdout_days }} days starting {{ holdout_start }}. Mean absolute error (MAE) is measured in units per day. The forecast for today refits on all completed days.{% endblocktrans %}</p>
+  <section aria-labelledby="outlook">
+    <h2 id="outlook">{% trans "Expected sales by day" %} ({% trans product.unit %})</h2>
+    <ol class="outlook">
+    {% for point in forecast.week %}
+      <li>
+        <span>{{ point.units|floatformat:"-2" }}</span>
+        <div class="outlook-bar" aria-hidden="true" style="height:{{ point.height }}%"></div>
+        <time datetime="{{ point.day|date:'Y-m-d' }}">{{ point.day|date:"d.m" }}</time>
+      </li>
+    {% endfor %}
+    </ol>
+    <p>{% trans "Forecasts can include fractions. Packaged products still move in whole pieces." %}</p>
+    <a href="{% url 'replenishment' %}">{% trans "Review suggested reorder quantities" %}</a>
+  </section>
+  <section aria-labelledby="evaluation">
+    <h2 id="evaluation">{% trans "Forecast error" %}</h2>
+    <p class="forecast-period">{{ forecast.holdout_start|date:"d M" }} – {{ forecast.history_end|date:"d M Y" }}</p>
+    <dl class="forecast-scores">
+      <div><dt>Extra Trees MAE</dt><dd>{{ forecast.model_mae|floatformat:2 }}</dd></div>
+      <div><dt>{% trans "Weekday model MAE" %}</dt><dd>{{ forecast.weekday_mae|floatformat:2 }}</dd></div>
+      <div><dt>{% trans "Baseline MAE" %}</dt><dd>{{ forecast.baseline_mae|floatformat:2 }}</dd></div>
+    </dl>
+    <p>{% blocktrans with days=forecast.holdout_days %}Mean absolute error (MAE) measures the average daily error in units over {{ days }} unseen days. Lower is better.{% endblocktrans %}</p>
     <details>
       <summary>{% trans "View holdout predictions" %}</summary>
+      <div class="forecast-scroll">
       <table>
-        <thead><tr><th>{% trans "Day" %}</th><th>{% trans "Actual" %}</th><th>{% trans "Model" %}</th><th>{% trans "Baseline" %}</th></tr></thead>
+        <thead><tr><th>{% trans "Day" %}</th><th>{% trans "Actual" %}</th><th>Extra Trees</th><th>{% trans "Weekday average" %}</th><th>{% trans "Baseline" %}</th></tr></thead>
         <tbody>
           {% for row in forecast.evaluation %}
-          <tr><td>{{ row.day|date:"d M" }}</td><td>{{ row.actual|floatformat:"-2" }}</td>
-              <td>{{ row.model|floatformat:2 }}</td><td>{{ row.baseline|floatformat:2 }}</td></tr>
+          <tr><td>{{ row.day|date:"d.m" }}</td><td>{{ row.actual|floatformat:"-2" }}</td>
+              <td>{{ row.model|floatformat:2 }}</td><td>{{ row.weekday|floatformat:2 }}</td><td>{{ row.baseline|floatformat:2 }}</td></tr>
           {% endfor %}
         </tbody>
       </table>
+      </div>
     </details>
   </section>
-  <section>
-    <h2>{% trans "Manager review" %}</h2>
-    <p>{% trans "Check current stock, incoming deliveries, and planned promotions before choosing a purchase quantity. Stockouts or closures can lower recorded sales and understate demand." %}</p>
+  <section class="analytics-summary" aria-labelledby="method">
+    <h2 id="method">{% trans "How Extra Trees learns" %}</h2>
+    <p>{% blocktrans with count=forecast.trees %}The model averages {{ count }} decision trees. Each tree learns from the weekday, sales on each of the last seven days, their average and the change from the previous week.{% endblocktrans %}</p>
+    <dl class="forecast-inputs">
+      <div><dt>{% trans "Yesterday" %}</dt><dd>{{ forecast.yesterday|floatformat:"-2" }} {% trans product.unit %}</dd></div>
+      <div><dt>{% trans "Last 7 completed days" %}</dt><dd>{{ forecast.last_week|floatformat:"-2" }} {% trans product.unit %}</dd></div>
+      <div><dt>{% trans "Previous 7 days" %}</dt><dd>{{ forecast.prior_week|floatformat:"-2" }} {% trans product.unit %}</dd></div>
+    </dl>
+    <p>{% blocktrans with history_start=forecast.history_start|date:"d M" history_end=forecast.history_end|date:"d M Y" %}Recorded units sold from {{ history_start }} through {{ history_end }}. Days with no sale after the first observation count as zero.{% endblocktrans %}</p>
+    <p>{% blocktrans with days=forecast.training_days rows=forecast.training_rows %}For testing, {{ days }} days of history yield {{ rows }} training examples after two weeks of context. We compare the model with weekday averages and a fixed seven-day average.{% endblocktrans %}</p>
+    <p>{% trans "The live model trains again through yesterday. Later forecasts use earlier predictions. Stockouts can hide demand, so check deliveries and promotions before ordering." %}</p>
   </section>
   {% endif %}
 </main>

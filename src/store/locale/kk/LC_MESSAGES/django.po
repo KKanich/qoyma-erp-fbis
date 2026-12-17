@@ -3102,3 +3102,48 @@ msgstr "Жазба қосу — %s"
 msgid "Change %s"
 msgstr "Жазбаны өзгерту — %s"
 
+msgid "Next 7 days including today"
+msgstr "Бүгіннен бастап 7 күн"
+
+msgid "Expected sales by day"
+msgstr "Күндер бойынша күтілетін сатылым"
+
+msgid "Forecasts can include fractions. Packaged products still move in whole pieces."
+msgstr "Болжам бөлшек сан болуы мүмкін. Қапталған тауарлар тек бүтін данамен сатылады және ауыстырылады."
+
+msgid "Forecast error"
+msgstr "Болжам қатесі"
+
+#, python-format
+msgid "Mean absolute error (MAE) measures the average daily error in units over %(days)s unseen days. Lower is better."
+msgstr "Орташа абсолютті қате (MAE) модельді оқытуға кірмеген %(days)s күнде болжамның тәулігіне орта есеппен қанша бірлікке ауытқығанын көрсетеді. Мәні төмен болғаны жақсы."
+
+msgid "Weekday average"
+msgstr "Апта күні бойынша орташа мән"
+
+msgid "How Extra Trees learns"
+msgstr "Extra Trees қалай үйренеді"
+
+#, python-format
+msgid "The model averages %(count)s decision trees. Each tree learns from the weekday, sales on each of the last seven days, their average and the change from the previous week."
+msgstr "Модель %(count)s шешім ағашының болжамдарын орташалайды. Әр ағаш апта күнін, соңғы жеті күндегі күнделікті сатылымды, оның орташа мәнін және бұл мәннің алдыңғы аптаға қарағанда қалай өзгергенін ескереді."
+
+msgid "Yesterday"
+msgstr "Кеше"
+
+msgid "Last 7 completed days"
+msgstr "Соңғы 7 толық күн"
+
+msgid "Previous 7 days"
+msgstr "Алдыңғы 7 күн"
+
+#, python-format
+msgid "For testing, %(days)s days of history yield %(rows)s training examples after two weeks of context. We compare the model with weekday averages and a fixed seven-day average."
+msgstr "Тексеру үшін %(days)s күндік тарихты пайдаланамыз. Алғашқы екі апта белгілерді есептеуге қажет, одан кейін оқытуға %(rows)s мысал қалады. Болжамды апта күндерінің орташа мәндерімен және жеті күннің тұрақты орташа мәнімен салыстырамыз."
+
+msgid "The live model trains again through yesterday. Later forecasts use earlier predictions. Stockouts can hide demand, so check deliveries and promotions before ordering."
+msgstr "Ағымдағы модель кешеге дейінгі барлық дерекпен қайта оқытылады. Кейінгі күндерге бұрынғы болжамдарын пайдаланады. Тауардың таусылуы нақты сұранысты жасыруы мүмкін. Тапсырыс бермес бұрын жеткізілімдер мен акцияларды тексеріңіз."
+
+#, python-format
+msgid "Estimated stock left at expiry for batches expiring through %(end)s. Extra Trees predicts daily sales. We subtract today’s sales and allocate demand to the earliest expiry first."
+msgstr "Жарамдылық мерзімі %(end)s күніне дейін аяқталатын партиялардың болжамды қалдығы. Extra Trees күнделікті сатылымды болжайды. Бүгін сатылған санды шегеріп, алдымен мерзімі ерте бітетін партияларды есепке аламыз."

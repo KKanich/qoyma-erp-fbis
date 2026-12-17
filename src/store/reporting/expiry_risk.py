@@ -9,7 +9,7 @@ from store.models import SaleItem
 from store.services.stock import order_by_fefo
 from store.stock_models import StockBalance
 
-from .forecast import weekday_predictions
+from .forecast import daily_predictions
 
 HORIZON_DAYS = 7
 ZERO = Decimal('0.00')
@@ -28,7 +28,7 @@ def expiry_risk(today):
         balances_by_product[balance.lot.product_id].append(balance)
         candidate_count += 1
 
-    predictions = weekday_predictions(balances_by_product, today)
+    predictions = daily_predictions(balances_by_product, today)
     sales_today = dict(
         SaleItem.objects.filter(product_id__in=predictions, sale__created_at__date=today)
         .values('product_id').annotate(units=Sum('quantity')).values_list('product_id', 'units')
@@ -36,12 +36,12 @@ def expiry_risk(today):
     rows = []
     without_history_count = 0
     for product_id, product_balances in balances_by_product.items():
-        weekdays = predictions.get(product_id)
-        if weekdays is None:
+        daily = predictions.get(product_id)
+        if daily is None:
             without_history_count += len(product_balances)
             continue
         rows.extend(_project_batches(
-            product_balances, weekdays, sales_today.get(product_id, ZERO), today, cutoff,
+            product_balances, daily, sales_today.get(product_id, ZERO), today, cutoff,
         ))
 
     rows.sort(key=lambda row: (row['balance'].lot.expiry_date, -row['at_risk'],
@@ -54,13 +54,13 @@ def expiry_risk(today):
     }
 
 
-def _project_batches(balances, weekdays, sold_today, today, cutoff):
+def _project_batches(balances, daily, sold_today, today, cutoff):
     pending = deque((balance, balance.movable) for balance in balances)
     for offset in range((cutoff - today).days + 1):
         if not pending:
             break
         day = today + timedelta(days=offset)
-        demand = weekdays[day.weekday()]
+        demand = daily[offset]
         if day == today:
             demand = max(ZERO, demand - sold_today)
 

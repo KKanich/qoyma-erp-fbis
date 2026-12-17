@@ -8,7 +8,7 @@ from django.db import transaction
 from django.utils import timezone
 
 from store.models import Product, StockReceiptItem, User
-from store.reporting.forecast import weekday_predictions
+from store.reporting.forecast import daily_predictions
 from store.services.receiving import receive_stock
 
 
@@ -36,14 +36,14 @@ class Command(BaseCommand):
         today = timezone.localdate()
         expiry = today + timedelta(days=1)
         product = Product.objects.select_related('supplier').get(barcode=WATER_BARCODE)
-        predictions = weekday_predictions([product.pk], today).get(product.pk)
+        predictions = daily_predictions([product.pk], today).get(product.pk)
         if predictions is None:
             raise CommandError('The forecast example needs current demo sales history. Use a fresh demo database.')
 
         receiver = User.objects.create_user(
             DEMO_RECEIVER, role='Manager', first_name='Asel', last_name='Abildina', is_active=False,
         )
-        demand = predictions[today.weekday()] + predictions[expiry.weekday()]
+        demand = sum(predictions[:2])
         quantity = demand.to_integral_value(rounding=ROUND_CEILING) + EXAMPLE_LEFTOVER
         receipt = receive_stock(receiver, product.supplier, [{
             'barcode': product.barcode,
